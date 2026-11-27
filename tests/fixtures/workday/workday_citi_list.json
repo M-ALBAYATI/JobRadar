@@ -1,0 +1,101 @@
+{
+ "total": 2,
+ "jobPostings": [
+  {
+   "title": "Long Term Internship – Investment Banking, Turkey – Istanbul, 2027",
+   "externalPath": "/job/Istanbul--Turkey/Long-Term-Internship---Investment-Banking--Turkey---Istanbul--2027_26999998",
+   "locationsText": "Istanbul  Turkey",
+   "postedOn": "Posted 7 Days Ago",
+   "bulletFields": [
+    "26999998"
+   ]
+  },
+  {
+   "title": "Applications Support Manager, Assistant Vice President (Istanbul, Turkiye)",
+   "externalPath": "/job/Istanbul--Turkey/Applications-Support-Manager--Assistant-Vice-President--Istanbul--Turkiye-_261011458",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 3 Days Ago",
+   "bulletFields": [
+    "261011458"
+   ]
+  }
+ ],
+ "facets": [
+  {
+   "facetParameter": "Country_and_Jurisdiction",
+   "descriptor": "Country and Jurisdiction",
+   "values": [
+    {
+     "descriptor": "Türkiye",
+     "id": "c2e3bac5bbbb47b29dfc6e8b56a1586e",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "facetParameter": "jobFamilyGroup",
+   "descriptor": "Job Category",
+   "values": [
+    {
+     "descriptor": "Technology",
+     "id": "e32326e1708d01575bddff0c120102c1",
+     "count": 1
+    },
+    {
+     "descriptor": "Institutional Banking",
+     "id": "e32326e1708d01bfd6aaf70c1201e2c0",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "facetParameter": "workerSubType",
+   "descriptor": "Job Type",
+   "values": [
+    {
+     "descriptor": "Apprentice",
+     "id": "e32326e1708d0198ff5d26724901a2dd",
+     "count": 1
+    },
+    {
+     "descriptor": "Regular",
+     "id": "e32326e1708d01289a50257249019cdd",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "facetParameter": "timeType",
+   "descriptor": "Time Type",
+   "values": [
+    {
+     "descriptor": "Full time",
+     "id": "433d62ef252a012ff4abc7206a0f8000",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "facetParameter": "locationMainGroup",
+   "values": [
+    {
+     "facetParameter": "locations",
+     "descriptor": "Locations",
+     "values": [
+      {
+       "descriptor": "Istanbul  Turkey",
+       "id": "6669335a15de01411b65f91f61000f7f",
+       "count": 2
+      },
+      {
+       "descriptor": "Izmir  Turkey",
+       "id": "6669335a15de018de5bc062061004b7f",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "userAuthenticated": false
+}

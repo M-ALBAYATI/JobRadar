@@ -1,0 +1,1567 @@
+[
+  {
+    "key": "workday:ing:ICSGBLCOR",
+    "company_canonical_name": "ing-turkiye",
+    "kind": "JsonApi",
+    "connector_type": "workday",
+    "base_url": "https://ing.wd3.myworkdayjobs.com",
+    "config": {
+      "tenant": "ing",
+      "site": "ICSGBLCOR",
+      "search_text": "Istanbul",
+      "limit": 20,
+      "facets": {
+        "jobFamilyGroup": [
+          "Tech",
+          "Data"
+        ]
+      },
+      "facet_ids_note": "facet ID'leri ilk filtresiz istekten çözülür",
+      "list_path": "/wday/cxs/ing/ICSGBLCOR/jobs",
+      "detail_path_template": "/wday/cxs/ing/ICSGBLCOR{externalPath}",
+      "detail_fields": [
+        "jobDescription",
+        "jobReqId",
+        "remoteType"
+      ],
+      "category_hint_from_facet": true
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 5
+    },
+    "rate_limit_per_sec": 1.0,
+    "priority": 0,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 1,
+    "notes": "POST /wday/cxs/ing/ICSGBLCOR/jobs, searchText=Istanbul, facet jobFamilyGroup=Tech/Data (38 ilan, ~29 teknoloji/veri, 14.10.2026); 422 bakım / 403 S22 → belirsiz; okuma amaçlı POST retry'a açık; yedek (doğrulanacak) careers.ing.com Radancy JSON-LD → jsonld:ing-turkiye:radancy; erişim testi 28.11.2026: 200"
+  },
+  {
+    "key": "workday:citi:2",
+    "company_canonical_name": "citi-turkiye",
+    "kind": "JsonApi",
+    "connector_type": "workday",
+    "base_url": "https://citi.wd5.myworkdayjobs.com",
+    "config": {
+      "tenant": "citi",
+      "site": "2",
+      "search_text": null,
+      "limit": 20,
+      "facets": {
+        "Country": [
+          "Türkiye"
+        ]
+      },
+      "facet_ids_note": "facet ID'leri ilk filtresiz istekten çözülür",
+      "list_path": "/wday/cxs/citi/2/jobs",
+      "detail_path_template": "/wday/cxs/citi/2{externalPath}",
+      "detail_fields": [
+        "jobDescription",
+        "jobReqId",
+        "remoteType"
+      ],
+      "category_hint_from_facet": true
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 1.0,
+    "priority": 0,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 1,
+    "notes": "Aynı Workday connector, facet Country=Türkiye (2 ilan, 0 yazılım, 14.10.2026); erişim testi 28.11.2026: 200"
+  },
+  {
+    "key": "oracle_hcm:bupa-acibadem-sigorta:CX_2001",
+    "company_canonical_name": "bupa-acibadem-sigorta",
+    "kind": "JsonApi",
+    "connector_type": "oracle_hcm",
+    "base_url": "https://elvh.fa.em2.oraclecloud.com",
+    "config": {
+      "site_number": "CX_2001",
+      "finder": "findReqs",
+      "limit": 200,
+      "only_data": true,
+      "api_path": "/hcmRestApi/resources/latest/recruitingCEJobRequisitions",
+      "api_path_note": "standart ORC yolu; tablodaki URL kısaltılmış, Faz 0'da doğrulanacak",
+      "finder_url_encode": false,
+      "detail_fields": [
+        "ExternalPostedEndDate",
+        "WorkplaceTypeCode"
+      ],
+      "second_site_number": null
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 1.0,
+    "priority": 0,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 1,
+    "notes": "GET recruitingCEJobRequisitions?onlyData=true&finder=findReqs;siteNumber=CX_2001,limit=200,offset=N (finder URL-encode edilmez); 1 ilan (14.10.2026), LinkedIn'de Veri Ambarı Uzmanı + Agentic AI Engineer görüldü → ikinci siteNumber araştırması Faz 1'de; yedek (doğrulanacak) CandidateExperience JSON-LD → jsonld:bupa-acibadem-sigorta:candidate-experience; erişim testi 28.11.2026: 200"
+  },
+  {
+    "key": "icims:axa-sigorta",
+    "company_canonical_name": "axa-sigorta",
+    "kind": "JsonApi",
+    "connector_type": "icims",
+    "base_url": "https://careers.axa.com",
+    "config": {
+      "api_path": "/api/jobs",
+      "location": "Türkiye",
+      "page_param": "page",
+      "total_count_field": "totalCount",
+      "category_hint_field": "categories[].name",
+      "lang": "tr-TR"
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 5
+    },
+    "rate_limit_per_sec": 1.0,
+    "priority": 0,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 1,
+    "notes": "GET /api/jobs?location=Türkiye&page=N, totalCount sayfalama; categories[].name → categoryHint (22 ilan, 2 BT, 14.10.2026); AXA Hayat ve Emeklilik ilanları da bu çağrıdan gelir (API'de ayrım görülmedi); erişim testi 28.11.2026: 200"
+  },
+  {
+    "key": "icims:axa-hayat-ve-emeklilik",
+    "company_canonical_name": "axa-hayat-ve-emeklilik",
+    "kind": "JsonApi",
+    "connector_type": "icims",
+    "base_url": "https://careers.axa.com",
+    "config": {
+      "api_path": "/api/jobs",
+      "location": "Türkiye",
+      "page_param": "page",
+      "total_count_field": "totalCount",
+      "category_hint_field": "categories[].name",
+      "lang": "tr-TR",
+      "company_filter": null,
+      "company_filter_note": "hayat tarafına özel ayrım API'de görülmedi; ayrım bulunursa doldurulur"
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 1.0,
+    "priority": 0,
+    "confidence": "orta",
+    "is_active": false,
+    "phase": 1,
+    "notes": "Aynı iCIMS çağrısı (icims:axa-sigorta); ayrı çağrı gerektirmediği için pasif, Faz 1'deki 5 aktif Source sayımına girmez; API'de hayat/emeklilik ayrımı bulunursa açılır; erişim testi 28.11.2026: 200"
+  },
+  {
+    "key": "ibtech:ibtech",
+    "company_canonical_name": "ibtech",
+    "kind": "JsonApi",
+    "connector_type": "ibtech",
+    "base_url": "https://ibtech.com.tr",
+    "config": {
+      "list_path": "/api/HRApplication/GetJobOpportunityList",
+      "detail_path": "/api/HRApplication/GetJobOpportunityDetail",
+      "detail_param": "oid",
+      "list_fields": [
+        "OID",
+        "POSITION",
+        "LOCATION",
+        "MANNER_OF_WORK"
+      ],
+      "category_hint": "IT"
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 1.0,
+    "priority": 0,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 1,
+    "notes": "GET GetJobOpportunityList → OID, POSITION, LOCATION, MANNER_OF_WORK; detay ?oid=; 4 ilan, hepsi BT (14.10.2026); categoryHint=IT; MANNER_OF_WORK → uzaktan/hibrit; erişim testi 28.11.2026: 200"
+  },
+  {
+    "key": "jsonld:ing-turkiye:radancy",
+    "company_canonical_name": "ing-turkiye",
+    "kind": "JsonLd",
+    "connector_type": "jsonld",
+    "base_url": "https://careers.ing.com",
+    "config": {
+      "list_path": null,
+      "jsonld_selector": "script[type=application/ld+json]",
+      "location_filter": "Istanbul",
+      "note": "Radancy ilan sayfası; liste yolu Faz 1 fixture çalışmasında not edilecek"
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 2,
+    "confidence": "düşük",
+    "is_active": false,
+    "phase": 1,
+    "notes": "Workday cxs ucunun yedeği (doğrulanacak): Faz 1'de ilan sayfasında JSON-LD varlığı fixture olarak kaydedilir; yoksa yedek = manuel izleme + Jooble şirket adı; yalnızca cxs ucu kapanırsa açılır"
+  },
+  {
+    "key": "jsonld:bupa-acibadem-sigorta:candidate-experience",
+    "company_canonical_name": "bupa-acibadem-sigorta",
+    "kind": "JsonLd",
+    "connector_type": "jsonld",
+    "base_url": "https://elvh.fa.em2.oraclecloud.com",
+    "config": {
+      "list_path": null,
+      "jsonld_selector": "script[type=application/ld+json]",
+      "note": "CandidateExperience ilan sayfası (.../sites/CX_2001); yol Faz 1 fixture çalışmasında not edilecek"
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 2,
+    "confidence": "düşük",
+    "is_active": false,
+    "phase": 1,
+    "notes": "Oracle ucunun yedeği (doğrulanacak): Faz 1'de ilan sayfasında JSON-LD varlığı fixture olarak kaydedilir; yoksa yedek = manuel izleme + Jooble şirket adı; yalnızca hcmRestApi ucu kapanırsa açılır"
+  },
+  {
+    "key": "garanti_embedded_json:garanti-bbva",
+    "company_canonical_name": "garanti-bbva",
+    "kind": "EmbeddedJson",
+    "connector_type": "garanti_embedded_json",
+    "base_url": "https://kariyer.garantibbva.com.tr",
+    "config": {
+      "page_path": "/tum-kariyer-firsatlari",
+      "hydrate_script_selector": "ReactDOM.hydrate(React.createElement(Components.Favorite, {...}))",
+      "fields": [
+        "id",
+        "referenceId",
+        "companyId",
+        "name",
+        "organizationUrl",
+        "workType"
+      ],
+      "detail_method": "ilan sayfasına tek GET; aynı Components.Favorite detay props: extendedProperties.cardPositionDetail/jobDescription/preferablyCriteria + otherFeatures",
+      "company_id": "01"
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 0,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 2,
+    "notes": "HTML'e gömülü hydrate JSON parse; 20 ilan (14.10.2026); aynı sayfa üç Garanti şirketini de içerir, companyId ile ayrılır; Faz 2'de açıldı (28.11.2026); erişim testi 28.11.2026: 200; 28.11.2026 liste: 13 ilan (01 Garanti BBVA 7, 04 Teknoloji 3, 10 Yatırım 2 (listede değil), 14 Emeklilik 1)"
+  },
+  {
+    "key": "garanti_embedded_json:garanti-bbva-teknoloji",
+    "company_canonical_name": "garanti-bbva-teknoloji",
+    "kind": "EmbeddedJson",
+    "connector_type": "garanti_embedded_json",
+    "base_url": "https://kariyer.garantibbva.com.tr",
+    "config": {
+      "page_path": "/tum-kariyer-firsatlari",
+      "hydrate_script_selector": "ReactDOM.hydrate(React.createElement(Components.Favorite, {...}))",
+      "fields": [
+        "id",
+        "referenceId",
+        "companyId",
+        "name",
+        "organizationUrl",
+        "workType"
+      ],
+      "detail_method": "ilan sayfasına tek GET; aynı Components.Favorite detay props: extendedProperties.cardPositionDetail/jobDescription/preferablyCriteria + otherFeatures",
+      "company_id": "04",
+      "category_hint": "IT"
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 0,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 2,
+    "notes": "Garanti connector, companyId=04 filtresi (2 ilan, 2 yazılım/güvenlik, 14.10.2026); Faz 2'de açıldı (28.11.2026); erişim testi 28.11.2026: 200; 28.11.2026 liste: 13 ilan (01 Garanti BBVA 7, 04 Teknoloji 3, 10 Yatırım 2 (listede değil), 14 Emeklilik 1)"
+  },
+  {
+    "key": "garanti_embedded_json:garanti-bbva-emeklilik",
+    "company_canonical_name": "garanti-bbva-emeklilik",
+    "kind": "EmbeddedJson",
+    "connector_type": "garanti_embedded_json",
+    "base_url": "https://kariyer.garantibbva.com.tr",
+    "config": {
+      "page_path": "/tum-kariyer-firsatlari",
+      "hydrate_script_selector": "ReactDOM.hydrate(React.createElement(Components.Favorite, {...}))",
+      "fields": [
+        "id",
+        "referenceId",
+        "companyId",
+        "name",
+        "organizationUrl",
+        "workType"
+      ],
+      "detail_method": "ilan sayfasına tek GET; aynı Components.Favorite detay props: extendedProperties.cardPositionDetail/jobDescription/preferablyCriteria + otherFeatures",
+      "company_id": "14"
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 0,
+    "confidence": "orta",
+    "is_active": true,
+    "phase": 2,
+    "notes": "Garanti connector, companyId filtresi (1 ilan, 14.10.2026); Faz 2'de açıldı (28.11.2026); erişim testi 28.11.2026: 200; 28.11.2026 liste: 13 ilan (01 Garanti BBVA 7, 04 Teknoloji 3, 10 Yatırım 2 (listede değil), 14 Emeklilik 1)"
+  },
+  {
+    "key": "katilbize:kuveyt-turk",
+    "company_canonical_name": "kuveyt-turk",
+    "kind": "ServerHtml",
+    "connector_type": "katilbize",
+    "base_url": "https://www.katilbize.com",
+    "config": {
+      "list_path": "/w/kt/ilan/site.aspx",
+      "page_param": "p",
+      "detail_pattern": "/w/kt/ilan/{id}.JOB",
+      "selectors": {
+        "row": "table#C_G tr",
+        "link": "a.GL",
+        "full_title": "span[title]",
+        "next": "div.sayfalama a (Sonraki Sayfa)",
+        "detail": "div.ilanMetni"
+      },
+      "page_base": 0
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 5
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 0,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 2,
+    "notes": "Sunucu HTML (WebForms): liste ?p=N, detay /w/kt/ilan/{ID}.JOB (~24 ilan, 1 BT genç yetenek, 14.10.2026); 1 istek/3 sn; Faz 2'de açıldı (28.11.2026); erişim testi 28.11.2026: 200; sayfalama ?p=1 = 2. sayfa (0 tabanlı); katilbize.com -> www yönlendirmesi sorgu parametresini düşürüyor, base www"
+  },
+  {
+    "key": "hrpeak:architecht",
+    "company_canonical_name": "architecht",
+    "kind": "ServerHtml",
+    "connector_type": "hrpeak",
+    "base_url": "https://join.architecht.com",
+    "config": {
+      "list_path": "/jobs",
+      "detail_pattern": "/{id}.job",
+      "legitimate_zero_text": "Yayınlanmış bir açık pozisyon bulunamadı",
+      "selectors": {
+        "row": "table#C_G tr",
+        "link": "a.PL",
+        "location": "span.location",
+        "date": "td[align=center]",
+        "detail": "div.ilanMetni",
+        "workplace": "div.yayinTarih 'Çalışma Yeri:'"
+      }
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 0,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 2,
+    "notes": "HRPeak connector: /jobs + /{id}.job (2 ilan: öğrenci programı + operasyon, 14.10.2026); kaynak bonusu almaz; Faz 2'de açıldı (28.11.2026); erişim testi 28.11.2026: 200"
+  },
+  {
+    "key": "hrpeak:ziraat-teknoloji",
+    "company_canonical_name": "ziraat-teknoloji",
+    "kind": "ServerHtml",
+    "connector_type": "hrpeak",
+    "base_url": "https://ziraatteknoloji.hrpeak.com",
+    "config": {
+      "list_path": "/jobs",
+      "detail_pattern": "/{id}.job",
+      "legitimate_zero_text": "Yayınlanmış bir açık pozisyon bulunamadı",
+      "selectors": {
+        "row": "table#C_G tr",
+        "link": "a.PL",
+        "location": "span.location",
+        "date": "td[align=center]",
+        "detail": "div.ilanMetni",
+        "workplace": "div.yayinTarih 'Çalışma Yeri:'"
+      }
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 0,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 2,
+    "notes": "HRPeak connector (0 ilan, 14.10.2026; \"yeni ilan çıktı\" sinyali için değerli); LegitimateZero metni; Faz 2'de açıldı (28.11.2026); erişim testi 28.11.2026: 200"
+  },
+  {
+    "key": "hrpeak:albaraka-turk",
+    "company_canonical_name": "albaraka-turk",
+    "kind": "ServerHtml",
+    "connector_type": "hrpeak",
+    "base_url": "https://albaraka.hrpeak.com",
+    "config": {
+      "list_path": "/jobs",
+      "detail_pattern": "/{id}.job",
+      "legitimate_zero_text": "Yayınlanmış bir açık pozisyon bulunamadı",
+      "selectors": {
+        "row": "table#C_G tr",
+        "link": "a.PL",
+        "location": "span.location",
+        "date": "td[align=center]",
+        "detail": "div.ilanMetni",
+        "workplace": "div.yayinTarih 'Çalışma Yeri:'"
+      }
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 0,
+    "confidence": "orta",
+    "is_active": true,
+    "phase": 2,
+    "notes": "HRPeak connector (1 ilan, 14.10.2026); Faz 2'de açıldı (28.11.2026); erişim testi 28.11.2026: 200"
+  },
+  {
+    "key": "hrpeak:vakif-katilim",
+    "company_canonical_name": "vakif-katilim",
+    "kind": "ServerHtml",
+    "connector_type": "hrpeak",
+    "base_url": "https://vakifkatilim.bizdekariyer.com",
+    "config": {
+      "list_path": "/jobs",
+      "detail_pattern": "/{id}.job",
+      "legitimate_zero_text": "Yayınlanmış bir açık pozisyon bulunamadı",
+      "selectors": {
+        "row": "table#C_G tr",
+        "link": "a.PL",
+        "location": "span.location",
+        "date": "td[align=center]",
+        "detail": "div.ilanMetni",
+        "workplace": "div.yayinTarih 'Çalışma Yeri:'"
+      }
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 0,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 2,
+    "notes": "HRPeak connector (Cloudflare); challenge dönerse Forbidden → kaynak pasif, aşılmaya çalışılmaz (0 ilan, 14.10.2026); Faz 2'de açıldı (28.11.2026); erişim testi 28.11.2026: 200"
+  },
+  {
+    "key": "hrpeak:emlak-katilim",
+    "company_canonical_name": "emlak-katilim",
+    "kind": "ServerHtml",
+    "connector_type": "hrpeak",
+    "base_url": "https://kariyer.aynicatialtinda.com.tr",
+    "config": {
+      "list_path": "/jobs",
+      "detail_pattern": "/{id}.job",
+      "legitimate_zero_text": "Yayınlanmış bir açık pozisyon bulunamadı",
+      "selectors": {
+        "row": "table#C_G tr",
+        "link": "a.PL",
+        "location": "span.location",
+        "date": "td[align=center]",
+        "detail": "div.ilanMetni",
+        "workplace": "div.yayinTarih 'Çalışma Yeri:'"
+      }
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 0,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 2,
+    "notes": "HRPeak connector (0 ilan, 14.10.2026); Faz 2'de açıldı (28.11.2026); erişim testi 28.11.2026: 200"
+  },
+  {
+    "key": "kariyernet_search:tr",
+    "company_canonical_name": null,
+    "kind": "Aggregator",
+    "connector_type": "kariyernet_sector",
+    "base_url": "https://www.kariyer.net",
+    "config": {
+      "mode": "sector_pages",
+      "sector_paths": [
+        "/is-ilanlari/bankacilik",
+        "/is-ilanlari/sigortacilik"
+      ],
+      "page_param": "cp",
+      "max_pages_per_sector": 8,
+      "max_pages_per_day": 20,
+      "transport": "httpx_first_then_playwright",
+      "keyword_search": null,
+      "date_filter": null,
+      "profile_dir": ".playwright-profile",
+      "card_selectors": {
+        "card": "div.job-list-card-item",
+        "link": "a.k-ad-card[href]",
+        "title": "span.k-ad-card-title",
+        "company": "span[data-test=subtitle]",
+        "company_logo_alt": "img[data-test=company-image]",
+        "location": "span[data-test=location]",
+        "date_text": "span[data-test=ad-date-item-date-other]",
+        "date_text_note": "metin: '12 gün', '3 saat', 'Son gün'; 'update' ikon metni temizlenir",
+        "attrs": [
+          "positionName",
+          "companyId",
+          "jobCode",
+          "sectorName",
+          "cityName",
+          "workModelText",
+          "workTypeText",
+          "jobDateStatus",
+          "positionId",
+          "time",
+          "jobStatus"
+        ],
+        "list_container": "div.list-items-wrapper",
+        "description": "div.job-detail-qualifications"
+      },
+      "card_structure_note": "Nuxt uygulaması (28.11.2026 örnek HTML): kart kapsayıcısı div.job-list-card-item positionName, companyId, jobCode, sectorName, cityName gibi öznitelikleri doğrudan taşır; şirket adı logo alt'ında (ör. alt=\"Akbank\"); ilan linki /is-ilani/<slug>-<id>, sondaki sayı ilan id'si (external_id)",
+      "external_id_regex": "-(\\d+)$",
+      "notes": "ilanlar başlık taksonomisiyle (yazılım) ve şirket listesi/regex ile filtrelenir; kart üzerindeki göreli zaman ('1 gün', '3 saat', 'Son gün') ayrıştırılır; detay sayfası yalnızca eşleşenler için",
+      "morning_run_only": true
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.25,
+    "priority": 0,
+    "confidence": "orta",
+    "is_active": true,
+    "phase": 2,
+    "notes": "P0 toplayıcı (Faz 2), Faz 2'de açıldı (28.11.2026); detay sayfasında JobPosting JSON-LD yok, açıklama div.job-detail-qualifications. Erişim testi 28.11.2026 (scripts/kariyer_sector_probe.py): anahtar kelime araması (/is-ilanlari?kw=...) PerimeterX \"Access denied\" tetikliyor → kullanılmaz; sektör sayfaları /is-ilanlari/bankacilik ve /is-ilanlari/sigortacilik düz HTTP GET ile 200 ve gerçek liste döndürdü (her sayfa ~50 ilan, sayfalama ?cp=2, ?cp=3 ... çalışıyor), PerimeterX tetiklenmedi → önce httpx denenecek, engellenirse Playwright + kalıcı profil (gerekirse kullanıcı bir kez elle giriş yapar), yine engellenirse Jooble yedek. Tarih filtresinde \"son 24 saat\" yok (seçenekler \"Bugünün ilanları\" ve \"Son 3 saat\"); sektör sayfalarında tarih filtresi kullanılmaz, kart üzerindeki göreli zaman ayrıştırılır. /is-ilanlari/yazilim adresi anahtar kelime araması değil \"Yazılım sektörü\" sayfasıdır. Sabah turunda (06:30) koşar; yalnızca şirket listesi/sektör regex'i ve başlık taksonomisiyle eşleşen ilanların detayı (JSON-LD varsa oradan); günde ≤ 20 sayfa (2 sektör × ≤ 8 liste + detay). Kariyer.net ilanlarında MissCount artmaz; kapanış ValidThrough ya da haftalık kontrolle (Pazartesi)."
+  },
+  {
+    "key": "jooble:tr",
+    "company_canonical_name": null,
+    "kind": "Aggregator",
+    "connector_type": "jooble",
+    "base_url": "https://jooble.org/api/",
+    "config": {
+      "api_key_env": "JOOBLE_API_KEY",
+      "keywords": [
+        "yazılım banka",
+        "yazılım sigorta",
+        "software engineer banka",
+        "software engineer sigorta",
+        "backend banka",
+        "backend sigorta",
+        ".NET banka",
+        ".NET sigorta",
+        "java banka",
+        "java sigorta",
+        "devops banka",
+        "devops sigorta",
+        "data engineer banka",
+        "data engineer sigorta",
+        "test otomasyon banka",
+        "test otomasyon sigorta"
+      ],
+      "company_queries": [
+        "Softtech",
+        "Yapı Kredi Teknoloji",
+        "Intertech",
+        "Sompo Teknoloji",
+        "AgeSA",
+        "MetLife",
+        "Anadolu Hayat Emeklilik",
+        "Eureko",
+        "Fibabanka",
+        "Türkiye Finans",
+        "Sigortam.net",
+        "Ray Sigorta",
+        "Bupa Acıbadem"
+      ],
+      "location": "Türkiye",
+      "daily_query_budget": 60,
+      "queries_per_day": 29,
+      "morning_run_only": true,
+      "filter_company_field": true,
+      "dedupe_by": [
+        "source",
+        "link"
+      ]
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 1.0,
+    "priority": 1,
+    "confidence": "orta",
+    "is_active": false,
+    "phase": 2,
+    "notes": "P1 yedek toplayıcı: POST https://jooble.org/api/<key>, gövde yalnızca keywords + location (şirket/sektör filtresi yok, açıklamalar kısaltılmış, link kaynak sayfaya); 16 anahtar kelime + 13 şirket adı = 29 sorgu/gün (bütçe 60), yalnızca sabah turu; Faz 0'da API anahtarı + \"yazılım banka\" ve \"Softtech\" örnek sorgularıyla doğrulanacak, company/source/link alanları gelmiyorsa \"doğrulanamadı\"; anahtar 2 hafta içinde gelmezse yedek yok, Jooble'a bağlı şirketler manuel izlemeye düşer; güven tavanı 0.75; MissCount N=6; connector hazır (28.11.2026), JOOBLE_API_KEY .env'e yazılınca is_active=true yapılır"
+  },
+  {
+    "key": "secretcv:tr",
+    "company_canonical_name": null,
+    "kind": "JsonLd",
+    "connector_type": "secretcv_jsonld",
+    "base_url": "https://www.secretcv.com",
+    "config": {
+      "search_url": null,
+      "search_queries": [
+        "yazılım banka",
+        "yazılım sigorta",
+        "software developer banka",
+        "software developer sigorta",
+        "backend banka",
+        "backend sigorta",
+        "devops banka",
+        "devops sigorta",
+        "data engineer banka",
+        "data engineer sigorta",
+        "test otomasyon banka",
+        "test otomasyon sigorta"
+      ],
+      "detail_jsonld": true,
+      "jsonld_selector": "script[type=application/ld+json]",
+      "min_seconds_between_requests": 3,
+      "sector_paths": [
+        "/is-ilanlari/bankacilik-finans-is-ilanlari",
+        "/is-ilanlari/sigortacilik-is-ilanlari"
+      ],
+      "list_query": "l=50&sr=4"
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 1,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 3,
+    "notes": "P1 (Faz 3): sektör/pozisyon landing ve arama sayfalarından ilan linkleri → detay JSON-LD (JobPosting: title, datePosted, validThrough, identifier, jobLocation, jobLocationType, baseSalary); robots açık, bot koruması tetiklenmedi (14.10.2026); 1 istek/3 sn. Erişim testi 28.11.2026: /is-ilanlari?q= adresi 410 döndü → arama adresi değişmiş, Faz 3'te bulunacak (search_url null); Orient Sigorta Secretcv profili buradan; 28.11.2026: /is-ilanlari/?q= hâlâ 410 → arama yerine sektör sayfaları (bankacilik-finans, sigortacilik; ?l=50&sr=4), kart div.cv-job-box, detayda JobPosting JSON-LD var; connector Faz 3'te açıldı"
+  },
+  {
+    "key": "hrpeak:dunya-katilim",
+    "company_canonical_name": "dunya-katilim",
+    "kind": "ServerHtml",
+    "connector_type": "hrpeak",
+    "base_url": "https://bidunyakariyer.com",
+    "config": {
+      "list_path": "/jobs",
+      "detail_pattern": "/{id}.job",
+      "legitimate_zero_text": "Yayınlanmış bir açık pozisyon bulunamadı",
+      "selectors": null,
+      "selectors_note": "CSS seçiciler Faz 2'de not edilecek; detayda JSON-LD varsa önce o"
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 1,
+    "confidence": "düşük",
+    "is_active": false,
+    "phase": 4,
+    "notes": "Muhtemelen HRPeak (doğrulanacak); Faz 4 ilk gününde HRPeak connector ile probe; SchemaMismatch dönerse P2'ye iner; Faz 4 probe 28.11.2026: 403 (Cloudflare)"
+  },
+  {
+    "key": "server_html:turkiye-is-bankasi",
+    "company_canonical_name": "turkiye-is-bankasi",
+    "kind": "ServerHtml",
+    "connector_type": "server_html_isbank",
+    "base_url": "https://ik.isbank.com.tr",
+    "config": {
+      "list_path": "/is-ilanlari-listesi",
+      "selectors": null,
+      "selectors_note": "CSS seçiciler Faz 4 probe'unda; data-* öznitelikleri tercih; detayda JSON-LD varsa önce o"
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 1,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 4,
+    "notes": "Sunucu HTML seçici (ASP.NET Core); liste boş görüldü (14.10.2026), yazılım ilanları Softtech'te; erişim testi 28.11.2026: 200; Faz 4 probe 28.11.2026: div.openings__content__opening kartları, server_html_isbank bağlayıcısı"
+  },
+  {
+    "key": "playwright_softtech:softtech",
+    "company_canonical_name": "softtech",
+    "kind": "Playwright",
+    "connector_type": "playwright_softtech",
+    "base_url": "https://career2.successfactors.eu",
+    "config": {
+      "list_url": "https://career2.successfactors.eu/career?company=softtechya",
+      "company": "softtechya",
+      "prefer_sf_sitemap_or_jsonld": true,
+      "browser_contexts": 3,
+      "block_resources": [
+        "image",
+        "font"
+      ],
+      "timeout_seconds": 20,
+      "run_kind": "playwright",
+      "schedule": "05:30"
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 1,
+    "confidence": "yüksek",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P1 (doğrulanacak), Faz 4 05:30 --kind playwright turu: Playwright liste + detay (SF sitemap/JSON-LD varsa o tercih edilir); çalışmazsa Jooble şirket adı sorgusu \"Softtech\" + LinkedIn guest + manuel izleme (linkedin.com/company/softtech, Kariyer.net fpi=20630) katmanları; Faz 2'den itibaren Kariyer.net günlük araması Softtech ilanlarını şirket adıyla yakalar; erişim testi 28.11.2026: 200; Faz 4 probe 28.11.2026: SF portalında postingCount 0 (ilan yok); Softtech ilanları LinkedIn guest ile izleniyor"
+  },
+  {
+    "key": "akbank:akbank",
+    "company_canonical_name": "akbank",
+    "kind": "JsonApi",
+    "connector_type": "akbank",
+    "base_url": "https://kariyer.akbank.com",
+    "config": {
+      "portal_url": "https://kariyer.akbank.com/shared/advert-list",
+      "api_base": "https://api.akbank.com",
+      "list_path": "/advert/list",
+      "list_path_note": "candidateportal; tam yol DevTools ile",
+      "method": "POST",
+      "body_schema": null,
+      "body_schema_note": "gövde şeması DevTools ile 1 saatte çıkarılacak (Faz 4)",
+      "requires_recaptcha": null
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 1.0,
+    "priority": 1,
+    "confidence": "orta",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P1 (doğrulanacak): tek yol POST /advert/list (Angular SPA + api.akbank.com candidateportal); reCAPTCHA olmadan çalışıyorsa JSON connector; reCAPTCHA/OAuth zorunluysa veya gövde çıkarılamazsa P2 + \"+ Jooble\"; Playwright yolu yok; connector_type \"akbank\" 7.2 listesinde yok, kaynağa özgü; erişim testi 28.11.2026: 200"
+  },
+  {
+    "key": "phenom:allianz-turkiye",
+    "company_canonical_name": null,
+    "kind": "JsonApi",
+    "connector_type": "phenom",
+    "base_url": "https://careers.allianz.com",
+    "config": {
+      "site_path": "/global/en",
+      "lang": "en_global",
+      "country": "global",
+      "page_size": 50,
+      "selected_fields": {
+        "country": [
+          "Türkiye"
+        ]
+      }
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.5,
+    "priority": 1,
+    "confidence": "orta",
+    "is_active": true,
+    "phase": 4,
+    "notes": "28.11.2026: careers.allianz.com Phenom portalı; sayfanın arama çağrısı POST /widgets (refineSearch, country=Türkiye) 15 ilan döndü (Allianz Turkey 12, Allianz Partners 3; o gün yazılım ilanı yok); açıklama ilan sayfasındaki phApp.ddo.jobDetail'den; şirket employingEntity/unit ile eşleşir (Allianz Sigorta, Allianz Yaşam ve Emeklilik)"
+  },
+  {
+    "key": "sf_sitemap:allianz-sigorta",
+    "company_canonical_name": "allianz-sigorta",
+    "kind": "SfSitemap",
+    "connector_type": "sf_sitemap",
+    "base_url": "https://careers.allianz.com",
+    "config": {
+      "sitemap_path": "/sitemap.xml",
+      "job_path_prefix": "/job/",
+      "use_lastmod": true,
+      "location_filter": "Istanbul",
+      "employer_filter": "Allianz Sigorta",
+      "jsonld_selector": "script[type=application/ld+json]",
+      "services_endpoint_note": "SF /services/ ucu sitemap'ten pratikse doğrudan kullanılır"
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 1,
+    "confidence": "orta",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P1 (doğrulanacak): SAP SF Career Site Builder (URL kalıbından); sitemap.xml lastmod → yalnızca değişen /job/ sayfaları → JSON-LD JobPosting; Istanbul filtresi; Faz 4 probe'unda platform doğrulanır; Faz 4 probe 28.11.2026: careers.allianz.com Phenom portalı; sitemap1.xml'de Türkiye ilan URL'si yok; 28.11.2026: yerine phenom:allianz-turkiye açıldı (portal Phenom, sitemap'te Türkiye ilanı yok)"
+  },
+  {
+    "key": "sf_sitemap:allianz-yasam-ve-emeklilik",
+    "company_canonical_name": "allianz-yasam-ve-emeklilik",
+    "kind": "SfSitemap",
+    "connector_type": "sf_sitemap",
+    "base_url": "https://careers.allianz.com",
+    "config": {
+      "sitemap_path": "/sitemap.xml",
+      "job_path_prefix": "/job/",
+      "use_lastmod": true,
+      "location_filter": "Istanbul",
+      "employer_filter": "Allianz Yaşam ve Emeklilik",
+      "jsonld_selector": "script[type=application/ld+json]"
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 1,
+    "confidence": "orta",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P1 (doğrulanacak): aynı portal, aynı connector; işveren alanı filtresi (JSON-LD hiringOrganization); Faz 4 probe 28.11.2026: careers.allianz.com Phenom portalı; sitemap1.xml'de Türkiye ilan URL'si yok; 28.11.2026: yerine phenom:allianz-turkiye açıldı (portal Phenom, sitemap'te Türkiye ilanı yok)"
+  },
+  {
+    "key": "sf_sitemap:mapfre-sigorta",
+    "company_canonical_name": "mapfre-sigorta",
+    "kind": "SfSitemap",
+    "connector_type": "sf_sitemap",
+    "base_url": "https://jobs.mapfre.com",
+    "config": {
+      "sitemap_path": "/sitemap.xml",
+      "job_path_prefix": "/job/",
+      "use_lastmod": true,
+      "location_filter": "Istanbul",
+      "locale": "en_US",
+      "jsonld_selector": "script[type=application/ld+json]"
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 2,
+    "confidence": "orta",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P2 (doğrulanacak): SuccessFactors tahmini (URL kalıbından); SF-sitemap connector probe sonrası karar; Faz 4 probe 28.11.2026: sitemap'te Türkiye ilanı yok"
+  },
+  {
+    "key": "playwright_colendi:colendi",
+    "company_canonical_name": "colendi",
+    "kind": "Playwright",
+    "connector_type": "playwright_colendi",
+    "base_url": "https://colendi.com",
+    "config": {
+      "page_path": "/career",
+      "cms_endpoint": "https://cms.colendilabs.com",
+      "cms_path": null,
+      "try_cms_json_first": true,
+      "send_page_origin_referer": true,
+      "browser_contexts": 3,
+      "block_resources": [
+        "image",
+        "font"
+      ],
+      "timeout_seconds": 20,
+      "run_kind": "playwright",
+      "schedule": "05:30"
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 2,
+    "confidence": "orta",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P2 (Faz 4, doğrulanacak): önce cms.colendilabs.com JSON ucuna doğrudan istek (403 görüldü 14.10.2026; gerekirse sayfanın gönderdiği Origin/Referer ile); çalışırsa Playwright gerekmez, çalışmazsa Playwright ile sayfanın kendi render'ı; erişim testi 28.11.2026: 200; Faz 4 probe 28.11.2026: CMS prioritized-position yalnız Genel Başvuru dönüyor, ilan yok"
+  },
+  {
+    "key": "rss:hsbc-turkiye",
+    "company_canonical_name": "hsbc-turkiye",
+    "kind": "Rss",
+    "connector_type": "rss",
+    "base_url": "https://mycareer.hsbc.com",
+    "config": {
+      "feed_path": "/SearchJobs/feed/",
+      "site_path": "/en_GB/external",
+      "country_filter": "Turkey",
+      "fields": [
+        "title",
+        "link",
+        "pubDate",
+        "description"
+      ]
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 1.0,
+    "priority": 2,
+    "confidence": "orta",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P2: Avature RSS /SearchJobs/feed/ + Turkey filtresi (0 Türkiye yazılım ilanı, 14.10.2026); feedparser; description HTML'i düz metne; Faz 4 probe'unda RSS şeması fixture olarak kaydedilir; Faz 4 probe 28.11.2026: RSS beslemesi boş"
+  },
+  {
+    "key": "server_html:yapi-kredi-teknoloji",
+    "company_canonical_name": "yapi-kredi-teknoloji",
+    "kind": "ServerHtml",
+    "connector_type": "server_html",
+    "base_url": "https://kockariyerim.com",
+    "config": {
+      "list_path": "/jobAd/list",
+      "company_filter": "Yapı Kredi Teknoloji",
+      "selectors": null,
+      "selectors_note": "Koç Kariyerim (ASP.NET) seçicileri Faz 4 probe'unda"
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 2,
+    "confidence": "orta",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P2: Sunucu HTML, şirket=YKT filtresi (18 ilan, 0 YKT, 14.10.2026); + Jooble şirket adı sorgusu \"Yapı Kredi Teknoloji\"; Faz 4 probe 28.11.2026: kockariyerim.com 502"
+  },
+  {
+    "key": "server_html:teb",
+    "company_canonical_name": "teb",
+    "kind": "ServerHtml",
+    "connector_type": "server_html",
+    "base_url": "https://group.bnpparibas",
+    "config": {
+      "list_path": "/en/careers/all-job-offers/turkey",
+      "selectors": null,
+      "jsonld_first": true,
+      "probe_from_home_ip": true
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 2,
+    "confidence": "orta",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P2 (doğrulanacak): BNP grup portalı (Akamai 403, 14.10.2026); ev IP'den probe; Akamai 403 ev IP'den de dönerse Jooble dolaylı; başvuru Oracle APEX giriş; HTML/JSON-LD biçimi probe sonrası"
+  },
+  {
+    "key": "server_html:bnp-paribas-cardif",
+    "company_canonical_name": "bnp-paribas-cardif",
+    "kind": "ServerHtml",
+    "connector_type": "server_html",
+    "base_url": "https://group.bnpparibas",
+    "config": {
+      "list_path": "/en/careers",
+      "selectors": null,
+      "jsonld_first": true,
+      "probe_from_home_ip": true,
+      "company_filter": "BNP Paribas Cardif"
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 2,
+    "confidence": "düşük",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P2 (doğrulanacak): TEB ile aynı koşullu connector (BNP grup portalı, Akamai)"
+  },
+  {
+    "key": "jsonld:qnb",
+    "company_canonical_name": "qnb",
+    "kind": "JsonLd",
+    "connector_type": "jsonld",
+    "base_url": "https://qnbkariyer.com",
+    "config": {
+      "list_path": null,
+      "jsonld_selector": "script[type=application/ld+json]",
+      "probe_from_home_ip": true
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 2,
+    "confidence": "orta",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P2 (doğrulanacak): platform bilinmiyor (proxy engelledi, 14.10.2026); ev IP'den probe, HTML/JSON-LD; BT ilanları IBTech'te"
+  },
+  {
+    "key": "jsonld:metlife-emeklilik-ve-hayat",
+    "company_canonical_name": "metlife-emeklilik-ve-hayat",
+    "kind": "JsonLd",
+    "connector_type": "jsonld",
+    "base_url": "https://jobs.metlife.com",
+    "config": {
+      "list_path": null,
+      "jsonld_selector": "script[type=application/ld+json]",
+      "probe_from_home_ip": true,
+      "ats": null,
+      "ats_note": "ATS tespiti Faz 4 probe'unda; connector_type tespit sonrası güncellenir"
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 2,
+    "confidence": "düşük",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P2 (doğrulanacak): platform bilinmiyor (proxy engelledi); ev IP'den ATS tespiti; ayrıca LinkedIn guest arama + Jooble şirket adı (~3-4 BT ilanı LinkedIn'de); başarısızsa manuel izleme"
+  },
+  {
+    "key": "server_html:katilim-emeklilik",
+    "company_canonical_name": "katilim-emeklilik",
+    "kind": "ServerHtml",
+    "connector_type": "server_html",
+    "base_url": "https://katilimemeklilik.com.tr",
+    "config": {
+      "list_path": "/en/about-us/human-resources",
+      "selectors": null,
+      "jsonld_first": true,
+      "probe_from_home_ip": true
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 2,
+    "confidence": "düşük",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P2 (doğrulanacak): platform bilinmiyor; ev IP'den probe; Jooble dolaylı"
+  },
+  {
+    "key": "pagehash:vakifbank",
+    "company_canonical_name": "vakifbank",
+    "kind": "PageHash",
+    "connector_type": "pagehash",
+    "base_url": "https://vakifbank.com.tr/.../kariyer/bilgi-teknolojileri-pozisyonlari",
+    "config": {
+      "content_selector": null,
+      "content_selector_note": "ana içerik seçicisi Faz 4'te not edilecek",
+      "hash": "sha256",
+      "watch_page_note": "\"Bankacılık İlanları\" sınav duyurusu sayfası; URL kısaltılmış, Faz 0'da tam yol not edilecek"
+    },
+    "schema_expectation": {
+      "required_fields": [],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 2,
+    "confidence": "yüksek",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P2: pozisyon tanımı sayfaları canlı ilan değil; sınav duyurusu PageHash takibi → page_changed uyarısı, ilan üretmez; Faz 4 probe 28.11.2026: URL kısaltılmış ('/.../'), tam adres girilince etkinleştirilecek"
+  },
+  {
+    "key": "pagehash:ziraat-bankasi",
+    "company_canonical_name": "ziraat-bankasi",
+    "kind": "PageHash",
+    "connector_type": "pagehash",
+    "base_url": "https://ziraatbank.com.tr/.../acik-pozisyonlar",
+    "config": {
+      "content_selector": null,
+      "content_selector_note": "ana içerik seçicisi Faz 4'te not edilecek",
+      "hash": "sha256",
+      "watch_page_note": "URL kısaltılmış, Faz 0'da tam yol not edilecek"
+    },
+    "schema_expectation": {
+      "required_fields": [],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 2,
+    "confidence": "yüksek",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P2: PageHash duyuru takibi (SharePoint; canlı ilan yok, dönemsel toplu alım); Faz 4 probe 28.11.2026: URL kısaltılmış ('/.../'), tam adres girilince etkinleştirilecek"
+  },
+  {
+    "key": "pagehash:halkbank",
+    "company_canonical_name": "halkbank",
+    "kind": "PageHash",
+    "connector_type": "pagehash",
+    "base_url": "https://kariyer.halkbank.com.tr",
+    "config": {
+      "content_selector": null,
+      "content_selector_note": "ana içerik seçicisi Faz 4'te not edilecek",
+      "hash": "sha256"
+    },
+    "schema_expectation": {
+      "required_fields": [],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 2,
+    "confidence": "orta",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P2: tanıtım sitesi (AEM) PageHash duyuru takibi; başvuru portalı giriş duvarı, taranmaz; Faz 4 probe 28.11.2026: SSL zinciri kendinden imzalı, doğrulama hatası"
+  },
+  {
+    "key": "pagehash:ziraat-katilim",
+    "company_canonical_name": "ziraat-katilim",
+    "kind": "PageHash",
+    "connector_type": "pagehash",
+    "base_url": "https://ziraatkatilim.com.tr/.../ziraat-katilimda-kariyer",
+    "config": {
+      "content_selector": null,
+      "content_selector_note": "ana içerik seçicisi Faz 4'te not edilecek",
+      "hash": "sha256",
+      "watch_page_note": "URL kısaltılmış, Faz 0'da tam yol not edilecek"
+    },
+    "schema_expectation": {
+      "required_fields": [],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 2,
+    "confidence": "orta",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P2: PageHash duyuru takibi; Faz 4 probe 28.11.2026: URL kısaltılmış ('/.../'), tam adres girilince etkinleştirilecek"
+  },
+  {
+    "key": "pagehash:bddk",
+    "company_canonical_name": null,
+    "kind": "PageHash",
+    "connector_type": "pagehash",
+    "base_url": "https://www.bddk.org.tr",
+    "config": {
+      "content_selector": null,
+      "content_selector_note": "ana içerik seçicisi Faz 4'te not edilecek",
+      "hash": "sha256",
+      "page_path": null,
+      "watch_page_note": "BDDK bilişim kadro duyuru sayfası Faz 4'te not edilecek"
+    },
+    "schema_expectation": {
+      "required_fields": [],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 2,
+    "confidence": "düşük",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P2: yalnızca BDDK bilişim kadro duyuruları için PageHash; ilan kaynağı değil; Faz 4 probe 28.11.2026: URL kısaltılmış ('/.../'), tam adres girilince etkinleştirilecek"
+  },
+  {
+    "key": "linkedin_guest:tr",
+    "company_canonical_name": null,
+    "kind": "Aggregator",
+    "connector_type": "linkedin_guest",
+    "base_url": "https://www.linkedin.com",
+    "config": {
+      "search_path": "/jobs-guest/jobs/api/seeMoreJobPostings/search",
+      "company_queries": [
+        "Fibabanka",
+        "Odeabank",
+        "Türkiye Finans",
+        "Intertech",
+        "Hayat Finans",
+        "Sompo Teknoloji",
+        "Anadolu Hayat Emeklilik",
+        "Milli Reasürans",
+        "MetLife",
+        "Softtech",
+        "AgeSA",
+        "Eureko"
+      ],
+      "location": "Türkiye",
+      "start_param": "start",
+      "runs_per_day": 1,
+      "morning_run_only": true,
+      "min_seconds_between_requests": 3,
+      "fetch_detail": true,
+      "on_429": "o gün durur, sıklık iki günde bire düşer; ikinci 429 → kaynak pasif, şirketler manuel izlemeye düşer",
+      "detail_limit": 40,
+      "detail_delay_seconds": 10,
+      "detail_retry_after_429_seconds": 60
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 2,
+    "confidence": "düşük",
+    "is_active": true,
+    "phase": 4,
+    "notes": "P2 deneme (Faz 4): giriş gerektirmeyen jobs-guest arama ucu → HTML kart listesi (başlık, şirket, şehir, link, tarih) selectolax ile; açıklaması kayıtlı olmayan ilanların detayı girişsiz jobPosting ucundan alınır (28.11.2026; tur başına en çok 40), detay gelince güven tavanı kalkar; MissCount N=6; LinkedIn-only şirket adları + Softtech (plan ~11 sorgu; AgeSA ve Eureko \"ek yol\" olarak eklendi). Erişim testi 28.11.2026: uç ilk istekte 429 verdi → teknik risk doğrulandı; Faz 4'te düşük sıklıkla yeniden denenir, yedek Jooble şirket adı + manuel izleme; Faz 4 probe 28.11.2026: jobs-guest ucu girişsiz çalışıyor; şirket sorgularıyla, yalnız listedeki şirket + yazılım başlığı"
+  },
+  {
+    "key": "linkedin_guest:teknoloji",
+    "company_canonical_name": null,
+    "kind": "Aggregator",
+    "connector_type": "linkedin_guest",
+    "base_url": "https://www.linkedin.com",
+    "config": {
+      "search_path": "/jobs-guest/jobs/api/seeMoreJobPostings/search",
+      "company_queries": [
+        "Aselsan",
+        "Havelsan",
+        "Roketsan",
+        "Turkish Aerospace",
+        "Baykar",
+        "STM Savunma",
+        "iyzico",
+        "Midas",
+        "Param",
+        "Trendyol",
+        "Hepsiburada",
+        "Getir",
+        "Yemeksepeti",
+        "Amazon",
+        "Huawei",
+        "Turkcell",
+        "Microsoft",
+        "EPAM",
+        "Udemy",
+        "Dream Games",
+        "Peak Games",
+        "Spyke"
+      ],
+      "location": "Türkiye",
+      "start_param": "start",
+      "runs_per_day": 1,
+      "morning_run_only": true,
+      "min_seconds_between_requests": 3,
+      "fetch_detail": true,
+      "on_429": "o gün durur, sıklık iki günde bire düşer; ikinci 429 → kaynak pasif, şirketler manuel izlemeye düşer",
+      "detail_limit": 20,
+      "detail_delay_seconds": 10,
+      "detail_retry_after_429_seconds": 60
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 3,
+    "confidence": "düşük",
+    "is_active": true,
+    "phase": 4,
+    "notes": "Teknoloji sektörleri (28.11.2026): savunma, fintech, e-ticaret, telekom ve global teknoloji, oyun şirketleri için LinkedIn guest şirket sorguları. Bankaların linkedin_guest:tr kaynağından sonra çalışır (priority 3), böylece 429 önce banka sorgularını kesmez; tur başına en çok 20 detay."
+  },
+  {
+    "key": "youthall:tr",
+    "company_canonical_name": null,
+    "kind": "JsonLd",
+    "connector_type": "jsonld",
+    "base_url": "https://www.youthall.com",
+    "config": {
+      "list_path": null,
+      "jsonld_selector": "script[type=application/ld+json]",
+      "probe_from_home_ip": true,
+      "young_talent_only": true
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 2,
+    "confidence": "düşük",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P2 probe (Faz 4): Genç Yetenek ilanları için ev IP'den probe (HTML/JSON-LD); bot koruması dönerse bırakılır, genç yetenek programları Kariyer.net araması ve Jooble ile dolaylı; Anadolu Sigorta Youthall kullanıyor; connector_type 7.2'de ayrı yok, genel jsonld"
+  },
+  {
+    "key": "techcareer:tr",
+    "company_canonical_name": null,
+    "kind": "JsonLd",
+    "connector_type": "jsonld",
+    "base_url": "https://www.techcareer.net",
+    "config": {
+      "sitemap_path": "/sitemap-jobs.xml",
+      "jsonld_selector": "script[type=application/ld+json]",
+      "probe_from_home_ip": true
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 2,
+    "confidence": "düşük",
+    "is_active": false,
+    "phase": 4,
+    "notes": "P2 (doğrulanacak): Next.js, Kariyer.net grubu (PerimeterX olası); ev IP'den sitemap-jobs.xml/JSON-LD/bot koruması probe'u sonrası karar; banka BT iştirakleri için uygun; connector_type genel jsonld; Faz 4 probe 28.11.2026: sitemap pozisyon tanıtım sayfaları, ilan değil"
+  },
+  {
+    "key": "hrpeak:roketsan",
+    "company_canonical_name": "roketsan",
+    "kind": "ServerHtml",
+    "connector_type": "hrpeak",
+    "base_url": "https://kariyer.roketsan.com.tr",
+    "config": {
+      "list_path": "/jobs",
+      "detail_pattern": "/{id}.job",
+      "legitimate_zero_text": "Yayınlanmış bir açık pozisyon bulunamadı",
+      "selectors": {
+        "row": "table#C_G tr",
+        "link": "a.PL",
+        "location": "span.location",
+        "date": "td[align=center]",
+        "detail": "div.ilanMetni",
+        "workplace": "div.yayinTarih 'Çalışma Yeri:'"
+      }
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 1,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 4,
+    "notes": "Teknoloji sektörleri (28.11.2026): Roketsan kariyer sayfası HRPeak; /jobs listesinde 19 ilan (çoğu teknisyen, yazılım olanlar sınıflandırmayla seçilir)."
+  },
+  {
+    "key": "lever:iyzico",
+    "company_canonical_name": "iyzico",
+    "kind": "JsonApi",
+    "connector_type": "lever",
+    "base_url": "https://api.lever.co",
+    "config": {
+      "site": "iyzico",
+      "countries": [
+        "TR"
+      ]
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.5,
+    "priority": 1,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 4,
+    "notes": "Teknoloji sektörleri (28.11.2026): Lever herkese açık postings API'si (mode=json), açıklama yanıtın içinde; yalnız TR ilanları."
+  },
+  {
+    "key": "lever:midas",
+    "company_canonical_name": "midas",
+    "kind": "JsonApi",
+    "connector_type": "lever",
+    "base_url": "https://api.lever.co",
+    "config": {
+      "site": "getmidas",
+      "countries": [
+        "TR"
+      ]
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.5,
+    "priority": 1,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 4,
+    "notes": "Teknoloji sektörleri (28.11.2026): Lever herkese açık postings API'si (mode=json), açıklama yanıtın içinde; yalnız TR ilanları."
+  },
+  {
+    "key": "lever:dream-games",
+    "company_canonical_name": "dream-games",
+    "kind": "JsonApi",
+    "connector_type": "lever",
+    "base_url": "https://api.lever.co",
+    "config": {
+      "site": "dreamgames",
+      "countries": [
+        "TR"
+      ]
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.5,
+    "priority": 1,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 4,
+    "notes": "Teknoloji sektörleri (28.11.2026): Lever herkese açık postings API'si (mode=json), açıklama yanıtın içinde; yalnız TR ilanları."
+  }
+]

@@ -1,0 +1,793 @@
+[
+ {
+  "OID": 101,
+  "EXPERIENCE": "5+",
+  "POSITION": "Infrastructure Automation Engineer",
+  "LOCATION": "Ankara",
+  "MANNER_OF_WORK": "Hibrit",
+  "EDUCATION_INFORMATION": [
+   {
+    "OID": 1304,
+    "NOTICE_FORM_OID": 101,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Altyapı süreçlerinin Infrastructure as Code (IaC) prensipleriyle yönetimi ve modernizasyonunda rol almış"
+   },
+   {
+    "OID": 1300,
+    "NOTICE_FORM_OID": 101,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Üniversitelerin Bilgisayar Mühendisliği, Yazılım Mühendisliği veya ilgili bölümlerinden mezun"
+   },
+   {
+    "OID": 1308,
+    "NOTICE_FORM_OID": 101,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Otomasyon ve kod geliştirme süreçlerinde Yapay Zeka (AI) destekli araçların/asistanların kullanımına açık"
+   },
+   {
+    "OID": 1302,
+    "NOTICE_FORM_OID": 101,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Ansible ile altyapı ve konfigürasyon otomasyonunda güçlü deneyim sahibi; Operations Orchestration (OO), n8n vb. araçlara aşina"
+   },
+   {
+    "OID": 1307,
+    "NOTICE_FORM_OID": 101,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Yüksek erişilebilirlik (HA) mimarilerine aşina (GSLB vb.)"
+   },
+   {
+    "OID": 1303,
+    "NOTICE_FORM_OID": 101,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Kubernetes (veya OpenShift) mimarisine hakim, uygulama dağıtımı (deployment) ve yönetim süreçlerinde tecrübeli"
+   },
+   {
+    "OID": 1306,
+    "NOTICE_FORM_OID": 101,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Kurumsal envanter yapıları, IT Discovery ve CMDB çözümleriyle entegrasyon mantığına aşina"
+   },
+   {
+    "OID": 1301,
+    "NOTICE_FORM_OID": 101,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "İleri düzeyde Linux işletim sistemi bilgisine ve sistem yönetimi tecrübesine sahip"
+   },
+   {
+    "OID": 1305,
+    "NOTICE_FORM_OID": 101,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Python, Bash veya PowerShell dillerinden en az birinde yetkin düzeyde scripting ve otomasyon geliştirebilen"
+   }
+  ],
+  "PERSONAL_CHARACTERISTIC": [
+   {
+    "OID": 1312,
+    "NOTICE_FORM_OID": 101,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Teknik İngilizce bilgisi olan"
+   },
+   {
+    "OID": 1311,
+    "NOTICE_FORM_OID": 101,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Karmaşık problemleri analitik düşünce yapısıyla parçalara ayırıp çözebilen, sorumluluk bilinci yüksek"
+   },
+   {
+    "OID": 1310,
+    "NOTICE_FORM_OID": 101,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Altyapı, güvenlik ve yazılım geliştirme ekipleriyle koordineli çalışabilecek güçlü iletişim becerilerine sahip"
+   },
+   {
+    "OID": 1309,
+    "NOTICE_FORM_OID": 101,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Teknoloji trendlerini ve açık kaynak dünyasını yakından takip eden, öğrenme tutkusu yüksek"
+   }
+  ],
+  "JOB_DESCRIPTION": [
+   {
+    "OID": 1315,
+    "NOTICE_FORM_OID": 101,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Tekrarlayan işleri kod tabanlı yapılara (IaC) taşıyarak operasyonel verimliliği ve sistem sürekliliğini güvence altına almak"
+   },
+   {
+    "OID": 1314,
+    "NOTICE_FORM_OID": 101,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Altyapı yönetimi için kurumsal standartlara uygun, modüler ve ölçeklenebilir otomasyon framework'leri tasarlamak ve geliştirmek"
+   },
+   {
+    "OID": 1313,
+    "NOTICE_FORM_OID": 101,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Manuel yürütülen operasyonel süreçleri analiz ederek, uçtan uca otomatize edilmiş ve ölçülebilir iş akışlarına dönüştürmek"
+   }
+  ],
+  "NOTICE_DESCRIPTION": "Inf Automation And Continuity ekibimiz için Infrastructure Automation Engineer arıyoruz! Bu ilan için Ankara lokasyonunda hibrit sistem olarak çalışma imkanı vardır. Pozisyon kapsamında çalışanlarımızın Ankara bölgesinde ikamet etmesi gerekmektedir.",
+  "TEAM": "Inf Automation And Continuity",
+  "PPN_DATE": "21/10/2026",
+  "PPN_HOUR": "16:05:13",
+  "STATUS": true,
+  "PUBLISH": true
+ },
+ {
+  "OID": 99,
+  "EXPERIENCE": "6+",
+  "POSITION": "Pentester",
+  "LOCATION": "Gebze",
+  "MANNER_OF_WORK": "Hibrit",
+  "EDUCATION_INFORMATION": [
+   {
+    "OID": 1258,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "OWASP Web, Mobile ve API sızma testi rehberlerine ileri seviyede hâkim"
+   },
+   {
+    "OID": 1262,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Karmaşık ve zincirleme saldırı senaryolarını (attack chain) tasarlayıp uygulayabilen"
+   },
+   {
+    "OID": 1266,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Mobil uygulamalar (Android ve/veya iOS) üzerinde ileri seviye tersine mühendislik ve güvenlik testleri gerçekleştirebilme"
+   },
+   {
+    "OID": 1270,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Kaynak kod analizi (SAST) ve yazılım güvenlik test (DAST) süreçleri konusunda tecrübe sahibi"
+   },
+   {
+    "OID": 1274,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Sızma testi süreçlerine stratejik bakış açısı katabilen"
+   },
+   {
+    "OID": 1257,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "En az 6+ yıl aktif sızma testi tecrübesine sahip"
+   },
+   {
+    "OID": 1261,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Otomatik tarama araçlarının (Burp Suite, Nessus, Nuclei vb.) sınırlarını bilen, manuel testlerle derinleştirebilen"
+   },
+   {
+    "OID": 1265,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Python, PowerShell veya benzeri dillerde ileri seviye scripting ve otomasyon yetkinliği"
+   },
+   {
+    "OID": 1269,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Windows Server ve IIS mimarisine ileri seviyede hâkim; uygulama havuzu kimlikleri, handler eşlemeleri, istek filtreleme, modül ve özellik yapılandırmalarını güvenlik gözüyle denetleyebilme"
+   },
+   {
+    "OID": 1273,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Finans sektörü regülasyonları (BDDK, PCI-DSS, ISO 27001) konusunda bilgi sahibi"
+   },
+   {
+    "OID": 1256,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Üniversitelerin mühendislik bölümlerinden mezun"
+   },
+   {
+    "OID": 1260,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Finans uygulamalarına yönelik web, mobil (Android ve/veya iOS) ve API (REST / GraphQL) sızma testlerinde ileri seviye uzmanlık sahibi"
+   },
+   {
+    "OID": 1264,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "CVSS skorlama ve risk önceliklendirme süreçlerini yönetebilen"
+   },
+   {
+    "OID": 1268,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Test metodolojilerini geliştirmek, custom framework, script ve araçlar tasarlamak"
+   },
+   {
+    "OID": 1272,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "MITRE ATT&CK, MITRE CWE Top 25 ve NVD/CVSS standartlarına hâkim"
+   },
+   {
+    "OID": 1276,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "OWASP ASVS ve MASVS üzerinden olgunluk değerlendirmesi yapabilme tecrübesi"
+   },
+   {
+    "OID": 1259,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "OSCP, OSCE, OSEE CRTP, CRTO, PNPT, GWAPT, CEH sertifikalarından en az birine sahip olmak"
+   },
+   {
+    "OID": 1263,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Bulguları risk, etki ve olasılık perspektifinde değerlendirerek raporlayabilen"
+   },
+   {
+    "OID": 1267,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Active Directory ortamlarında ileri seviye saldırı senaryoları (privilege escalation, lateral movement, domain compromise) planlayıp uygulayabilme"
+   },
+   {
+    "OID": 1271,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Reverse engineering (mobil ve masaüstü uygulamalar) alanında ileri seviye bilgi sahibi"
+   },
+   {
+    "OID": 1275,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Güvenli yazılım geliştirme yaşam döngüsüne hakim olmak; (Secure SDLC) "
+   }
+  ],
+  "PERSONAL_CHARACTERISTIC": [
+   {
+    "OID": 1278,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Güçlü iletişim becerilerine sahip, teknik bilgiyi farklı paydaşlara aktarabilen"
+   },
+   {
+    "OID": 1277,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Analitik düşünme yetkinliği yüksek, karmaşık problemleri sistematik şekilde çözebilen"
+   },
+   {
+    "OID": 1280,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "İngilizce teknik dokümanları rahatlıkla okuyup yazabilen, gerektiğinde sunum yapabilen"
+   },
+   {
+    "OID": 1279,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Kurumsal temsil ve dokümantasyon standartlarına önem veren"
+   }
+  ],
+  "JOB_DESCRIPTION": [
+   {
+    "OID": 1282,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Uygulama katmanının yanı sıra, uygulamaların üzerinde çalıştığı sunucuların ve bileşenlerin yapılandırma güvenliğini bağımsız şekilde denetlemek; olası bir sızma öncesinde saldırı yüzeyini, sızma sonrasında ise saldırganın ilerlemesine imkân tanıyabilecek yapılandırma hatalarını proaktif olarak tespit ederek raporlamak. "
+   },
+   {
+    "OID": 1281,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Şirket bünyesinde geliştirilen uygulamaların, konumlandırılan sistemlerin manuel ve otomatize sızma testlerini gerçekleştirmek, bulguları raporlamak, şirket içi Red Team çalışmalarında, App-Sec kontrollerinde bulunmak."
+   },
+   {
+    "OID": 1283,
+    "NOTICE_FORM_OID": 99,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Pozisyon tespit, doğrulama ve raporlama odaklıdır; tespit edilen bulguların çözüm yolları konusunda ilgili ekiplere yol göstermek/destek olmak."
+   }
+  ],
+  "NOTICE_DESCRIPTION": "Offensive Security ekibimiz için Pentester arıyoruz! Bu ilan için Gebze lokasyonunda hibrit sistem olarak çalışma imkanı vardır. Pozisyon kapsamında çalışanlarımızın İstanbul veya Kocaeli bölgesinde ikamet etmesi gerekmektedir.",
+  "TEAM": "Offensive Security",
+  "PPN_DATE": "21/09/2026",
+  "PPN_HOUR": "09:29:03",
+  "STATUS": true,
+  "PUBLISH": true
+ },
+ {
+  "OID": 97,
+  "EXPERIENCE": "+2",
+  "POSITION": "Infrastructure Observability Systems Engineer",
+  "LOCATION": "Ankara",
+  "MANNER_OF_WORK": "Hibrit",
+  "EDUCATION_INFORMATION": [
+   {
+    "OID": 1201,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Üniversitelerin Bilgisayar Mühendisliği veya ilgili bölümlerinden mezun"
+   },
+   {
+    "OID": 1205,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Log Management teknolojileri konusunda deneyimli; özellikle Elasticsearch, Logstash ve Kibana (ELK Stack) konusunda bilgi ve deneyim sahibi"
+   },
+   {
+    "OID": 1209,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "ITIL süreçleri hakkında bilgi sahibi olmak (Event, Performance ve Incident Management)"
+   },
+   {
+    "OID": 1213,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Kubernetes ve Cloud ortamlarında observability alanında bilgi sahibi"
+   },
+   {
+    "OID": 1206,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Linux ve Windows işletim sistemleri konusunda bilgi sahibi"
+   },
+   {
+    "OID": 1202,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Infrastructure Monitoring / Observability alanında tasarım ve yönetim deneyimine sahip"
+   },
+   {
+    "OID": 1210,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Observability alanında AIOps, anomaly detection, event correlation ve machine learning tabanlı monitoring yaklaşımları hakkında bilgi sahibi olmak"
+   },
+   {
+    "OID": 1207,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Python, PowerShell, Bash veya benzeri scripting dillerinden en az birinde izleme, otomasyon veya entegrasyon geliştirebilmek"
+   },
+   {
+    "OID": 1203,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Application Performance Management ve Log Management teknolojileri ve ürünleri hakkında bilgi sahibi"
+   },
+   {
+    "OID": 1211,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "IT Discovery ve CMDB çözümleri ile ilgili bilgi sahibi"
+   },
+   {
+    "OID": 1204,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Monitoring/Observability ürünlerinden en az birinde deneyim sahibi olmak: OBM, SiteScope, Zabbix, Grafana, InfluxDB, Prometheus, AppDynamics, Riverbed AppInternals vb."
+   },
+   {
+    "OID": 1208,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Monitoring ve observability süreçlerinin otomasyonu konusunda deneyimli; Ansible, Operations Orchestration (OO) veya benzeri araçlarla otomasyon geliştirmiş olmak"
+   },
+   {
+    "OID": 1212,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "OpenTelemetry ve distributed tracing konusunda bilgi sahibi olmak"
+   }
+  ],
+  "PERSONAL_CHARACTERISTIC": [
+   {
+    "OID": 1217,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Yeniliklere açık, teknolojik gelişmeleri takip eden, araştırmaya ve sürekli öğrenmeye hevesli"
+   },
+   {
+    "OID": 1214,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Yazılım, altyapı ve diğer teknik ekiplerle etkin iletişim ve iş birliği kurabilen"
+   },
+   {
+    "OID": 1218,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "İyi derecede İngilizce bilen"
+   },
+   {
+    "OID": 1215,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Analitik düşünme ve problem çözme yeteneği güçlü"
+   },
+   {
+    "OID": 1216,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Sorumluluk sahibi ve sonuç odaklı"
+   }
+  ],
+  "JOB_DESCRIPTION": [
+   {
+    "OID": 1221,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Uygulama ve servislerin uçtan uca observability ihtiyaçlarını analiz ederek metrics, logs, traces, health check, alert ve dashboard tasarımlarını gerçekleştirmek"
+   },
+   {
+    "OID": 1225,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Mevcut monitoring yapılarının iyileştirilmesi ve yeni teknolojilerin entegrasyonu için POC çalışmaları gerçekleştirmek"
+   },
+   {
+    "OID": 1222,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Event correlation, anomaly detection ve root cause analysis süreçlerinin geliştirilmesine katkı sağlamak"
+   },
+   {
+    "OID": 1226,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": null
+   },
+   {
+    "OID": 1223,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Observability sistemleri için gerekli özelleştirilmiş script/kod/otomasyon geliştirmek"
+   },
+   {
+    "OID": 1219,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Infrastructure Monitoring, Event Management, Performance Management, Log Management ve APM çözümlerinin tasarım, entegrasyon ve işletim çalışmalarında görev almak"
+   },
+   {
+    "OID": 1220,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Mevcut observability platformlarının sürekliliğini, performansını ve ölçeklenebilirliğini sağlamak; gerekli iyileştirme ve bakım çalışmalarını gerçekleştirmek"
+   },
+   {
+    "OID": 1224,
+    "NOTICE_FORM_OID": 97,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Observability alanındaki yeni teknolojileri takip etmek ve kurum ihtiyaçları doğrultusunda değerlendirmek"
+   }
+  ],
+  "NOTICE_DESCRIPTION": "Inf Systems Monitoring ekibimiz için Infrastructure Observability Systems Engineer arıyoruz! Bu ilan için Ankara lokasyonunda hibrit sistem olarak çalışma imkanı vardır. Pozisyon kapsamında çalışanlarımızın Ankara'da ikamet etmesi gerekmektedir.",
+  "TEAM": "Inf Systems Monitoring",
+  "PPN_DATE": "28/08/2026",
+  "PPN_HOUR": "14:43:45",
+  "STATUS": true,
+  "PUBLISH": true
+ },
+ {
+  "OID": 67,
+  "EXPERIENCE": "+3",
+  "POSITION": "Veri Tabanı - Sistem Yöneticisi",
+  "LOCATION": "Ankara",
+  "MANNER_OF_WORK": "Hibrit",
+  "EDUCATION_INFORMATION": [
+   {
+    "OID": 660,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Üniversitelerin Bilgisayar Mühendisliği ve benzer mühendislik fakültelerinin lisans programlarından mezun"
+   },
+   {
+    "OID": 661,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "En az 3 yıl tecrübeli"
+   },
+   {
+    "OID": 662,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "SQL Server 2019 Administration, Microsoft Windows Servers  2019 konularında tecrübeli"
+   },
+   {
+    "OID": 663,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Tercihen Automic Automation System ve Foglight Performance Monitoring tool konularında tecrübe sahibi"
+   },
+   {
+    "OID": 664,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": null
+   }
+  ],
+  "PERSONAL_CHARACTERISTIC": [
+   {
+    "OID": 643,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Takım çalışmasına yatkın ve iletişim becerisine sahip"
+   },
+   {
+    "OID": 647,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Teknolojik gelişmelere ve yeniliklere açık"
+   },
+   {
+    "OID": 649,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Erkek adaylar için tercihen askerliğini yapmış"
+   },
+   {
+    "OID": 645,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Analitik düşünebilen, araştırmacı, dinamik ve sonuç odaklı"
+   },
+   {
+    "OID": 642,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "İyi seviyede İngilizce bilen"
+   },
+   {
+    "OID": 646,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "İnsan ilişkilerinde başarılı"
+   },
+   {
+    "OID": 644,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Sorumluluk sahibi  "
+   },
+   {
+    "OID": 648,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Kariyerini altyapı sistemleri ile şekillendirmek isteyen"
+   }
+  ],
+  "JOB_DESCRIPTION": [
+   {
+    "OID": 651,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "MS SQL database administration ve karşılaşılan sorunların çözümü için 7x24 gerekli desteği sağlamak."
+   },
+   {
+    "OID": 655,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Sistem yönetimi konusunda gerekli dokümantasyonu ve raporları hazırlamak."
+   },
+   {
+    "OID": 659,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Database sistemler üzerinde high availibity yedeklilik yapısını oluşturmak ve sürdürülmesini sağlamak"
+   },
+   {
+    "OID": 657,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Ödeme sistemleri servisi kapsamında Database performans ve kapasite yönetimi yapmak."
+   },
+   {
+    "OID": 653,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "MS Windows yönetimi ve karşılaşılan sorunların çözümü için 7x24 gerekli desteği sağlamak."
+   },
+   {
+    "OID": 650,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Sistem kurulumu, konfigürasyonu ve güncelleme işlemlerini gerçekleştirmek"
+   },
+   {
+    "OID": 654,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Veri tabanları üzerinde yapılması gereken günlük işlemleri gerçekleştirmek."
+   },
+   {
+    "OID": 658,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Sistem otomizasyon çalışmalarını planlamak ve yürütmek"
+   },
+   {
+    "OID": 652,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Audit ve Complience süreci kapsamında yapılacak database, kullanıcılar ve kullanıcı yetkileri ile ilgili raporların hazırlamak,"
+   },
+   {
+    "OID": 656,
+    "NOTICE_FORM_OID": 67,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Ödeme sistemleri konusunda servis bazlı sistem ve proje yönetimi yapmak."
+   }
+  ],
+  "NOTICE_DESCRIPTION": "Payment Systems Management ekibimiz için Veri Tabanı - Sistem Yöneticisi arıyoruz! Bu ilan için Ankara lokasyonunda hibrit sistem olarak çalışma imkanı vardır. Pozisyon kapsamında çalışanlarımızın Ankara'da ikamet etmesi gerekmektedir.",
+  "TEAM": "Payment Systems Management",
+  "PPN_DATE": "13/10/2025",
+  "PPN_HOUR": "13:32:18",
+  "STATUS": true,
+  "PUBLISH": true
+ },
+ {
+  "OID": 66,
+  "EXPERIENCE": "+3",
+  "POSITION": "System Engineer",
+  "LOCATION": "Ankara",
+  "MANNER_OF_WORK": "Hibrit",
+  "EDUCATION_INFORMATION": [
+   {
+    "OID": 615,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Üniversitelerin Bilgisayar Mühendisliği ve benzer mühendislik fakültelerinin lisans programlarından mezun"
+   },
+   {
+    "OID": 616,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "İyi seviyede İngilizce bilen"
+   },
+   {
+    "OID": 617,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "En az 3 yıl tecrübeli"
+   },
+   {
+    "OID": 618,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Windows IIS, Microsoft Windows Servers 2019, SCCM, PowerShell konularında tecrübeli"
+   },
+   {
+    "OID": 619,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 1,
+    "ITEM_VALUE": "Tercihen AppDynamics, Grafana, InfoEye, Kredi kartı uygulamaları konularında tecrübe sahibi"
+   }
+  ],
+  "PERSONAL_CHARACTERISTIC": [
+   {
+    "OID": 620,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Takım çalışmasına yatkın ve iletişim becerisine sahip"
+   },
+   {
+    "OID": 621,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Sorumluluk sahibi"
+   },
+   {
+    "OID": 622,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Analitik düşünebilen, araştırmacı, dinamik ve sonuç odaklı"
+   },
+   {
+    "OID": 623,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "İnsan ilişkilerinde başarılı"
+   },
+   {
+    "OID": 624,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Teknolojik gelişmelere ve yeniliklere açık"
+   },
+   {
+    "OID": 625,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Kariyerini altyapı sistemleri ile şekillendirmek isteyen"
+   },
+   {
+    "OID": 626,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 2,
+    "ITEM_VALUE": "Erkek adaylar için tercihen askerliğini yapmış"
+   }
+  ],
+  "JOB_DESCRIPTION": [
+   {
+    "OID": 627,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Sistem kurulumu, konfigürasyonu ve güncelleme işlemlerini gerçekleştirmek"
+   },
+   {
+    "OID": 628,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Windows IIS Administration, Web servis yönetimi ve karşılaşılan sorunların çözümü için 7x24 gerekli desteği sağlamak"
+   },
+   {
+    "OID": 629,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Kartlı ödeme sistemleri uygulama yönetimi ve karşılaşılan sorunların çözümü için 7x24 gerekli desteği sağlamak"
+   },
+   {
+    "OID": 630,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Audit ve Complience süreci kapsamında yapılacak sistem ve uygulama kullanıcıları ve kullanıcı yetkileri ile ilgili raporları hazırlamak"
+   },
+   {
+    "OID": 631,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "MS Windows yönetimi ve karşılaşılan sorunların çözümü için 7x24 gerekli desteği sağlamak"
+   },
+   {
+    "OID": 632,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Kartlı ödeme sistemleri uygulamalarında yapılması gereken günlük işlemleri gerçekleştirmek"
+   },
+   {
+    "OID": 633,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Sistem yönetimi konusunda gerekli dokümantasyonu ve raporları hazırlamak"
+   },
+   {
+    "OID": 634,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Ödeme sistemleri konusunda servis bazlı sistem ve proje yönetimi yapmak"
+   },
+   {
+    "OID": 635,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Ödeme sistemleri servisi kapsamında uygulama performans ve kapasite yönetimi yapmak"
+   },
+   {
+    "OID": 636,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Sistem otomizasyon çalışmalarını planlamak ve yürütmek"
+   },
+   {
+    "OID": 637,
+    "NOTICE_FORM_OID": 66,
+    "LIST_TYPE_OID": 3,
+    "ITEM_VALUE": "Windows ve uygulama sistemleri üzerinde high availibity yedeklilik yapısını oluşturmak ve sürdürülmesini sağlamak"
+   }
+  ],
+  "NOTICE_DESCRIPTION": "Payment Systems Management ekibimiz için System Engineer arıyoruz!\n\nBu ilan için Ankara lokasyonunda hibrit sistem olarak çalışma imkanı vardır. Pozisyon kapsamında çalışanlarımızın Ankara'da ikamet etmesi gerekmektedir.",
+  "TEAM": "Payment Systems Management",
+  "PPN_DATE": "07/10/2025",
+  "PPN_HOUR": "08:46:19",
+  "STATUS": true,
+  "PUBLISH": true
+ }
+]
