@@ -137,7 +137,7 @@ def build_report(session: Session, days: int = 90) -> tuple[str, str]:
     rows = load_software(session)
     html = (
         "<div style='font-family:Segoe UI,Arial,sans-serif;max-width:960px'>"
-        f"<h2>JobWatch raporu — son {days} gün ({now():%d.%m.%Y})</h2>"
+        f"<h2>JobRadar raporu — son {days} gün ({now():%d.%m.%Y})</h2>"
         f"<p>Yazılım/BT-yakın ilan: {len(rows)} (tümü), "
         f"aktif {sum(1 for p, _, _ in rows if p.status != 'closed')}</p>"
         + _table("Şirketler", company_report(rows, days))
@@ -146,12 +146,12 @@ def build_report(session: Session, days: int = 90) -> tuple[str, str]:
         + _table(f"Teknoloji trendi (son {days} gün / önceki {days} gün)", tech_report(rows, days))
         + "</div>"
     )
-    return f"JobWatch raporu: son {days} gün", html
+    return f"JobRadar raporu: son {days} gün", html
 
 
 def save_report(html: str) -> str:
     folder = PROJECT_ROOT / "reports"
     folder.mkdir(exist_ok=True)
     path = folder / f"rapor-{now():%Y%m%d}.html"
-    path.write_text(f"<!doctype html><meta charset='utf-8'><title>JobWatch raporu</title>{html}", encoding="utf-8")
+    path.write_text(f"<!doctype html><meta charset='utf-8'><title>JobRadar raporu</title>{html}", encoding="utf-8")
     return str(path)

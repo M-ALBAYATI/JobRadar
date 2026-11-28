@@ -102,7 +102,7 @@ def build_digest(session: Session, hours: int = 24, accept: float = 0.75, review
 
     html = (
         "<div style='font-family:Segoe UI,Arial,sans-serif;max-width:720px'>"
-        f"<h2>JobWatch sabah özeti — {now():%d.%m.%Y}</h2>"
+        f"<h2>JobRadar sabah özeti — {now():%d.%m.%Y}</h2>"
         + _section("Yeni yazılım ilanları", [_item(*r) for r in new_core])
         + _section("Yeni BT-yakın ilanlar", [_item(*r) for r in new_adjacent])
         + _section("Emin değilim (gözden geçir)", [_item(*r) for r in unsure])
@@ -111,7 +111,7 @@ def build_digest(session: Session, hours: int = 24, accept: float = 0.75, review
         + _section("Operasyon", ops, "Sorun yok.")
         + "<p style='color:#999;font-size:12px'>Panel: http://localhost:8501</p></div>"
     )
-    subject = f"JobWatch: {len(new_core)} yeni yazılım ilanı" + (f", {len(unsure)} emin değilim" if unsure else "")
+    subject = f"JobRadar: {len(new_core)} yeni yazılım ilanı" + (f", {len(unsure)} emin değilim" if unsure else "")
     return subject, html, len(new_core)
 
 
@@ -119,5 +119,5 @@ def save_digest(html: str) -> str:
     folder = PROJECT_ROOT / "reports"
     folder.mkdir(exist_ok=True)
     path = folder / f"ozet-{now():%Y%m%d}.html"
-    path.write_text(f"<!doctype html><meta charset='utf-8'><title>JobWatch özeti</title>{html}", encoding="utf-8")
+    path.write_text(f"<!doctype html><meta charset='utf-8'><title>JobRadar özeti</title>{html}", encoding="utf-8")
     return str(path)

@@ -1,6 +1,6 @@
 ---
 name: basvur
-description: JobWatch panelinde taslağı onaylanmış bir iş başvurusunu şirketin portalında (Workday, SuccessFactors, HRPeak, Lever, Oracle HCM, iCIMS vb.) profil bilgileriyle doldurur, CV'yi yükler, dolu formu gösterir ve yalnız kullanıcının açık onayıyla gönderir. "/basvur 1234", "1234 nolu başvuruyu doldur", "başvuru formunu doldur" için.
+description: JobRadar panelinde taslağı onaylanmış bir iş başvurusunu şirketin portalında (Workday, SuccessFactors, HRPeak, Lever, Oracle HCM, iCIMS vb.) profil bilgileriyle doldurur, CV'yi yükler, dolu formu gösterir ve yalnız kullanıcının açık onayıyla gönderir. "/basvur 1234", "1234 nolu başvuruyu doldur", "başvuru formunu doldur" için.
 ---
 
 # Başvuru formunu doldur

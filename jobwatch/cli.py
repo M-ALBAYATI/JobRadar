@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from jobwatch.config import PROJECT_ROOT, get_settings
 from jobwatch.core.clock import now
 
-app = typer.Typer(help="JobWatch - banka/sigorta yazılım ilanı tarayıcısı", no_args_is_help=True)
+app = typer.Typer(help="JobRadar - banka/sigorta yazılım ilanı tarayıcısı", no_args_is_help=True)
 
 
 @app.callback()
@@ -100,8 +100,8 @@ def health(notify: bool = typer.Option(False, "--notify", help="Sağlıksızsa e
         from jobwatch.notify.email import send_summary
         from jobwatch.notify.telegram import send_message_sync
 
-        send_summary("JobWatch: tarama gecikti", f"<p>{message}</p>")
-        send_message_sync(f"⚠️ JobWatch: tarama gecikti. {message}")
+        send_summary("JobRadar: tarama gecikti", f"<p>{message}</p>")
+        send_message_sync(f"⚠️ JobRadar: tarama gecikti. {message}")
     raise typer.Exit(1)
 
 

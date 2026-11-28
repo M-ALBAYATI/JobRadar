@@ -185,7 +185,7 @@ async def run_tour(source_key: str | None = None, kind: str | None = None, trigg
                     logger.info("Telegram: {} yeni çekirdek ilan bildirildi", sent)
                 opened = [s.key for s in sources if s.circuit_state == "open"]
                 if opened:
-                    await send_message("⚠️ JobWatch: devre açık (24 saat beklemede): " + ", ".join(opened))
+                    await send_message("⚠️ JobRadar: devre açık (24 saat beklemede): " + ", ".join(opened))
             except Exception:
                 logger.exception("Telegram bildirimi yapılamadı")
             session.execute(delete(CrawlError).where(CrawlError.occurred_at < now() - CRAWL_ERROR_RETENTION))

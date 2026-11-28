@@ -19,7 +19,7 @@ from jobwatch.ui.views.sources import page_sources
 
 HERE = Path(__file__).parent
 
-st.set_page_config(page_title="JobWatch", page_icon=str(HERE / "logo-icon.svg"), layout="wide")
+st.set_page_config(page_title="JobRadar", page_icon=str(HERE / "logo-icon.svg"), layout="wide")
 # Streamlit sayfa değişince görünmeyen widget'ların anahtarlarını siler; yeniden atamak filtreleri korur.
 for _name in [k for k in st.session_state if str(k).startswith("f_")]:
     st.session_state[_name] = st.session_state[_name]

@@ -105,7 +105,7 @@ def send(search: SavedSearch, items) -> bool:
         return asyncio.run(send_message(render_telegram(search, items)))
     from jobwatch.notify.email import send_summary
 
-    return send_summary(f"JobWatch arama: {search.name} ({len(items)})", render_html(search, items))
+    return send_summary(f"JobRadar arama: {search.name} ({len(items)})", render_html(search, items))
 
 
 def run_due(session: Session, force: bool = False) -> list[tuple[str, int, bool]]:
