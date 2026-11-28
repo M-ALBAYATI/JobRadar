@@ -121,3 +121,35 @@ def test_set_status_marks_applied(data_dir, session):
     assert session.get(JobPosting, posting.id).user_mark == "applied"
     with pytest.raises(ValueError):
         apply.set_status(session, posting.id, "bitti")
+
+
+def test_summarize_posting_and_refusal():
+    client = fake_client("- **Pozisyon:** Backend\n")
+    summary = apply.summarize_posting(client, "Backend Developer", "Banka", "C# ve SQL", {"experience": "5 yıl .NET"},
+                                      [".NET"])
+    assert summary == "- **Pozisyon:** Backend"
+    sent = client.beta.messages.kwargs
+    assert sent["system"] == apply.SUMMARY_SYSTEM
+    assert "5 yıl .NET" in sent["messages"][0]["content"] and "Bildiği teknolojiler: .NET" in sent["messages"][0]["content"]
+    with pytest.raises(ValueError):
+        apply.summarize_posting(fake_client("", stop_reason="refusal"), "x", "y", "z", {}, [])
+
+
+def test_summarize_with_claude_code(monkeypatch):
+    calls = []
+
+    def fake_run(args, **kwargs):
+        calls.append((args, kwargs))
+        return SimpleNamespace(stdout=json.dumps({"is_error": False, "result": "- **Pozisyon:** Backend\n"}), stderr="")
+
+    monkeypatch.setattr(apply.shutil, "which", lambda name: "claude.exe")
+    monkeypatch.setattr(apply.subprocess, "run", fake_run)
+    assert apply.summarize_with_claude_code("Backend", "ING", "C# ve SQL", {}, [".NET"]) == "- **Pozisyon:** Backend"
+    args, kwargs = calls[0]
+    assert args[args.index("--system-prompt") + 1] == apply.SUMMARY_SYSTEM and args[args.index("--tools") + 1] == ""
+    assert "C# ve SQL" in kwargs["input"]
+
+    monkeypatch.setattr(apply.subprocess, "run", lambda args, **kwargs: SimpleNamespace(
+        stdout=json.dumps({"is_error": True, "result": "Not logged in"}), stderr=""))
+    with pytest.raises(ValueError, match="Not logged in"):
+        apply.summarize_with_claude_code("x", "y", "z", {}, [])

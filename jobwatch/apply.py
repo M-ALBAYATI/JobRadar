@@ -46,6 +46,21 @@ biliyormuş gibi yazma; varsa yakın deneyimi dürüstçe öne çıkar.
   pozisyon ve şirket, en güçlü teknik deneyiminiz, ilanın öne çıkan gereksinimi, maaş beklentisi (profilde varsa),
   ne zaman başlayabilirsiniz, çalışma şekli tercihi. Cevaplar 1-4 cümle; ilan İngilizceyse soru ve cevap İngilizce."""
 
+SUMMARY_SYSTEM = """Bir yazılımcı için iş ilanını özetliyorsun. Yalnız onu ilgilendiren kısımları Türkçe, kısa ve
+madde madde yaz; şirket tanıtımını, kültür ve pazarlama cümlelerini at. İlanda olmayan bilgiyi uydurma, olmayan
+satırı hiç yazma. Yalnız şu Markdown biçimini döndür, başına ya da sonuna başka bir şey ekleme:
+
+- **Pozisyon:** rol ve ekip, ne iş yapılacağı (1-2 cümle)
+- **Deneyim:** istenen yıl ve seviye
+- **Teknolojiler:**
+  - ✅ kullanıcının bildiği ya da profilinde geçen teknoloji / beceri
+  - ❌ kullanıcıda olmayan teknoloji / beceri
+- **Çalışma şekli:** uzaktan / hibrit / ofis · şehir
+- **Yan haklar:** yalnız somut olanlar (ücret, prim, sigorta, yemek, eğitim bütçesi vb.)
+
+Teknolojilerde önce zorunluları, sonra "tercih sebebi" olanları "(tercih)" notuyla yaz."""
+
+
 DRAFT_SCHEMA = {
     "type": "object",
     "properties": {
@@ -190,3 +205,52 @@ def draft_application(client, title: str, company: str, description: str, profil
     if text is None:
         raise ValueError(f"metin yanıtı yok (stop_reason={response.stop_reason})")
     return json.loads(text)
+
+
+def summary_text(title: str, company: str, description: str, profile: dict, known: list[str]) -> str:
+    return (
+        f"Kullanıcının deneyimi: {profile.get('experience') or '-'}\n"
+        f"Kısa tanıtımı: {profile.get('intro') or '-'}\n"
+        f"Bildiği teknolojiler: {', '.join(known) or '-'}\n\n"
+        f"Şirket: {company}\nİlan başlığı: {title}\n\nİlan metni:\n{description[:DESCRIPTION_CHARS]}"
+    )
+
+
+def summarize_with_claude_code(title: str, company: str, description: str, profile: dict, known: list[str]) -> str:
+    exe = shutil.which("claude")
+    if exe is None:
+        raise ValueError("claude komutu bulunamadı: Claude Code kurulu değil ya da PATH'te yok")
+    result = subprocess.run(
+        [exe, "-p", "--output-format", "json", "--model", MODEL, "--effort", "low", "--system-prompt", SUMMARY_SYSTEM,
+         "--tools", "", "--strict-mcp-config", "--no-session-persistence"],
+        check=False, input=summary_text(title, company, description, profile, known), capture_output=True,
+        text=True, encoding="utf-8", timeout=CLI_TIMEOUT, cwd=DATA_DIR,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
+    try:
+        output = json.loads(result.stdout)
+    except ValueError:
+        raise ValueError(f"claude -p yanıtı okunamadı: {(result.stderr or result.stdout)[:300]}") from None
+    summary = str(output.get("result") or "").strip()
+    if output.get("is_error") or not summary:
+        raise ValueError(f"claude -p özet vermedi: {summary[:300]}")
+    return summary
+
+
+def summarize_posting(client, title: str, company: str, description: str, profile: dict, known: list[str]) -> str:
+    text = summary_text(title, company, description, profile, known)
+    response = client.beta.messages.create(
+        model=MODEL,
+        max_tokens=4000,
+        betas=["server-side-fallback-2026-07-01"],
+        fallbacks="default",
+        system=SUMMARY_SYSTEM,
+        output_config={"effort": "low"},
+        messages=[{"role": "user", "content": text}],
+    )
+    if response.stop_reason == "refusal":
+        raise ValueError("Claude özeti reddetti")
+    summary = next((b.text for b in response.content if b.type == "text"), "").strip()
+    if not summary:
+        raise ValueError(f"metin yanıtı yok (stop_reason={response.stop_reason})")
+    return summary

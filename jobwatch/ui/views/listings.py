@@ -2,14 +2,16 @@ import html
 import json
 import re
 from collections import Counter
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 import streamlit as st
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from jobwatch.apply import load_profile
 from jobwatch.config import PROJECT_ROOT, get_settings
 from jobwatch.core.clock import now
+from jobwatch.core.text import fold
 from jobwatch.db.engine import get_engine
 from jobwatch.db.fts import search as fts_search
 from jobwatch.db.models import (
@@ -26,6 +28,7 @@ from jobwatch.pipeline.profile import (
     PART_LABEL,
     fit_score,
     fits_fullstack,
+    is_ai,
     knows_main,
     stack_label,
     stack_parts,
@@ -59,20 +62,25 @@ SECTOR_LABEL = {"banka": "Banka", "sigorta": "Sigorta", "fintech": "Fintech", "s
                 "diger": "Diğer"}
 SECTOR_SENIOR_MEDIAN = {"banka": 205, "savunma": 190, "fintech": 188, "e_ticaret": 178}
 WORKPLACE_LABEL = {"remote": "Uzaktan", "hybrid": "Hibrit", "onsite": "Ofis"}
+EXPERIENCE_RE = re.compile(r"(?<!\d)(\d{1,2})(?:\s*(?:-|ila|to)?\s*(\d{1,2}))?\s*\+?\s*(?:years?|yil)\b")
+EXPERIENCE_WORD_RE = re.compile(r"deneyim|tecrube|experience")
 CITY_LABEL = {"istanbul": "İstanbul", "izmir": "İzmir", "canakkale": "Çanakkale", "bodrum mugla": "Bodrum, Muğla",
               "mugla": "Muğla", "eskisehir": "Eskişehir", "sanliurfa": "Şanlıurfa", "diyarbakir": "Diyarbakır",
               "remote": "Uzaktan", "": "Belirtilmemiş"}
 SORT_LABEL = {"fit": "Bildiklerim önce", "posted": "Yayın tarihi", "seen": "İlk görülme"}
+DAYS_LABEL = {3: "Son 3 gün", 7: "Son 1 hafta", 10: "Son 10 gün", 14: "Son 2 hafta", 30: "Son 1 ay"}
 PAGE_SIZE = 20
 PREFS_PATH = PROJECT_ROOT / "data" / "preferences.json"
 FILTER_DEFAULTS = {
     "f_query": "", "f_cities": [], "f_sectors": [], "f_rings": ["core"], "f_fullstack": False, "f_companies": [],
     "f_categories": [], "f_seniority": [], "f_parts": [], "f_status": ["new", "active", "suspected"],
     "f_sources": [], "f_since": None, "f_remote": False, "f_salary": False, "f_young": False, "f_hidden": False,
-    "f_view": "Liste",
+    "f_fit": False, "f_ai": False, "f_days": None, "f_view": "Liste",
 }
 SITE_LABEL = {"linkedin_guest": "LinkedIn", "kariyernet_search": "Kariyer.net", "secretcv": "SecretCV",
               "jooble": "Jooble", "youthall": "Youthall", "techcareer": "Techcareer"}
+SITE_MARK = {"LinkedIn": ("in", "#0A66C2"), "Kariyer.net": ("k", "#8E2C8F"), "SecretCV": ("S", "#E5442E"),
+             "Jooble": ("J", "#2B73E3"), "Youthall": ("Y", "#6A3DE8"), "Techcareer": ("t", "#12A88B")}
 COLUMN_CONFIG = {
     "id": None,
     "İlan": st.column_config.TextColumn(width=300),
@@ -80,6 +88,7 @@ COLUMN_CONFIG = {
     "Yer": st.column_config.TextColumn(width=125),
     "Alan": st.column_config.TextColumn(width=125),
     "Kıdem": st.column_config.TextColumn(width=70),
+    "Yapay zeka": st.column_config.CheckboxColumn(width=80),
     "Yayın": st.column_config.DatetimeColumn(format="DD.MM.YYYY", width=88),
     "Aç": st.column_config.LinkColumn("", display_text=":material/open_in_new:", width=40, help="İlan detayı"),
 }
@@ -114,16 +123,33 @@ def save_pref(name: str) -> None:
     PREFS_PATH.write_text(json.dumps(prefs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def filter_defaults() -> dict:
+    return {**FILTER_DEFAULTS, "f_cities": [fold(load_profile().get("city") or "İstanbul")]}
+
+
 def init_filters() -> None:
-    for name, value in FILTER_DEFAULTS.items():
-        st.session_state.setdefault(name, list(value) if isinstance(value, list) else value)
     prefs = load_prefs()
+    for name, value in filter_defaults().items():
+        value = prefs.get(name[2:], value)
+        st.session_state.setdefault(name, list(value) if isinstance(value, list) else value)
+    if isinstance(st.session_state.f_since, str):
+        st.session_state.f_since = date.fromisoformat(st.session_state.f_since)
     st.session_state.setdefault("f_known", prefs.get("known", [".NET"]))
     st.session_state.setdefault("f_sort", prefs.get("sort", "fit"))
 
 
+def save_filters() -> None:
+    prefs = load_prefs()
+    old = dict(prefs)
+    for name in FILTER_DEFAULTS:
+        value = st.session_state.get(name)
+        prefs[name[2:]] = value.isoformat() if isinstance(value, date) else value
+    if prefs != old:
+        PREFS_PATH.write_text(json.dumps(prefs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def clear_filters() -> None:
-    for name, value in FILTER_DEFAULTS.items():
+    for name, value in filter_defaults().items():
         if name != "f_view":
             st.session_state[name] = list(value) if isinstance(value, list) else value
 
@@ -207,11 +233,11 @@ def live_status(session: Session) -> str:
 
 def sidebar(opts: dict, live: str) -> None:
     cities = opts["cities"]
-    changed = {name for name, value in FILTER_DEFAULTS.items()
+    changed = {name for name, value in filter_defaults().items()
                if name != "f_view" and st.session_state.get(name) != value}
     place_n = len(changed & {"f_cities", "f_remote"})
     company_n = len(changed & {"f_sectors", "f_companies"})
-    role_n = len(changed & {"f_rings", "f_categories", "f_seniority", "f_parts", "f_fullstack", "f_young"})
+    role_n = len(changed & {"f_rings", "f_categories", "f_seniority", "f_parts", "f_young"})
     other_n = len(changed & {"f_status", "f_sources", "f_since", "f_salary", "f_hidden"})
     count = len(changed)
     with st.sidebar:
@@ -222,8 +248,17 @@ def sidebar(opts: dict, live: str) -> None:
                           key="jw-fhead"):
             st.html("<div class='jw-fhead'>Filtreler</div>", width="content")
             if count:
-                st.button(f"Temizle ({count})", on_click=clear_filters, icon=":material/filter_alt_off:",
+                st.button(f"Filtreleri sıfırla ({count})", on_click=clear_filters, icon=":material/filter_alt_off:",
                           type="tertiary")
+        st.checkbox("Full stack'e uygun", key="f_fullstack",
+                    help="Geliştirici / backend / frontend ilanları ve hem backend hem frontend teknolojisi isteyen "
+                         "diğer yazılım ilanları (yalnız mobil olanlar hariç)")
+        st.checkbox("Bana uygun", key="f_fit", help="Bildiğin ana teknolojilere uyan ilanlar (✓ Sana uygun)")
+        st.checkbox("Yapay zeka", key="f_ai",
+                    help="Başlığında AI, LLM, ML, GenAI, agentic, yapay zeka, veri bilimi gibi bir ifade geçen ya da "
+                         "Veri bilimi / AI alanında olup LLM / ML isteyen ilanlar")
+        st.pills("Yayın tarihi", list(DAYS_LABEL), key="f_days", format_func=lambda d: DAYS_LABEL[d],
+                 label_visibility="collapsed")
         with st.container(key="jw-filters", gap=None):
             with st.expander(f"Bildiğim teknolojiler :gray-badge[{len(st.session_state.f_known)}]", icon=":material/code:"):
                 st.multiselect("Bildiğim teknolojiler", list(get_taxonomy().tech_patterns), key="f_known",
@@ -240,7 +275,8 @@ def sidebar(opts: dict, live: str) -> None:
             with st.expander(f"Konum :primary-badge[{place_n}]" if place_n else "Konum", icon=":material/location_on:",
                              expanded=bool(place_n)):
                 st.multiselect("Şehir", sorted(cities, key=lambda c: (-cities[c], city_label(c))), key="f_cities",
-                               format_func=lambda c: f"{city_label(c)} ({cities[c]})", placeholder="Tüm şehirler")
+                               format_func=lambda c: f"{city_label(c)} ({cities[c]})", placeholder="Tüm şehirler",
+                               help="Uzaktan ilanlar her şehir seçiminde gösterilir")
                 st.toggle("Uzaktan / hibrit", key="f_remote")
             with st.expander(f"Sektör ve şirket :primary-badge[{company_n}]" if company_n else "Sektör ve şirket",
                              icon=":material/apartment:", expanded=bool(company_n)):
@@ -262,9 +298,6 @@ def sidebar(opts: dict, live: str) -> None:
                 st.multiselect("Stack'te olsun", list(PART_LABEL), key="f_parts", placeholder="Back / Front / DB",
                                format_func=lambda p: PART_LABEL[p],
                                help="Seçilenlerin hepsi: kategori ya da teknoloji etiketinden (ör. Back + DB)")
-                st.toggle("Full stack profili", key="f_fullstack",
-                          help="Geliştirici / backend / frontend ilanları ve hem backend hem frontend teknolojisi isteyen "
-                               "diğer yazılım ilanları (yalnız mobil olanlar hariç)")
                 st.toggle("Yalnızca genç yetenek", key="f_young")
             with st.expander(f"Diğer filtreler :primary-badge[{other_n}]" if other_n else "Diğer filtreler", icon=":material/tune:",
                              expanded=bool(other_n)):
@@ -292,13 +325,17 @@ def apply_filters(rows, sources: dict[int, str], sectors: dict[int, str]) -> lis
             not f.f_rings or ring in f.f_rings,
             not f.f_status or posting.status in f.f_status,
             not f.f_seniority or (cls is not None and cls.seniority in f.f_seniority),
-            not f.f_cities or (posting.city_norm or "") in f.f_cities,
+            not f.f_cities or (posting.city_norm or "") in f.f_cities or posting.city_norm == "remote"
+            or posting.workplace_type == "remote",
             not source_ids or posting.primary_source_id in source_ids,
             since is None or posting.first_seen_at >= since,
+            not f.f_days or (posting.posted_at or posting.first_seen_at) >= now() - timedelta(days=f.f_days),
             not f.f_young or (cls is not None and cls.category == "young_talent"),
             not f.f_remote or posting.workplace_type in ("remote", "hybrid"),
             not f.f_salary or posting.salary_min is not None,
             not f.f_fullstack or fits_fullstack(cls, posting.tech_tags_json),
+            not f.f_fit or knows_main(posting.tech_tags_json, f.f_known),
+            not f.f_ai or is_ai(cls, posting.title_norm, posting.tech_tags_json),
             not f.f_parts or set(f.f_parts) <= stack_parts(cls, posting.tech_tags_json),
             f.f_hidden or posting.user_mark != "not_interested",
         ]
@@ -328,6 +365,7 @@ def to_table(rows, known: list[str]) -> list[dict]:
             "Yer": place(posting),
             "Alan": CATEGORY_LABEL.get(cls.category, cls.category) if cls else "",
             "Kıdem": SENIORITY_LABEL.get(cls.seniority, cls.seniority) if cls else "",
+            "Yapay zeka": is_ai(cls, posting.title_norm, posting.tech_tags_json),
             "Teknoloji": hits + [t for t in json.loads(posting.tech_tags_json or "[]") if t not in hits],
             "Yayın": posting.posted_at or posting.first_seen_at,
             "Aç": f"/ilan?id={posting.id}",
@@ -347,7 +385,8 @@ def mark_buttons(table: list[dict], selection_key: str) -> None:
     cols[4].caption(f"{len(ids)} ilan seçili" if ids else "İşaretlemek için tablodan satır seçin")
 
 
-def card_top(posting: JobPosting, company_name: str | None, sector: str, domain: str | None, places: list[str]) -> str:
+def card_top(posting: JobPosting, company_name: str | None, sector: str, domain: str | None, places: list[str],
+             fit: bool, ai: bool) -> str:
     new = posting.first_seen_at >= now() - timedelta(hours=24)
     name = company_name or posting.company_name or ""
     initials = "".join(w[0] for w in re.findall(r"\w+", name)[:2]).upper()
@@ -355,14 +394,40 @@ def card_top(posting: JobPosting, company_name: str | None, sector: str, domain:
     if domain:
         logo += f"<img src='https://www.google.com/s2/favicons?domain={domain}&sz=64' alt=''>"
     logo += "</span>"
-    top = f"<div class='jw-top'>{logo}<span class='jw-co'>{html.escape(name)}</span>"
+    top = f"<div class='jw-top'>{logo}<span class='jw-co'>{html.escape(name)}</span><span class='jw-co-sub'>"
     if sector != "diger":
         top += f"<span class='jw-sec'>{SECTOR_LABEL[sector]}</span>"
-    if places:
-        top += f"<span class='jw-src' title='Bulunduğu yer'>{icon('public')}{' · '.join(places)}</span>"
+    for label in places:
+        if label in SITE_MARK:
+            text, color = SITE_MARK[label]
+            top += (f"<span class='jw-src' title='Bulunduğu yer'><b class='jw-site' style='background:{color}'>{text}</b>"
+                    f"{label}</span>")
+        elif domain:
+            top += (f"<span class='jw-src' title='Şirketin kendi kariyer sitesi'><img class='jw-site' alt='' "
+                    f"src='https://www.google.com/s2/favicons?domain={domain}&sz=64'>{label}</span>")
+        else:
+            top += f"<span class='jw-src' title='Şirketin kendi kariyer sitesi'>{icon('apartment')}{label}</span>"
+    top += "</span><span class='jw-badges'>"
     if new:
         top += "<span class='jw-pill new'>Yeni</span>"
-    return top + "</div>"
+    if fit:
+        top += "<span class='jw-pill fit' title='Bildiğin ana teknolojilere uyuyor'>✓ Sana uygun</span>"
+    if ai:
+        top += "<span class='jw-pill ai'>Yapay zeka</span>"
+    return top + "</span></div>"
+
+
+def experience_need(text: str | None) -> str:
+    for m in EXPERIENCE_RE.finditer(text or ""):
+        low = int(m.group(1))
+        high = int(m.group(2)) if m.group(2) else None
+        if not 1 <= low <= 15 or (high is not None and not low < high <= 20):
+            continue
+        # "75 yıllık şirket" gibi sayılar deneyim sayılmasın: yakınında deneyim sözcüğü aranır.
+        if not EXPERIENCE_WORD_RE.search(text[max(0, m.start() - 50):m.end() + 90]):
+            continue
+        return f"{low}-{high} yıl deneyim" if high else f"{low}+ yıl deneyim"
+    return ""
 
 
 def card_body(posting: JobPosting, cls: Classification | None, accept: float, hits: list[str],
@@ -402,8 +467,10 @@ def card_body(posting: JobPosting, cls: Classification | None, accept: float, hi
     tags = json.loads(posting.tech_tags_json or "[]")
     chips = [f"<span class='jw-t hit'>✓ {e(t)}</span>" for t in hits]
     chips += [f"<span class='jw-t'>{e(t)}</span>" for t in tags if t not in hits][:max(0, 8 - len(hits))]
+    need = experience_need(posting.description_norm)
+    exp = f"<span class='jw-exp'>{icon('work_history')}{need}</span>" if need else ""
     meta = (f"<div class='jw-meta'><span>{icon('location_on')}{e(place(posting) or 'Yer belirtilmemiş')}</span>"
-            f"{date}{rep}{deadline}</div>")
+            f"{exp}{date}{rep}{deadline}</div>")
     return meta, f"<div class='jw-tech'>{pill_html}{''.join(chips)}</div>" if pills or chips else ""
 
 
@@ -411,13 +478,15 @@ def job_cards(rows, accept: float, key: str, known: list[str], reposts: dict, se
               domains: dict[int, str | None], places: dict[int, list[str]]) -> None:
     shown = st.session_state.get(f"{key}_shown", PAGE_SIZE)
     grid = st.session_state.f_view == "Kart"
-    with st.container(key=f"jw-{'kart' if grid else 'liste'}"):
-        cols = st.columns(3 if grid else 1, gap="small")
+    box = st.container(key=f"jw-{'kart' if grid else 'liste'}")
+    cols = box.columns(3 if grid else 1, gap="small")
     for i, (posting, company_name, cls) in enumerate(rows[:shown]):
+        if grid and i and i % 3 == 0:
+            cols = box.columns(3, gap="small")
         hits = tech_hits(posting.tech_tags_json, known)
         fit = knows_main(posting.tech_tags_json, known)
         top = card_top(posting, company_name, sectors.get(posting.company_id, "diger"), domains.get(posting.company_id),
-                       places.get(posting.id, []))
+                       places.get(posting.id, []), fit, is_ai(cls, posting.title_norm, posting.tech_tags_json))
         meta, chips = card_body(posting, cls, accept, hits, reposts.get(posting.id, (0, [])))
         with cols[i % len(cols)].container(border=True, key=f"{'fit' if fit else 'card'}-{key}-{posting.id}"):
             if grid:
@@ -426,7 +495,7 @@ def job_cards(rows, accept: float, key: str, known: list[str], reposts: dict, se
                 st.html(meta + chips)
                 actions = st.container(horizontal=True, key=f"act-{key}-{posting.id}")
             else:
-                left, mid, right = st.columns([5, 4, 1.7], gap="small", vertical_alignment="center")
+                left, mid, right = st.columns([5, 4, 2], gap="small", vertical_alignment="center")
                 with left:
                     st.html(top)
                     st.page_link(PAGES["detail"], label=md_escape(posting.title), query_params={"id": str(posting.id)})
@@ -436,8 +505,7 @@ def job_cards(rows, accept: float, key: str, known: list[str], reposts: dict, se
                 actions = right.container(horizontal=True, horizontal_alignment="right", key=f"act-{key}-{posting.id}")
             actions.link_button("İlana git" if grid else "", posting.url, icon=":material/open_in_new:",
                                 help="İlana git")
-            if actions.button("Başvur" if grid else "", key=f"{key}-apply-{posting.id}", icon=":material/send:",
-                              help="Başvur"):
+            if actions.button("Başvur", key=f"{key}-apply-{posting.id}", help="Başvur"):
                 st.switch_page(PAGES["apply"], query_params={"id": str(posting.id)})
             if actions.button("", key=f"{key}-applied-{posting.id}", icon=":material/check:", help="Başvurdum"):
                 set_mark([posting.id], "applied")
@@ -497,9 +565,11 @@ def list_page(scope: str) -> None:
         else:
             rows = posting_rows(session)
     sidebar(opts, live)
+    save_filters()
     known = st.session_state.f_known
     rows = sort_rows(apply_filters(rows, opts["sources"], opts["sectors"]), known)
     fit = sum(1 for r in rows if knows_main(r[0].tech_tags_json, known))
+    ai = sum(1 for r in rows if is_ai(r[2], r[0].title_norm, r[0].tech_tags_json))
     if scope == "today":
         ids = {r[0].id for r in rows}
         title, tip = "Bugün", "Son 24 saatte yeni, güncellenen ya da yeniden açılan ilanlar"
@@ -507,10 +577,12 @@ def list_page(scope: str) -> None:
             ("yeni", len({pid for pid, t in changes if t in ("created", "reopened")} & ids), "a"),
             ("bildiklerine uyan", fit, "g"),
             ("full stack'e uygun", sum(1 for r in rows if fits_fullstack(r[2], r[0].tech_tags_json)), "b"),
+            ("yapay zeka", ai, "ai"),
         ]
     else:
         title, tip = "Tüm ilanlar", "Filtrelere uyan bütün ilanlar"
-        kpis = [("ilan", len(rows), "")] + ([("bildiklerinle eşleşiyor", fit, "g")] if known else [])
+        kpis = ([("ilan", len(rows), "")] + ([("bildiklerinle eşleşiyor", fit, "g")] if known else [])
+                + [("yapay zeka", ai, "ai")])
     head = (f"<div class='jw-bar'><span class='jw-h1'>{title}</span><span class='jw-i' title='{tip}'>info</span>"
             + "".join(f"<span class='jw-k {tone}'><b>{value}</b>{label}</span>" for label, value, tone in kpis)
             + "</div>")

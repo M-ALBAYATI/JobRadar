@@ -462,6 +462,7 @@ def apply_update(session: Session, posting: JobPosting, raw: RawJob, norm: Norma
         posting.description = norm.description
         posting.description_norm = norm.description_norm
         posting.summary = norm.summary
+        posting.ai_summary = None
     posting.title_norm = norm.title_norm
     posting.url = raw.url
     posting.apply_url = raw.apply_url or posting.apply_url

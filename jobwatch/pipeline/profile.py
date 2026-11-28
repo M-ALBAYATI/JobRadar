@@ -1,4 +1,5 @@
 import json
+import re
 
 from jobwatch.db.models import Classification
 
@@ -8,6 +9,9 @@ DB_TECH = {"SQL Server", "Oracle", "PostgreSQL", "MongoDB"}
 MOBILE_TECH = {"Swift", "Kotlin", "Flutter"}
 STACK_CATEGORIES = {"fullstack", "backend", "frontend", "developer_general"}
 PART_LABEL = {"back": "Back", "front": "Front", "db": "DB"}
+AI_TECH = {"LLM", "ML"}
+AI_TITLE_RE = re.compile(r"\b(ai|llm|llmops|genai|agentic|ml|mlops|nlp|yapay zeka|machine learning|makine ogrenmesi|"
+                         r"deep learning|derin ogrenme|data scien\w*|veri bilim\w*|computer vision|prompt)\b")
 
 
 def stack_parts(cls: Classification | None, tech_tags_json: str | None) -> set[str]:
@@ -61,3 +65,11 @@ def fits_fullstack(cls: Classification | None, tech_tags_json: str | None) -> bo
         tags = set(json.loads(tech_tags_json or "[]"))
         return not (tags & MOBILE_TECH and not parts & {"back", "front"})
     return "back" in parts and "front" in parts
+
+
+# Açıklamada geçen ML/LLM etiketi tek başına yetmez (ör. DBA ilanında "machine learning"); başlık ya da kategori gerekir.
+def is_ai(cls: Classification | None, title_norm: str | None, tech_tags_json: str | None) -> bool:
+    if AI_TITLE_RE.search(title_norm or ""):
+        return True
+    tags = set(json.loads(tech_tags_json or "[]"))
+    return cls is not None and cls.category == "data_science_ml" and bool(tags & AI_TECH)

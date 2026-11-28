@@ -1,4 +1,5 @@
 import html
+import shutil
 import subprocess
 
 import anthropic
@@ -15,7 +16,7 @@ from jobwatch.apply import (
     save_application,
     set_status,
 )
-from jobwatch.config import get_settings
+from jobwatch.config import PROJECT_ROOT, get_settings
 from jobwatch.core.clock import now
 from jobwatch.db.engine import get_engine
 from jobwatch.db.models import Company, JobPosting
@@ -58,6 +59,20 @@ def make_draft(posting: JobPosting, company_name: str, portal: str) -> None:
     for name in [k for k in st.session_state if str(k).startswith(f"ap-{posting.id}-")]:
         del st.session_state[name]
     st.rerun()
+
+
+def start_claude(posting_id: int) -> None:
+    exe = shutil.which("claude")
+    if exe is None:
+        st.session_state.claude_error = "Claude Code bulunamadı: claude komutu kurulu değil ya da PATH'te yok."
+        return
+    try:
+        subprocess.Popen([exe, f"/basvur {posting_id}", "--permission-mode", "auto"], cwd=PROJECT_ROOT,
+                         creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0))
+    except OSError as exc:
+        st.session_state.claude_error = f"Claude Code açılamadı: {exc}"
+        return
+    st.session_state.claude_started = posting_id
 
 
 def page_apply() -> None:
@@ -132,9 +147,11 @@ def page_apply() -> None:
             application["status"] = "approved"
             application["approved_at"] = now().isoformat(timespec="seconds")
         save_application(application)
+        if approve and not linkedin:
+            start_claude(posting_id)
         st.rerun()
     if status == "draft":
-        st.caption("Taslağı onaylayınca form adımına geçilir.")
+        st.caption("Taslağı onaylayınca Claude yeni bir pencerede açılır ve formu kendisi doldurmaya başlar.")
         return
 
     st.divider()
@@ -151,8 +168,14 @@ def page_apply() -> None:
         t2.code(draft["cover_letter_en"], language=None, wrap_lines=True)
     else:
         st.markdown("#### 2 · Formu Claude doldurur")
-        st.write("Bu proje klasöründe açılmış bir Claude sohbetine şunu yazın:")
-        st.code(f"/basvur {posting_id}", language=None)
+        if "claude_error" in st.session_state:
+            st.error(st.session_state.pop("claude_error"))
+        elif st.session_state.get("claude_started") == posting_id and status == "approved":
+            st.info("Claude yeni bir pencerede açıldı ve formu dolduruyor. Gönder'den önce o pencerede onayınızı "
+                    "soracak.")
+        if status == "approved" and st.button("Claude'u yeniden aç", icon=":material/smart_toy:"):
+            start_claude(posting_id)
+            st.rerun()
         st.caption("Claude portalı kendi tarayıcısında açar, formu profilinizle ve bu taslakla doldurur, CV'yi yükler. "
                    "Şifreyi, doğrulama kodunu ve CAPTCHA'yı siz girersiniz; hesap açmadan önce sorar. Dolu formun "
                    "ekran görüntüsünü gösterir ve Gönder'e yalnız siz açıkça onay verince basar.")

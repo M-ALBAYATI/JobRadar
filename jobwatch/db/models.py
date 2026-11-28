@@ -102,6 +102,7 @@ class JobPosting(Base):
     description: Mapped[str | None] = mapped_column(Text)
     description_norm: Mapped[str | None] = mapped_column(Text)
     summary: Mapped[str | None] = mapped_column(Text)
+    ai_summary: Mapped[str | None] = mapped_column(Text)
     tech_tags_json: Mapped[str | None] = mapped_column(Text)
     miss_count: Mapped[int] = mapped_column(Integer, default=0)
     is_seen_by_user: Mapped[bool] = mapped_column(Boolean, default=False)

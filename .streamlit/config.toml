@@ -1,17 +1,18 @@
 [theme]
 base = "dark"
 primaryColor = "#D946EF"
-backgroundColor = "#1E1A2E"
-secondaryBackgroundColor = "#2A2440"
-textColor = "#F4F1F8"
-baseRadius = "0.75rem"
-borderColor = "#3B3452"
+backgroundColor = "#0F1220"
+secondaryBackgroundColor = "#1C2131"
+textColor = "#EDEEF3"
+baseRadius = "0.6rem"
+borderColor = "#262C3D"
 linkColor = "#7DD3FC"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
 
 [theme.sidebar]
-backgroundColor = "#1D1330"
-secondaryBackgroundColor = "#2A1C40"
-borderColor = "#4A2E66"
+backgroundColor = "#141826"
+secondaryBackgroundColor = "#1C2131"
+borderColor = "#1F2433"
 
 [client]
 toolbarMode = "minimal"

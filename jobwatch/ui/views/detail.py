@@ -1,10 +1,14 @@
 import html
 import json
+import subprocess
 
+import anthropic
 import streamlit as st
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from jobwatch.apply import load_profile, summarize_posting, summarize_with_claude_code
+from jobwatch.config import get_settings
 from jobwatch.core.clock import now
 from jobwatch.db.engine import get_engine
 from jobwatch.db.models import (
@@ -47,6 +51,12 @@ def merge_postings(posting_id: int, target_id: int) -> None:
         diff = json.dumps({"from": posting_id, "into": target_id})
         for pid in (posting_id, target_id):
             session.add(JobChange(job_posting_id=pid, change_type="merged", field_diffs_json=diff, occurred_at=current))
+        session.commit()
+
+
+def save_ai_summary(posting_id: int, summary: str | None) -> None:
+    with Session(get_engine()) as session:
+        session.get(JobPosting, posting_id).ai_summary = summary
         session.commit()
 
 
@@ -95,7 +105,7 @@ def page_detail() -> None:
         f"durum: **{STATUS_LABEL.get(posting.status, posting.status)}**"
         + (f" ({posting.close_reason})" if posting.close_reason else "")
     )
-    if st.button("Başvur", type="primary", icon=":material/send:"):
+    if st.button("Başvur", type="primary"):
         st.switch_page(PAGES["apply"], query_params={"id": str(posting_id)})
     dates = [
         ("Yayın", long_date(posting.posted_at) if posting.posted_at else "-",
@@ -128,10 +138,34 @@ def page_detail() -> None:
 
     left, right = st.columns([2, 1])
     with left:
-        if posting.summary:
-            st.markdown(f"> {posting.summary}")
-        st.markdown("#### Tam metin")
-        st.write(posting.description or "(açıklama yok)")
+        summary = posting.ai_summary
+        key = get_settings().anthropic_api_key
+        if summary is None and posting.description and (key or st.button("Özet çıkar", icon=":material/summarize:")):
+            args = (posting.title, company.name if company else (posting.company_name or ""), posting.description,
+                    load_profile(), st.session_state.f_known)
+            try:
+                with st.spinner("Claude ilanı özetliyor…"):
+                    if key:
+                        summary = summarize_posting(anthropic.Anthropic(api_key=key), *args)
+                    else:
+                        summary = summarize_with_claude_code(*args)
+                save_ai_summary(posting_id, summary)
+                st.rerun()
+            except (anthropic.APIError, ValueError, OSError, subprocess.TimeoutExpired) as exc:
+                st.caption(f"Özet alınamadı: {exc}")
+        if summary:
+            st.markdown("#### Özet")
+            st.markdown(summary)
+            if st.button("Özeti yenile", icon=":material/refresh:"):
+                save_ai_summary(posting_id, None)
+                st.rerun()
+            with st.expander("Tam metin"):
+                st.write(posting.description)
+        else:
+            if posting.summary:
+                st.markdown(f"> {posting.summary}")
+            st.markdown("#### Tam metin")
+            st.write(posting.description or "(açıklama yok)")
     with right:
         st.markdown("#### Kaynaklar")
         for link, key in links:
