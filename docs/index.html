@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobRadar — Proje Tanıtımı</title>
+<link rel="icon" type="image/svg+xml" href="jobradar-icon.svg">
+<meta name="description" content="JobRadar: Türkiye'deki banka, sigorta ve teknoloji şirketlerinin yazılım ilanlarını tarayan, sınıflandıran ve yapay zekâ ile başvuruya hazırlayan kişisel araç. Mübarek ALBAYATI.">
+<style>
+:root{--bg:#10131b;--panel:#171b26;--line:#272d3d;--tx:#e6e8ef;--mut:#9aa1b5;--acc:#d946ef;--acc2:#f0abfc;--edge:#6b2a7a;--bk:#4fc3f7;--sg:#86efac;--tk:#fdba74;--ai:#f0abfc;--ex:#fde68a;--sy:#c4b5fd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--acc2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(135deg,#3d0f4d 0%,#21102f 55%,#10131b 100%);border-bottom:1px solid var(--line)}
+header .wrap{padding-top:32px;padding-bottom:28px}
+.brand{display:flex;align-items:center;gap:16px}.brand img{flex:none;width:76px;height:76px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);border:1px solid var(--edge);border-radius:20px;padding:3px 12px}
+h1{font-size:44px;line-height:1.1;margin:16px 0 12px;letter-spacing:-.01em}
+h1 span{color:var(--acc)}
+.lead{font-size:18px;color:#cfd3e0;max-width:760px;margin:0}
+.owner{margin-top:14px;color:var(--mut);font-size:14px}
+.ozet{margin-top:20px;max-width:760px;background:rgba(23,27,38,.7);border:1px solid var(--edge);border-radius:14px;padding:14px 18px}
+.ozet>b{color:var(--acc2);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.ozet ul{margin:8px 0 0;padding-left:18px;color:#d5d9e5}
+.ozet li{margin:4px 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.p{background:var(--acc);color:#2a0833}
+.btn.s{border:1px solid var(--edge);color:var(--tx)}
+.note{margin-top:22px;font-size:13px;color:var(--mut);max-width:760px;border-left:3px solid var(--edge);padding-left:12px}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(16,19,27,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;padding-bottom:12px}
+nav.toc a{white-space:nowrap;color:#cfd3e0;text-decoration:none;font-size:15px;font-weight:600;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);transition:background .15s,border-color .15s,color .15s}
+nav.toc a:hover{border-color:#a43bb8;color:#fff}
+nav.toc a.on{background:var(--acc);border-color:var(--acc);color:#2a0833}
+main section{display:none}
+main section.on{display:block}
+section{padding:36px 0 8px}
+h2{font-size:28px;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 28px;max-width:780px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:#c3c8d6;font-size:14px}
+.card ul{margin:8px 0 0;padding-left:18px;color:#c3c8d6;font-size:14px}
+.card li{margin:3px 0}
+.k{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;margin-bottom:10px;color:#111}
+.stat{font-size:30px;font-weight:700;color:var(--acc);line-height:1.1}
+.stat small{display:block;font-size:13px;font-weight:400;color:var(--mut);margin-top:4px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:stretch}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.step b{display:block;font-size:12px;color:var(--acc2);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.step h4{margin:0 0 6px;font-size:16px}
+.step p{margin:0;font-size:13px;color:#c3c8d6}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--acc);font-size:18px}
+.shot{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.shot a{display:block}
+.shot.wide{max-width:100%}
+.shot figcaption{padding:10px 14px;font-size:13px;color:var(--mut)}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 0}
+.chain span{background:#1f2433;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px}
+.chain i{color:var(--acc);font-style:normal}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--acc2);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td:first-child{font-weight:600;white-space:nowrap}
+code{background:#1f2433;border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:13px}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:13px}
+@media (max-width:860px){.g3{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.step::after{display:none}}
+@media (max-width:600px){nav.toc .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav.toc .wrap::-webkit-scrollbar{display:none}nav.toc a{font-size:14px;padding:8px 14px}.wrap{padding:0 16px}h1{font-size:32px}.lead{font-size:16px}.g3,.g2,.flow{grid-template-columns:1fr}td:first-child{white-space:normal}section{padding-top:40px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <div class="brand"><img src="jobradar-icon.svg" alt=""><span class="tag">Proje tanıtımı · kişisel araç</span></div>
+  <h1><span>JobRadar</span> — yazılım ilanlarının radarı</h1>
+  <p class="lead">Türkiye'deki banka, sigorta ve teknoloji şirketlerinin yazılım ilanlarını şirketlerin kariyer sitelerinden, başvuru platformlarından ve
+   ilan sitelerinden toplayan; sınıflandırıp tek panelde gösteren ve yapay zekâ ile başvuruya hazırlayan, kendi geliştirdiğim bir araç.</p>
+  <div class="ozet"><b>Kısaca</b>
+   <ul><li><b>Tarama:</b> 100'ü aşkın şirket, 24 aktif kaynak; her turda yeni, güncellenen ve kaldırılan ilanlar ayrı işaretlenir.</li>
+   <li><b>Sınıflandırma:</b> ilan yazılımla ilgili mi, hangi alan ve kıdem, hangi teknolojiler; kural motoru, emin olunmayanda Claude ikinci görüşü.</li>
+   <li><b>Panel:</b> Bugün ve Tüm ilanlar; full stack, bana uygun, yapay zekâ, şehir ve tarih filtreleri; bildiğim teknolojilere göre sıralama.</li>
+   <li><b>Yapay zekâ ile başvuru:</b> ilan özeti, ön yazı ve form cevabı taslağı; portal formunu onayımla dolduran Claude becerisi.</li>
+   <li><b>Takip:</b> sınavlı kamu alımları, kaynak sağlığı, şirket ve teknoloji raporları.</li></ul></div>
+  <div class="owner">Fikir, tasarım, logo ve geliştirme: <b style="color:#e6e8ef">Mübarek ALBAYATI</b></div>
+  <div class="cta">
+   <a class="btn p" href="https://github.com/M-ALBAYATI/JobRadar">Kaynak kodu →</a>
+   <a class="btn s" href="#nasil">Nasıl çalışır</a>
+  </div>
+  <p class="note">Ekran görüntülerindeki ilanlar şirketlerin herkese açık ilanlarıdır. Profil, CV ve başvuru taslakları gösterilmez;
+   bu dosyalar ve veritabanı repoya girmez. Araç tek bir Windows makinesinde, kişisel kullanım için çalışır.</p>
+ </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+ <a href="#ne">Ne işe yarar</a><a href="#icerik">Neler içerir</a><a href="#nasil">Nasıl çalışır</a><a href="#kaynak">Kaynaklar</a><a href="#yetkinlik">Yetkinlikler</a>
+ <a href="#yz">Yapay zekâ ile başvuru</a><a href="#test">Testler</a><a href="#ekran">Ekranlar</a><a href="#araclar">Araçlar</a><a href="#teknik">Teknik</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="ne">
+ <h2>Ne işe yarar</h2>
+ <p class="sub">Bankaların ve sigorta şirketlerinin yazılım ilanları onlarca kariyer sitesine, farklı başvuru platformlarına ve ilan sitelerine dağılmıştır;
+  çoğu ilan sitelerine hiç düşmez. JobRadar bunları her gün tarar, yazılımla ilgili olanları ayıklar ve tek listede toplar.</p>
+ <div class="grid g3">
+  <div class="card"><h3>Hiçbir ilanı kaçırmamak</h3><p>Şirketin kendi portalı, Workday / Oracle / iCIMS gibi platformlar ve ilan siteleri birlikte taranır; aynı ilan birden çok yerde görünse de tek kayıt olur.</p></div>
+  <div class="card"><h3>Yalnız uygun ilanı görmek</h3><p>Her ilan alan, kıdem ve teknolojiye göre etiketlenir. Bildiğim teknolojilere uyanlar öne alınır, bilmediğim ana dili isteyenler geriye düşer.</p></div>
+  <div class="card"><h3>Başvuruyu hızlandırmak</h3><p>İlanın kısa özeti, ön yazı ve form cevabı taslağı yapay zekâ ile hazırlanır; portal formu onayımla doldurulur.</p></div>
+ </div>
+ <div class="grid g3" style="margin-top:16px">
+  <div class="card"><div class="stat">101 şirket<small>banka, sigorta / emeklilik, teknoloji iştiraki, savunma, fintech, e-ticaret, oyun</small></div></div>
+  <div class="card"><div class="stat">24 kaynak<small>aktif tarama; 16 bağlayıcı türü (portal, platform, ilan sitesi)</small></div></div>
+  <div class="card"><div class="stat">58 test<small>ağsız; kaydedilmiş gerçek sayfalarla</small></div></div>
+ </div>
+
+ <div style="margin-top:16px"><figure class="shot wide"><a href="ekran/bugun.jpg" target="_blank"><img src="ekran/bugun.jpg" alt="Bugün: son turda gelen yeni ilanlar, bildiğim teknolojilere uyanlar işaretli" loading="lazy"></a><figcaption>Bugün: yeni ilanlar; sayılar, sıralama ve görünüm tek satırda, bildiğim teknolojiler ✓ ile</figcaption></figure></div>
+</section>
+
+<section id="icerik">
+ <h2>Neler içerir</h2>
+ <p class="sub">Panel üç gruptan oluşur: İlanlar, Takip ve Sistem. Her ilan şirket logosu, sektörü, kaynağı, yayın tarihi ve teknoloji etiketleriyle listelenir.</p>
+ <div class="grid g2">
+  <div class="card"><span class="k" style="background:var(--acc2)">İlanlar</span><h3>Bugün ve Tüm ilanlar</h3>
+   <ul><li><b>Filtreler:</b> full stack'e uygun, bana uygun, yapay zekâ, şehir ve uzaktan / hibrit, ilk görülme tarihi, sektör ve şirket, alan, kıdem, kaynak</li>
+   <li><b>Tam metin arama:</b> başlık ve açıklamada (SQLite FTS5)</li>
+   <li><b>Sıralama:</b> "Bildiklerim önce" puanı; bilinen dil / çatı +10, veritabanı +3, araç +1, bilinmeyen ana dil −10</li>
+   <li><b>Görünüm:</b> Liste, Kart ve Tablo; yayın tarihi, kaç gün önce ve kaç kez yeniden yayınlandığı</li>
+   <li><b>Eylemler:</b> ilana git, Başvur, gördüm, gizle</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--ai)">İlan detayı</span><h3>Tek ilanın her şeyi</h3>
+   <ul><li><b>Yapay zekâ özeti:</b> pozisyon, istenen deneyim, teknolojiler (✅ bildiğim / ❌ bilmediğim), çalışma şekli, yan haklar</li>
+   <li>Yayın, ilk / son görülme, son başvuru, daha önceki yayınları</li>
+   <li>Kaynaklar, değişiklik geçmişi, sınıflandırma ve elle etiket</li>
+   <li>Muhtemel kopya ilanı birleştir / ayır</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--ex)">Takip</span><h3>Sınavlı alımlar, şirketler, aramalar</h3>
+   <ul><li><b>Sınavlı alımlar:</b> TCMB, BDDK, SPK, kamu bankaları ve Borsa İstanbul'un BT kadroları; başvuru ve sınav takvimi, sıradaki aşama</li>
+   <li><b>Şirketler:</b> aktif ilan, 90 günlük trend, medyan ilan ömrü, Glassdoor ve İşteMülakat bağlantıları, izleme listesi</li>
+   <li><b>Gözden geçir:</b> emin olunmayan sınıflandırmalar klavye kısayollarıyla onaylanır</li>
+   <li><b>Kaydedilmiş aramalar:</b> eşleşen yeni ilanlar özetle bildirilir</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--sy)">Sistem</span><h3>Raporlar ve kaynak sağlığı</h3>
+   <ul><li><b>Raporlar:</b> şirket bazında yeni / kapanan ilan, ilan ömrü, kategori ve kıdem dağılımı, teknoloji trendi; HTML olarak kaydedilir</li>
+   <li><b>Kaynak sağlığı:</b> her kaynağın devre durumu, ardışık hata, son başarı, 7 günlük başarı oranı ve ilan trendi; Şimdi tara ve Probe</li>
+   <li><b>Model sağlığı:</b> yazılım / BT-yakın oranı, emin değilim oranı, elle düzeltmeler</li></ul></div>
+ </div>
+
+ <div class="grid g2" style="margin-top:16px"><figure class="shot"><a href="ekran/ilanlar-kart.jpg" target="_blank"><img src="ekran/ilanlar-kart.jpg" alt="Tüm ilanlar · Kart görünümü" loading="lazy"></a><figcaption>Tüm ilanlar · Kart: şirket logosu, sektör, kaynak, etiketler</figcaption></figure><figure class="shot"><a href="ekran/filtreler.jpg" target="_blank"><img src="ekran/filtreler.jpg" alt="Yapay zekâ filtresi açık Tablo görünümü ve yan çubuktaki filtre grupları" loading="lazy"></a><figcaption>Filtreler: "Yapay zeka" seçili, Tablo görünümü; açılır filtre grupları</figcaption></figure><figure class="shot"><a href="ekran/sinavli-alimlar.jpg" target="_blank"><img src="ekran/sinavli-alimlar.jpg" alt="Sınavlı alımlar: kurumların BT kadroları ve sınav takvimi" loading="lazy"></a><figcaption>Sınavlı alımlar: kurum, kadro, başvuru tarihi ve sıradaki sınav</figcaption></figure><figure class="shot"><a href="ekran/sirketler.jpg" target="_blank"><img src="ekran/sirketler.jpg" alt="Şirketler: aktif ilan, trend ve izleme listesi" loading="lazy"></a><figcaption>Şirketler: aktif ilan, 90 gün trend ve elle izlenen şirketler</figcaption></figure></div>
+</section>
+
+<section id="nasil">
+ <h2>Nasıl çalışır</h2>
+ <p class="sub">Her tarama turu kaynakları sırayla çalıştırır; toplanan ilanlar ortak bir biçime çevrilir, sınıflandırılır, şirketle eşlenir ve veritabanındaki hâliyle karşılaştırılır.</p>
+ <div class="flow">
+  <div class="step"><b>1 · Bağlayıcı</b><h4>Kaynaktan topla</h4><p>Her kaynak türü için bir bağlayıcı: JSON ucu, sayfaya gömülü JSON, sunucu HTML'i, RSS ya da sayfa özeti.</p></div>
+  <div class="step"><b>2 · Normalize</b><h4>Ortak biçim</h4><p>Başlık, şehir, çalışma şekli, maaş ipucu; Türkçe karakter katlama; açıklamadan teknoloji etiketleri.</p></div>
+  <div class="step"><b>3 · Sınıflandırma</b><h4>Taksonomi</h4><p>Kural motoru: yazılımla ilgili mi, alan, kıdem, stack. Emin olunmayan ilanlarda Claude Haiku ikinci görüşü.</p></div>
+  <div class="step"><b>4 · Eşleme</b><h4>Şirket ve tekil kayıt</h4><p>Bulanık eşleşmeyle şirket bulunur; simhash ile kopyalar işaretlenir; yeni / güncellendi / kaldırıldı durumu.</p></div>
+  <div class="step"><b>5 · Panel</b><h4>Veritabanı → arayüz</h4><p>SQLite'a yazılır, Streamlit paneli okur; sabah özeti, Telegram ve haftalık rapor isteğe bağlı.</p></div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Bir ilanın yolculuğu</h3>
+  <p>Örnek: bir bankanın Workday portalındaki yeni ilan şöyle panele düşer.</p>
+  <div class="chain"><span>Workday JSON ucu</span><i>→</i><span>RawJob</span><i>→</i><span>normalize</span><i>→</i><span>taksonomi: Backend · Senior</span><i>→</i>
+   <span>şirket eşleme</span><i>→</i><span>job_posting: yeni</span><i>→</i><span>Bugün sayfası</span></div>
+  <p style="margin-top:12px">Ters yönde de izlenir: bir ilan art arda turlarda görünmezse kaynağın türüne göre eşik dolunca adresi yeniden denenir, doğrulanırsa "kaldırıldı" olur.</p>
+ </div>
+ <div class="grid g2" style="margin-top:16px">
+  <div class="card"><h3>Kibar tarama</h3>
+   <ul><li>Alan adı başına hız sınırı, <code>Retry-After</code>'a uyma, üstel geri çekilmeyle yeniden deneme</li>
+   <li>Devre kesici: art arda hata veren kaynak bir süre dinlenir</li>
+   <li>Şema beklentisi: liste beklenenden az gelirse "yapı şüpheli" sayılır, ilanlar kapatılmaz</li>
+   <li>Açık tur kilidi: aynı anda ikinci tur başlamaz</li></ul></div>
+  <div class="card"><h3>Durum makinesi</h3>
+   <ul><li><b>Yeni:</b> ilk kez görülen ilan</li>
+   <li><b>Güncellendi:</b> içerik özeti değişen ilan</li>
+   <li><b>Kaldırıldı:</b> eşik kadar turda görülmeyen ve kapanışı doğrulanan ilan</li>
+   <li><b>Yeniden yayın:</b> aynı şirket, başlık ve şehirle daha önce açılmış ilanlar sayılır</li></ul></div>
+ </div>
+</section>
+
+<section id="kaynak">
+ <h2>Kaynaklar</h2>
+ <p class="sub">Yeni bir kariyer sayfası çoğu zaman <code>sources.json</code>'a bir satırla eklenir; bilinen bir platform değilse bağlayıcı yazılır ve kaydedilmiş gerçek sayfayla test edilir.</p>
+ <div class="grid g2">
+  <div class="card"><span class="k" style="background:var(--bk)">Platform</span><h3>Başvuru platformları (ATS)</h3>
+   <ul><li><b>Workday:</b> ING, Citi</li>
+   <li><b>Oracle HCM:</b> Bupa Acıbadem · <b>iCIMS:</b> AXA · <b>Phenom:</b> Allianz Türkiye</li>
+   <li><b>HRPeak:</b> Architecht, Ziraat Teknoloji, Albaraka, Vakıf Katılım, Emlak Katılım, Roketsan</li>
+   <li><b>Lever:</b> iyzico, Midas, Dream Games</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--sg)">Kariyer sitesi</span><h3>Şirketlerin kendi siteleri</h3>
+   <ul><li>Garanti BBVA (banka, teknoloji, emeklilik): sayfaya gömülü JSON</li>
+   <li>İş Bankası, IBTech, Katılbize (Kuveyt Türk)</li>
+   <li>Kamu bankaları: sayfa değişikliği izlenir (sayfa özeti)</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--tk)">İlan sitesi</span><h3>İlan siteleri ve toplayıcılar</h3>
+   <ul><li>Kariyer.net ve Secretcv sektör sayfaları (bankacılık, sigortacılık)</li>
+   <li>LinkedIn misafir araması: şirket ve teknoloji sorguları, ilan açıklamasıyla</li>
+   <li>Jooble: anahtarla çalışan yedek kaynak</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--sy)">Dayanıklılık</span><h3>Bağlanamayan kaynaklar</h3>
+   <ul><li>Bot korumalı ya da kapalı portallar notuyla pasif tutulur, aralıklarla yeniden denenir</li>
+   <li>Kendi portalı taranamayan şirketler LinkedIn sorgusuyla izlenir</li>
+   <li>Hiç taranamayanlar haftalık elle kontrol için izleme listesindedir</li></ul></div>
+ </div>
+ <div style="margin-top:16px"><figure class="shot wide"><a href="ekran/kaynak-sagligi.jpg" target="_blank"><img src="ekran/kaynak-sagligi.jpg" alt="Kaynak sağlığı: kaynak bazında devre, son başarı, 7 günlük başarı ve model sağlığı" loading="lazy"></a><figcaption>Kaynak sağlığı: her kaynağın devre durumu, son ilan sayısı, 7 günlük başarısı; model sağlığı</figcaption></figure></div>
+</section>
+
+<section id="yetkinlik">
+ <h2>Yetkinlikler</h2>
+ <p class="sub">JobRadar'ı fikirden çalışır hâle tek başıma tasarlayıp geliştirdim. Proje şu alanlardaki çalışmamı gösterir.</p>
+ <div class="grid g3">
+  <div class="card"><span class="k" style="background:var(--bk)">Veri toplama</span><h3>Web tarama</h3>
+   <p>Async httpx ile JSON uçları, gömülü JSON ve HTML ayrıştırma; hız sınırı, yeniden deneme, devre kesici; JavaScript'li sayfaların iç uçlarını Playwright ile bulma.</p></div>
+  <div class="card"><span class="k" style="background:var(--sg)">Veri</span><h3>Veri modeli ve işleme</h3>
+   <p>SQLAlchemy 2.0 ve Alembic ile şema, FTS5 tam metin arama, ilan durum makinesi, simhash ile kopya bulma, bulanık şirket eşleme.</p></div>
+  <div class="card"><span class="k" style="background:var(--ai)">Yapay zekâ</span><h3>LLM entegrasyonu</h3>
+   <p>Anthropic API ile sınıflandırma ikinci görüşü, ilan özeti ve başvuru taslağı; API anahtarı yoksa Claude Code <code>claude -p</code> ile aynı iş.</p></div>
+  <div class="card"><span class="k" style="background:var(--tk)">Sınıflandırma</span><h3>Kural motoru</h3>
+   <p>JSON taksonomi: başlık ve açıklamadan alan, kıdem, stack ve teknoloji etiketleri; değişince bütün ilanları yeniden sınıflandırma, elle etiketleri koruma.</p></div>
+  <div class="card"><span class="k" style="background:var(--acc2)">Arayüz</span><h3>Panel tasarımı</h3>
+   <p>Streamlit üzerinde özel tema ve CSS, üç görünüm, açılır filtre grupları, şirket logoları, kendi tasarımım dönen radar logosu.</p></div>
+  <div class="card"><span class="k" style="background:var(--sy)">Operasyon</span><h3>Bildirim ve işletim</h3>
+   <p>Typer komut satırı, e-posta ve Teams sabah özeti, Telegram, sağlık kontrolü, yedekleme, Windows Görev Zamanlayıcı kurulumu.</p></div>
+ </div>
+ <div class="grid g2" style="margin-top:16px"><figure class="shot"><a href="ekran/ilanlar-tablo.jpg" target="_blank"><img src="ekran/ilanlar-tablo.jpg" alt="Tüm ilanlar · Tablo görünümü" loading="lazy"></a><figcaption>Tablo görünümü: ilan, şirket, yer, alan, kıdem, teknoloji</figcaption></figure><figure class="shot"><a href="ekran/raporlar.jpg" target="_blank"><img src="ekran/raporlar.jpg" alt="Raporlar: şirketler ve teknoloji trendi" loading="lazy"></a><figcaption>Raporlar: şirket bazında ilanlar ve teknoloji trendi</figcaption></figure></div>
+</section>
+
+<section id="yz">
+ <h2>Yapay zekâ ile başvuru</h2>
+ <p class="sub">Uygun ilan bulunduktan sonraki adımlar da hızlandırılır: ilan özetlenir, başvuru metinleri taslak olarak yazılır, portal formu onayımla doldurulur.
+  Son karar ve gönderim her zaman bendedir.</p>
+ <div class="grid g2">
+  <div class="card"><span class="k" style="background:var(--ai)">Özet</span><h3>İlan özeti</h3>
+   <ul><li>İlan detayında tek tıkla: pozisyon, deneyim, teknolojiler, çalışma şekli, yan haklar</li>
+   <li>Teknolojiler bildiklerime göre ✅ / ❌ ile işaretlenir; zorunlu ve "tercih" ayrılır</li>
+   <li>Şirket tanıtımı ve pazarlama cümleleri atılır; ilanda olmayan bilgi yazılmaz</li>
+   <li>Özet veritabanına yazılır, yeniden istenmez</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--acc2)">Asistan</span><h3>Başvuru asistanı: Taslak → Form → Onay</h3>
+   <ul><li>Claude ilan metnini, profilimi ve CV'mi okuyup Türkçe / İngilizce ön yazı ve form cevabı taslağı yazar</li>
+   <li>Taslak panelde düzenlenir ve onaylanır; onaylanan başvuru paketi yerel dosyaya yazılır</li>
+   <li>API anahtarı varsa Claude API, yoksa bilgisayardaki Claude Code kullanıcının kendi hesabıyla; MCP sunucuları kapalı, yalnız CV okuma açık</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--bk)">Beceri</span><h3><code>/basvur</code> ile portal formu</h3>
+   <ul><li>Bir Claude Code sohbetinde <code>/basvur &lt;ilan no&gt;</code>: onaylı paketi okur, portalı tarayıcıda açar</li>
+   <li>Workday, SuccessFactors, HRPeak, Lever, Oracle HCM, iCIMS formlarını profil bilgileriyle doldurur, CV'yi yükler</li>
+   <li>Dolu formu gösterir, yalnız açık onayımla gönderir; durum panele "Başvurdum" olarak yazılır</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--sy)">Sınırlar</span><h3>Bilerek bende kalanlar</h3>
+   <ul><li>Şifre, doğrulama kodu ve CAPTCHA kullanıcıdadır</li>
+   <li>Portal hesabı her portal için sorularak açılır; her gönderim ayrı onaydır</li>
+   <li>LinkedIn'de form otomasyonu yoktur, yalnız taslak hazırlanır</li>
+   <li>Profil, CV ve başvuru paketleri repoya girmez</li></ul></div>
+ </div>
+ <div style="margin-top:16px"><figure class="shot wide"><a href="ekran/ilan-detay.jpg" target="_blank"><img src="ekran/ilan-detay.jpg" alt="İlan detayı: tarih kutuları, yapay zekâ özeti, kaynaklar ve sınıflandırma" loading="lazy"></a><figcaption>İlan detayı: Claude özeti (teknolojiler ✅ / ❌), kaynaklar, değişiklikler ve sınıflandırma</figcaption></figure></div>
+</section>
+
+<section id="test">
+ <h2>Testler</h2>
+ <p class="sub">Testler ağa çıkmaz: her bağlayıcı, kaynaktan bir kez kaydedilmiş gerçek yanıtlarla sınanır. Bir site yapısını değiştirince hangi bağlayıcının kırıldığı hemen görülür.</p>
+ <div class="grid g2">
+  <div class="card"><h3>Neler test ediliyor</h3>
+   <ul><li><b>Bağlayıcılar:</b> ATS platformları, ilan siteleri ve kariyer siteleri; 12 kaynağın kaydedilmiş sayfaları</li>
+   <li><b>Sınıflandırma:</b> başlık ve açıklamadan alan, kıdem, teknoloji kuralları</li>
+   <li><b>Durum makinesi:</b> yeni, güncellendi, kaldırıldı ve kapanış doğrulaması</li>
+   <li><b>Kibar istemci:</b> yeniden deneme, <code>Retry-After</code>, devre kesici</li>
+   <li><b>Metin:</b> Türkçe katlama ve normalizasyon</li>
+   <li><b>Başvuru asistanı ve profil:</b> paket, durum ve taslak akışı</li></ul></div>
+  <div class="card"><h3>Araçlar</h3>
+   <ul><li><code>pytest</code> + <code>pytest-asyncio</code>: async bağlayıcı testleri</li>
+   <li><code>respx</code>: httpx isteklerini kaydedilmiş yanıtlarla taklit etme</li>
+   <li><code>ruff</code>: lint</li>
+   <li><code>jobwatch probe &lt;kaynak&gt;</code>: canlı kaynakta erişim ve şema kontrolü, tur açmadan</li>
+   <li>Panelde Kaynak sağlığı: her turun başarısı ve ilan sayısı trendi</li></ul></div>
+ </div>
+ <div class="grid g3" style="margin-top:16px">
+  <div class="card"><div class="stat">58<small>test, hepsi geçiyor</small></div></div>
+  <div class="card"><div class="stat">~12 sn<small>bütün test takımı, ağsız</small></div></div>
+  <div class="card"><div class="stat">≤ 2 saat<small>yeni kaynak ekleme hedefi; rehberi <code>docs/</code> altında</small></div></div>
+ </div>
+</section>
+
+<section id="ekran">
+ <h2>Ekranlar</h2>
+ <p class="sub">Panelden alınmış görüntüler. İlanlar herkese açık ilanlardır; profil, CV ve başvuru ekranları gösterilmez.</p>
+ <div class="grid g2">
+  <figure class="shot"><a href="ekran/bugun.jpg" target="_blank"><img src="ekran/bugun.jpg" alt="Bugün" loading="lazy"></a><figcaption>Bugün: yeni ilanlar, Liste görünümü</figcaption></figure>
+  <figure class="shot"><a href="ekran/ilanlar-kart.jpg" target="_blank"><img src="ekran/ilanlar-kart.jpg" alt="Kart görünümü" loading="lazy"></a><figcaption>Tüm ilanlar · Kart görünümü</figcaption></figure>
+  <figure class="shot"><a href="ekran/ilanlar-tablo.jpg" target="_blank"><img src="ekran/ilanlar-tablo.jpg" alt="Tablo görünümü" loading="lazy"></a><figcaption>Tüm ilanlar · Tablo görünümü</figcaption></figure>
+  <figure class="shot"><a href="ekran/filtreler.jpg" target="_blank"><img src="ekran/filtreler.jpg" alt="Filtreler" loading="lazy"></a><figcaption>Filtreler: Yapay zeka seçili</figcaption></figure>
+  <figure class="shot"><a href="ekran/ilan-detay.jpg" target="_blank"><img src="ekran/ilan-detay.jpg" alt="İlan detayı" loading="lazy"></a><figcaption>İlan detayı ve yapay zekâ özeti</figcaption></figure>
+  <figure class="shot"><a href="ekran/sinavli-alimlar.jpg" target="_blank"><img src="ekran/sinavli-alimlar.jpg" alt="Sınavlı alımlar" loading="lazy"></a><figcaption>Sınavlı alımlar</figcaption></figure>
+  <figure class="shot"><a href="ekran/sirketler.jpg" target="_blank"><img src="ekran/sirketler.jpg" alt="Şirketler" loading="lazy"></a><figcaption>Şirketler ve izleme listesi</figcaption></figure>
+  <figure class="shot"><a href="ekran/raporlar.jpg" target="_blank"><img src="ekran/raporlar.jpg" alt="Raporlar" loading="lazy"></a><figcaption>Raporlar</figcaption></figure>
+  <figure class="shot"><a href="ekran/kaynak-sagligi.jpg" target="_blank"><img src="ekran/kaynak-sagligi.jpg" alt="Kaynak sağlığı" loading="lazy"></a><figcaption>Kaynak sağlığı</figcaption></figure>
+ </div>
+</section>
+
+<section id="araclar">
+ <h2>Kullanılan araçlar</h2>
+ <p class="sub">Uygulama Python ile yazıldı; yapay zekâ hem ürünün içinde (özet, taslak, sınıflandırma) hem geliştirirken (Claude Code) kullanıldı.</p>
+ <div class="grid g2">
+  <div class="card"><span class="k" style="background:var(--ai)">Claude</span><h3>Ürünün içinde yapay zekâ</h3>
+   <ul><li><b>Claude Haiku:</b> kural motorunun emin olmadığı ilanlara ikinci görüş (tur başına sınırlı)</li>
+   <li><b>Claude Opus:</b> ilan özeti, ön yazı ve form cevabı taslağı</li>
+   <li>Anthropic Python SDK; anahtar yoksa Claude Code başsız çalışma (<code>claude -p</code>, <code>--output-format json</code>)</li>
+   <li>Anahtarlar <code>.env</code>'de, repoya ve panele girmez</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--acc2)">Beceri</span><h3>Claude Code becerisi ve MCP</h3>
+   <ul><li><code>/basvur</code> becerisi (<code>.claude/skills/basvur</code>): portal formu doldurma talimatları</li>
+   <li>Chrome DevTools MCP: sayfa açma, form doldurma, CV yükleme, ekran görüntüsü</li>
+   <li><code>jobwatch apply-status</code>: becerinin sonucu panele yazması</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--bk)">Tarama</span><h3>Toplama kütüphaneleri</h3>
+   <ul><li><b>httpx</b> (HTTP/2, async), <b>aiolimiter</b> (hız sınırı), <b>tenacity</b> (yeniden deneme)</li>
+   <li><b>selectolax</b> (HTML), <b>feedparser</b> (RSS)</li>
+   <li><b>Playwright</b> (sistemdeki Edge ile): JavaScript'li sayfaların iç uçlarını bulma betiği</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--sg)">Veri</span><h3>Veri ve işleme</h3>
+   <ul><li><b>SQLite</b> (WAL, FTS5), <b>SQLAlchemy 2.0</b>, <b>Alembic</b></li>
+   <li><b>pydantic</b> ve <b>pydantic-settings</b>: model ve ayarlar</li>
+   <li><b>rapidfuzz</b> (şirket eşleme), <b>simhash</b> (kopya ilan)</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--tk)">Arayüz</span><h3>Panel ve komut satırı</h3>
+   <ul><li><b>Streamlit</b> + özel CSS teması, <b>streamlit-shortcuts</b> (klavye kısayolları)</li>
+   <li><b>Typer</b> komutları, <b>loguru</b> günlükleri</li>
+   <li>Şirket logoları alan adından favicon servisiyle</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--sy)">Geliştirme</span><h3>Geliştirirken</h3>
+   <ul><li>Claude Code masaüstü uygulaması: konu başına ayrı oturum (panel tasarımı, filtreler, başvuru asistanı, yeniden düzenleme)</li>
+   <li>uv ile bağımlılık yönetimi, pytest, respx, ruff</li>
+   <li>Yerleşik tarayıcı ile paneli açıp ekran görüntüsüyle kontrol</li></ul></div>
+ </div>
+</section>
+
+<section id="teknik">
+ <h2>Teknik</h2>
+ <p class="sub">Tek paket, tek veritabanı dosyası, tek Windows makinesi: kurulumu ve bakımı kolay bir yapı.</p>
+ <div class="card" style="padding:4px 8px">
+ <table>
+  <tr><th>Katman</th><th>Kullanılan</th></tr>
+  <tr><td>Dil</td><td>Python 3.12; uv ile bağımlılık yönetimi</td></tr>
+  <tr><td>Toplama</td><td>Bağlayıcı arayüzü (probe + fetch) ve kayıt defteri; Workday, Oracle HCM, iCIMS, Phenom, HRPeak, Lever, Katılbize, kariyer siteleri, Kariyer.net, Secretcv, LinkedIn, Jooble, sayfa özeti</td></tr>
+  <tr><td>İşleme</td><td>Normalizasyon, JSON taksonomi kural motoru, simhash tekilleştirme, bulanık şirket eşleme, Claude Haiku ikinci görüşü</td></tr>
+  <tr><td>Veri</td><td>SQLite (WAL, FTS5), SQLAlchemy 2.0, Alembic migration'ları; <code>companies.json</code>, <code>sources.json</code>, <code>taxonomy.json</code> seed'i</td></tr>
+  <tr><td>Arayüz</td><td>Streamlit paneli (sayfa başına modül, ayrı stil dosyası), Typer komut satırı</td></tr>
+  <tr><td>Yapay zekâ</td><td>Anthropic API ya da Claude Code <code>claude -p</code>; <code>/basvur</code> becerisi ve Chrome DevTools MCP</td></tr>
+  <tr><td>Bildirim</td><td>E-posta (SMTP) sabah özeti ve haftalık rapor, Teams Adaptive Card, Telegram; hepsi isteğe bağlı</td></tr>
+  <tr><td>İşletim</td><td>Windows Görev Zamanlayıcı betiği, sağlık kontrolü, <code>VACUUM INTO</code> ile günlük yedek</td></tr>
+  <tr><td>Kontrol</td><td>pytest + respx (ağsız, kaydedilmiş sayfalar), ruff, canlı kaynak için probe</td></tr>
+ </table>
+ </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">© 2026 Mübarek ALBAYATI. JobRadar'ın fikri, tasarımı, logosu ve bütün geliştirmesi ona aittir; tüm hakları saklıdır. · İlanlar ilgili şirketlerin herkese açık ilanlarıdır.</div></footer>
+
+<script>
+(function(){
+ var ids=[].map.call(document.querySelectorAll('main section'),function(s){return s.id});
+ function show(){
+  var h=location.hash.slice(1);if(ids.indexOf(h)<0)h=ids[0];
+  document.querySelectorAll('main section').forEach(function(s){s.classList.toggle('on',s.id===h)});
+  document.querySelectorAll('nav.toc a').forEach(function(a){var on=a.getAttribute('href')==='#'+h;a.classList.toggle('on',on);if(on)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16});
+ }
+ window.addEventListener('hashchange',function(){show();var n=document.querySelector('nav.toc');if(n&&scrollY>n.offsetTop)scrollTo(0,n.offsetTop)});
+ show();
+})();
+</script>
+</body>
+</html>
