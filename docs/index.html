@@ -14,10 +14,10 @@ a{color:var(--acc2)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 header{background:linear-gradient(135deg,#3d0f4d 0%,#21102f 55%,#10131b 100%);border-bottom:1px solid var(--line)}
 header .wrap{padding-top:32px;padding-bottom:28px}
-.brand{display:flex;align-items:center;gap:16px}.brand img{flex:none;width:76px;height:76px}
+.brand{display:flex;align-items:center;gap:16px}
+.h1logo{height:74px;width:auto;vertical-align:-22px;margin-right:-62px}
 .tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);border:1px solid var(--edge);border-radius:20px;padding:3px 12px}
 h1{font-size:44px;line-height:1.1;margin:16px 0 12px;letter-spacing:-.01em}
-h1 span{color:var(--acc)}
 .lead{font-size:18px;color:#cfd3e0;max-width:760px;margin:0}
 .owner{margin-top:14px;color:var(--mut);font-size:14px}
 .ozet{margin-top:20px;max-width:760px;background:rgba(23,27,38,.7);border:1px solid var(--edge);border-radius:14px;padding:14px 18px}
@@ -30,8 +30,9 @@ h1 span{color:var(--acc)}
 .btn.s{border:1px solid var(--edge);color:var(--tx)}
 .note{margin-top:22px;font-size:13px;color:var(--mut);max-width:760px;border-left:3px solid var(--edge);padding-left:12px}
 nav.toc{position:sticky;top:0;z-index:5;background:rgba(16,19,27,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-nav.toc .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;padding-bottom:12px}
-nav.toc a{white-space:nowrap;color:#cfd3e0;text-decoration:none;font-size:15px;font-weight:600;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);transition:background .15s,border-color .15s,color .15s}
+nav.toc .wrap{display:flex;flex-wrap:nowrap;gap:6px;padding-top:12px;padding-bottom:12px;overflow-x:auto;scrollbar-width:none}
+nav.toc .wrap::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;white-space:nowrap;color:#cfd3e0;text-decoration:none;font-size:14px;font-weight:600;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--panel);transition:background .15s,border-color .15s,color .15s}
 nav.toc a:hover{border-color:#a43bb8;color:#fff}
 nav.toc a.on{background:var(--acc);border-color:var(--acc);color:#2a0833}
 main section{display:none}
@@ -71,15 +72,15 @@ td:first-child{font-weight:600;white-space:nowrap}
 code{background:#1f2433;border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:13px}
 footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:13px}
 @media (max-width:860px){.g3{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.step::after{display:none}}
-@media (max-width:600px){nav.toc .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav.toc .wrap::-webkit-scrollbar{display:none}nav.toc a{font-size:14px;padding:8px 14px}.wrap{padding:0 16px}h1{font-size:32px}.lead{font-size:16px}.g3,.g2,.flow{grid-template-columns:1fr}td:first-child{white-space:normal}section{padding-top:40px}}
+@media (max-width:600px){.wrap{padding:0 16px}h1{font-size:32px}.h1logo{height:54px;vertical-align:-16px;margin-right:-46px}.lead{font-size:16px}.g3,.g2,.flow{grid-template-columns:1fr}td:first-child{white-space:normal}section{padding-top:40px}}
 </style>
 </head>
 <body>
 
 <header>
  <div class="wrap">
-  <div class="brand"><img src="jobradar-icon.svg" alt=""><span class="tag">Proje tanıtımı · kişisel araç</span></div>
-  <h1><span>JobRadar</span> — yazılım ilanlarının radarı</h1>
+  <div class="brand"><span class="tag">Proje tanıtımı · kişisel araç</span></div>
+  <h1><img class="h1logo" src="jobradar-logo.svg" alt="JobRadar"> — yazılım ilanlarının radarı</h1>
   <p class="lead">Türkiye'deki banka, sigorta ve teknoloji şirketlerinin yazılım ilanlarını şirketlerin kariyer sitelerinden, başvuru platformlarından ve
    ilan sitelerinden toplayan; sınıflandırıp tek panelde gösteren ve yapay zekâ ile başvuruya hazırlayan, kendi geliştirdiğim bir araç.</p>
   <div class="ozet"><b>Kısaca</b>
@@ -100,7 +101,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;colo
 
 <nav class="toc"><div class="wrap">
  <a href="#ne">Ne işe yarar</a><a href="#icerik">Neler içerir</a><a href="#nasil">Nasıl çalışır</a><a href="#kaynak">Kaynaklar</a><a href="#yetkinlik">Yetkinlikler</a>
- <a href="#yz">Yapay zekâ ile başvuru</a><a href="#test">Testler</a><a href="#ekran">Ekranlar</a><a href="#araclar">Araçlar</a><a href="#teknik">Teknik</a>
+ <a href="#yz">Başvuru asistanı</a><a href="#test">Testler</a><a href="#ekran">Ekranlar</a><a href="#araclar">Araçlar</a><a href="#teknik">Teknik</a>
 </div></nav>
 
 <main class="wrap">
