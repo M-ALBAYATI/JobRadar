@@ -141,7 +141,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;colo
    <li>Muhtemel kopya ilanı birleştir / ayır</li></ul></div>
   <div class="card"><span class="k" style="background:var(--ex)">Takip</span><h3>Sınavlı alımlar, şirketler, aramalar</h3>
    <ul><li><b>Sınavlı alımlar:</b> TCMB, BDDK, SPK, kamu bankaları ve Borsa İstanbul'un BT kadroları; başvuru ve sınav takvimi, sıradaki aşama</li>
-   <li><b>Şirketler:</b> aktif ilan, 90 günlük trend, medyan ilan ömrü, Glassdoor ve İşteMülakat bağlantıları, izleme listesi</li>
+   <li><b>Şirketler:</b> aktif ilan, 90 günlük trend, medyan ilan ömrü, izleme listesi</li>
    <li><b>Gözden geçir:</b> emin olunmayan sınıflandırmalar klavye kısayollarıyla onaylanır</li>
    <li><b>Kaydedilmiş aramalar:</b> eşleşen yeni ilanlar özetle bildirilir</li></ul></div>
   <div class="card"><span class="k" style="background:var(--sy)">Sistem</span><h3>Raporlar ve kaynak sağlığı</h3>
@@ -158,7 +158,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;colo
  <p class="sub">Her tarama turu kaynakları sırayla çalıştırır; toplanan ilanlar ortak bir biçime çevrilir, sınıflandırılır, şirketle eşlenir ve veritabanındaki hâliyle karşılaştırılır.</p>
  <div class="flow">
   <div class="step"><b>1 · Bağlayıcı</b><h4>Kaynaktan topla</h4><p>Her kaynak türü için bir bağlayıcı: JSON ucu, sayfaya gömülü JSON, sunucu HTML'i, RSS ya da sayfa özeti.</p></div>
-  <div class="step"><b>2 · Normalize</b><h4>Ortak biçim</h4><p>Başlık, şehir, çalışma şekli, maaş ipucu; Türkçe karakter katlama; açıklamadan teknoloji etiketleri.</p></div>
+  <div class="step"><b>2 · Normalize</b><h4>Ortak biçim</h4><p>Başlık, şehir, çalışma şekli; Türkçe karakter katlama; açıklamadan teknoloji etiketleri.</p></div>
   <div class="step"><b>3 · Sınıflandırma</b><h4>Taksonomi</h4><p>Kural motoru: yazılımla ilgili mi, alan, kıdem, stack. Emin olunmayan ilanlarda Claude Haiku ikinci görüşü.</p></div>
   <div class="step"><b>4 · Eşleme</b><h4>Şirket ve tekil kayıt</h4><p>Bulanık eşleşmeyle şirket bulunur; simhash ile kopyalar işaretlenir; yeni / güncellendi / kaldırıldı durumu.</p></div>
   <div class="step"><b>5 · Panel</b><h4>Veritabanı → arayüz</h4><p>SQLite'a yazılır, Streamlit paneli okur; sabah özeti, Telegram ve haftalık rapor isteğe bağlı.</p></div>
