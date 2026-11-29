@@ -1,9 +1,3 @@
-"""Secretcv (Bölüm 7.2, Faz 3): arama adresi /is-ilanlari/?q= 28.11.2026'da 410 dönüyor; bunun yerine sektör sayfaları
-(/is-ilanlari/bankacilik-finans-is-ilanlari, /is-ilanlari/sigortacilik-is-ilanlari) 50'li listede tarihe göre okunur.
-Kart `div.cv-job-box` (a.title, a.company, span.city, "İlan Tarihi: 14 gün önce"); başlık taksonomisiyle seçilen
-ilanların detayında JobPosting JSON-LD vardır. Sorgu parametreli liste adresleri HTTP 410 döndürür ama gövdede tam liste
-gelir; 410 yanıtı kart içeriyorsa geçerli sayılır."""
-
 import json
 import re
 
@@ -59,10 +53,6 @@ def parse_jobposting(html: str) -> dict | None:
     return None
 
 
-def _workplace(value) -> str | None:
-    return "remote" if value and "TELECOMMUTE" in str(value).upper() else None
-
-
 @register
 class SecretcvConnector:
     connector_type = "secretcv_jsonld"
@@ -77,6 +67,7 @@ class SecretcvConnector:
 
     async def probe(self, source, ctx: CrawlContext) -> ProbeResult:
         response = await ctx.client.get(self._urls(source)[0])
+        # Sorgu parametreli liste adresleri 410 döndürür ama gövdede tam liste gelir.
         if response.status_code not in (200, 410):
             return probe_from_response(response)
         cards = parse_cards(response.text)
@@ -107,24 +98,28 @@ class SecretcvConnector:
             if not matched and not has_sector_word(card["company"], taxonomy.sector_words):
                 continue
             raw_json = {"company_raw": card["company"], "company_canonical": matched[0] if matched else None}
-            posting = None
+            posting = {}
             if card["id"] in ctx.known_ids:
                 raw_json["detail_skipped"] = True
             else:
                 detail = await ctx.client.get(card["url"])
                 if detail.status_code == 200:
-                    posting = parse_jobposting(detail.text)
-            address = ((posting or {}).get("jobLocation") or {}).get("address") or {}
+                    posting = parse_jobposting(detail.text) or {}
+            address = (posting.get("jobLocation") or {}).get("address") or {}
+            location_type = posting.get("jobLocationType")
+            workplace = None
+            if location_type and "TELECOMMUTE" in str(location_type).upper():
+                workplace = "remote"
             jobs.append(RawJob(
                 external_id=card["id"],
-                title=(posting or {}).get("title") or card["title"],
+                title=posting.get("title") or card["title"],
                 url=card["url"],
                 company_name=matched[1] if matched else card["company"],
                 city=address.get("addressLocality") or card["city"],
-                posted_at=parse_iso(((posting or {}).get("datePosted") or "")[:19]) or parse_relative(card["date"], current),
-                valid_through=parse_iso(((posting or {}).get("validThrough") or "")[:19]),
-                description_html=(posting or {}).get("description"),
-                workplace_hint=_workplace((posting or {}).get("jobLocationType")),
+                posted_at=parse_iso((posting.get("datePosted") or "")[:19]) or parse_relative(card["date"], current),
+                valid_through=parse_iso((posting.get("validThrough") or "")[:19]),
+                description_html=posting.get("description"),
+                workplace_hint=workplace,
                 raw_json=raw_json,
             ))
         return ConnectorResult(jobs=jobs, is_complete=complete, legitimate_zero=True,

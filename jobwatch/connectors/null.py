@@ -1,5 +1,3 @@
-"""Örnek/test connector'ı: 0 ilan döner. Gerçek connector'lar Faz 1'de."""
-
 from jobwatch.connectors import register
 from jobwatch.connectors.base import CrawlContext
 from jobwatch.core.models import ConnectorResult, ProbeResult, SchemaExpectation

@@ -1,7 +1,3 @@
-"""Lever ilan sayfaları (iyzico, Midas, Dream Games): herkese açık GET /v0/postings/{site}?mode=json bütün ilanları
-açıklamasıyla tek yanıtta döner, ayrı detay isteği gerekmez. Yalnız config'teki ülkelerin (varsayılan TR) ilanları
-alınır."""
-
 from datetime import datetime
 
 from jobwatch.connectors import register

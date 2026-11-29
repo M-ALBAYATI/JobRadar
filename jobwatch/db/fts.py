@@ -1,6 +1,4 @@
-"""job_fts: job_posting uzerinde external-content FTS5 (Bolum 6).
-
-Tetikleyiciler yalnizca kopyalar; title_norm/description_norm Python'da (core.text.fold)
+"""Tetikleyiciler yalnizca kopyalar; title_norm/description_norm Python'da (core.text.fold)
 uretilip satirla birlikte yazilir. Arama metni de ayni katlamadan gecer.
 """
 
@@ -43,14 +41,8 @@ def rebuild_fts(engine: Engine) -> None:
         conn.execute(text("INSERT INTO job_fts(job_fts) VALUES ('rebuild')"))
 
 
-def to_match_query(query: str) -> str:
-    tokens = [t for t in fold(query).split() if t]
-    return " ".join(f'"{t}"' for t in tokens)
-
-
 def search(engine: Engine, query: str, limit: int = 50) -> list[int]:
-    """Katlanmis sorguyla job_fts'te arar, job_posting.id listesi doner (rank sirasiyla)."""
-    match = to_match_query(query)
+    match = " ".join(f'"{t}"' for t in fold(query).split())
     if not match:
         return []
     sql = text("SELECT rowid FROM job_fts WHERE job_fts MATCH :q ORDER BY rank LIMIT :n")

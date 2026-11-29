@@ -1,5 +1,3 @@
-"""Sabah özeti (Bölüm 11): son 24 saatin yeni / emin değilim / güncellenen / kaldırılan ilanları + operasyon."""
-
 from datetime import timedelta
 from html import escape
 
@@ -59,7 +57,6 @@ def _section(title: str, items: list[str], empty: str = "Yok.") -> str:
 
 
 def build_digest(session: Session, hours: int = 24, accept: float = 0.75, review: float = 0.5) -> tuple[str, str, int]:
-    """(konu, html, yeni yazılım ilanı sayısı)."""
     since = now() - timedelta(hours=hours)
     new_rows = _rows(session, ["created", "reopened"], since)
     software = [r for r in new_rows if r[2] is not None and r[2].is_software]

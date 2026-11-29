@@ -1,6 +1,3 @@
-"""Toplayıcı ilanlarında şirket adı -> 79 şirketlik liste (Bölüm 7.2): yasal ek ayıklanmış katlanmış ad,
-takma ad tablosu, en uzun önek eşleşmesi, yoksa rapidfuzz; listede yoksa sektör sözcükleri."""
-
 import json
 import re
 from functools import lru_cache
@@ -45,9 +42,9 @@ def _company_key(name: str) -> str:
     return canonical_company(re.sub(r"\(.*?\)", " ", name or ""))
 
 
+# Uzun anahtar önce gelir ki önek eşleşmesinde en uzun ad kazansın.
 @lru_cache
 def _companies() -> list[tuple[str, str, str]]:
-    """(anahtar, canonical_name, görünen ad), uzun anahtar önce."""
     with (DATA_DIR / "companies.json").open(encoding="utf-8") as f:
         data = json.load(f)
     rows = [(_company_key(c["name"]), c["canonical_name"], c["name"]) for c in data]
@@ -55,7 +52,6 @@ def _companies() -> list[tuple[str, str, str]]:
 
 
 def match_company(name: str | None) -> tuple[str, str] | None:
-    """(canonical_name, görünen ad) ya da None."""
     key = _company_key(name or "")
     if not key:
         return None

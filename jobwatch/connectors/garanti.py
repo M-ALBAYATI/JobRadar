@@ -1,7 +1,3 @@
-"""Garanti BBVA kariyer sitesi (Bölüm 7.2): liste sayfasındaki ReactDOM.hydrate props'ları (Components.Favorite)
-gömülü JSON olarak okunur; aynı sayfa Garanti, Teknoloji, Emeklilik ve Yatırım ilanlarını içerir, companyId ile ayrılır.
-Tam metin ilan sayfasındaki aynı bileşenin detay props'undan gelir."""
-
 import json
 import re
 import time
@@ -14,8 +10,8 @@ from jobwatch.db.models import Source
 
 FAVORITE_RE = re.compile(r"Components\.Favorite,")
 PAGE_CACHE_SECONDS = 600
-# Üç Source aynı liste sayfasını okur; tur içinde tek GET yeter.
-_page_cache: dict[str, tuple[float, int, str]] = {}
+# Garanti şirketleri aynı liste sayfasını okur (companyId ile ayrılır); tur içinde tek GET yeter.
+_page_cache: dict[str, tuple[float, str]] = {}
 
 
 def parse_favorites(html: str) -> list[dict]:
@@ -49,15 +45,6 @@ def build_description(item: dict) -> str:
     return "\n".join(parts)
 
 
-def _workplace(value: str | None) -> str | None:
-    v = (value or "").lower()
-    if "hibrit" in v:
-        return "hybrid"
-    if "uzaktan" in v:
-        return "remote"
-    return None
-
-
 @register
 class GarantiConnector:
     connector_type = "garanti_embedded_json"
@@ -68,17 +55,6 @@ class GarantiConnector:
         cfg = source_config(source)
         return f"{source.base_url.rstrip('/')}{cfg.get('page_path', '/tum-kariyer-firsatlari')}"
 
-    async def _list_page(self, source: Source, ctx: CrawlContext) -> tuple[int, str]:
-        url = self._list_url(source)
-        cached = _page_cache.get(url)
-        if cached and time.monotonic() - cached[0] < PAGE_CACHE_SECONDS:
-            return cached[1], cached[2]
-        response = await ctx.client.get(url)
-        _page_cache[url] = (time.monotonic(), response.status_code, response.text)
-        if response.status_code != 200:
-            _page_cache.pop(url, None)
-        return response.status_code, response.text
-
     def _mine(self, source: Source, items: list[dict]) -> list[dict]:
         company_id = source_config(source).get("company_id")
         return [i for i in items if not company_id or i.get("companyId") == company_id]
@@ -88,16 +64,23 @@ class GarantiConnector:
         response = await ctx.client.get(url)
         if response.status_code != 200:
             return probe_from_response(response)
-        _page_cache[url] = (time.monotonic(), 200, response.text)
+        _page_cache[url] = (time.monotonic(), response.text)
         items = parse_favorites(response.text)
         if not items:
             return ProbeResult(ok=False, http_status=200, outcome="schema_mismatch", note="Components.Favorite bulunamadı")
         return ProbeResult(ok=True, http_status=200, item_count=len(self._mine(source, items)))
 
     async def fetch(self, source: Source, ctx: CrawlContext) -> ConnectorResult:
-        status, html = await self._list_page(source, ctx)
-        if status != 200:
-            return ConnectorResult(is_complete=False, warning=f"liste HTTP {status}")
+        list_url = self._list_url(source)
+        cached = _page_cache.get(list_url)
+        if cached and time.monotonic() - cached[0] < PAGE_CACHE_SECONDS:
+            html = cached[1]
+        else:
+            response = await ctx.client.get(list_url)
+            if response.status_code != 200:
+                return ConnectorResult(is_complete=False, warning=f"liste HTTP {response.status_code}")
+            html = response.text
+            _page_cache[list_url] = (time.monotonic(), html)
         all_items = parse_favorites(html)
         if not all_items:
             return ConnectorResult(is_complete=False, structure_suspect=True, warning="Components.Favorite bulunamadı")
@@ -120,6 +103,12 @@ class GarantiConnector:
                     complete = False
                     description = build_description(item)
             locations = item.get("locationList") or []
+            work_type = (item.get("workType") or "").lower()
+            workplace = None
+            if "hibrit" in work_type:
+                workplace = "hybrid"
+            elif "uzaktan" in work_type:
+                workplace = "remote"
             jobs.append(RawJob(
                 external_id=external_id,
                 title=item.get("name") or "",
@@ -129,7 +118,7 @@ class GarantiConnector:
                 posted_at=parse_iso(item.get("publishDate")),
                 valid_through=parse_iso(item.get("closeDate")),
                 description_html=description,
-                workplace_hint=_workplace(item.get("workType")),
+                workplace_hint=workplace,
                 category_hint=source_config(source).get("category_hint"),
                 raw_json=raw_json,
             ))

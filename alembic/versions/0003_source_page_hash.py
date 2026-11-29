@@ -1,10 +1,4 @@
-"""source.page_hash / page_changed_at: PageHash kaynaklarında (Bölüm 7.2) son içerik özeti ve son değişiklik zamanı.
-
-Revision ID: 0003_source_page_hash
-Revises: 0002_posting_company_name
-Create Date: 2026-11-28
-
-"""
+"""source.page_hash / page_changed_at: PageHash kaynaklarında son içerik özeti ve değişiklik zamanı."""
 from collections.abc import Sequence
 
 import sqlalchemy as sa

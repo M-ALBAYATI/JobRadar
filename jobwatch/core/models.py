@@ -1,5 +1,3 @@
-"""Connector katmanının veri sözleşmeleri (Bölüm 7.1)."""
-
 from datetime import datetime
 from typing import Any, Literal
 

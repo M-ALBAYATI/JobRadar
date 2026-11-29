@@ -1,4 +1,4 @@
-﻿# JobWatch Görev Zamanlayıcı görevleri (Bölüm 10). Kullanıcı kendi oturumunda bir kez çalıştırır:
+﻿# JobWatch Görev Zamanlayıcı görevleri. Kullanıcı kendi oturumunda bir kez çalıştırır:
 #   powershell -ExecutionPolicy Bypass -File scripts\install_tasks.ps1
 # Kaldırmak için: powershell -ExecutionPolicy Bypass -File scripts\install_tasks.ps1 -Remove
 param([switch]$Remove)

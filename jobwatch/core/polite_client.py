@@ -1,14 +1,9 @@
-"""PoliteClient (Bölüm 7.3): httpx + host başına aiolimiter/semaphore + tenacity retry.
-
-Devre kesici durumu Source satırında tutulur; burada yalnızca karar fonksiyonları var.
-"""
-
 import asyncio
 import ssl
 from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
 from enum import StrEnum
-from typing import Any
+from typing import Any, Self
 from urllib.parse import urlsplit
 
 import httpx
@@ -83,7 +78,7 @@ class PoliteClient:
         self._limiters: dict[str, AsyncLimiter] = {}
         self._semaphores: dict[str, asyncio.Semaphore] = {}
 
-    async def __aenter__(self) -> "PoliteClient":
+    async def __aenter__(self) -> Self:
         return self
 
     async def __aexit__(self, *exc) -> None:
@@ -98,16 +93,14 @@ class PoliteClient:
         self._rates[host] = rate_per_sec
         self._limiters.pop(host, None)
 
-    def _gate(self, host: str) -> tuple[AsyncLimiter, asyncio.Semaphore]:
+    async def request(self, method: str, url: str, *, retry: bool = True, **kwargs) -> httpx.Response:
+        host = host_of(url)
         if host not in self._limiters:
             rate = self._rates.get(host) or self._default_rate
             self._limiters[host] = AsyncLimiter(rate, 1) if rate >= 1 else AsyncLimiter(1, 1 / rate)
         if host not in self._semaphores:
             self._semaphores[host] = asyncio.Semaphore(1)
-        return self._limiters[host], self._semaphores[host]
-
-    async def request(self, method: str, url: str, *, retry: bool = True, **kwargs) -> httpx.Response:
-        limiter, semaphore = self._gate(host_of(url))
+        limiter, semaphore = self._limiters[host], self._semaphores[host]
         attempts = MAX_ATTEMPTS if retry else 1
         retrying = AsyncRetrying(
             stop=stop_after_attempt(attempts),
@@ -141,6 +134,7 @@ class PoliteClient:
         return response.json()
 
 
+# Devre kesici durumu Source satırında tutulur; burada yalnızca karar fonksiyonları var.
 class CircuitState(StrEnum):
     CLOSED = "closed"
     OPEN = "open"

@@ -1,5 +1,3 @@
-"""typer CLI: init-db, run, probe, health, backup."""
-
 import asyncio
 from datetime import timedelta
 
@@ -14,7 +12,8 @@ from jobwatch.core.clock import now
 app = typer.Typer(help="JobWatch - banka/sigorta yazılım ilanı tarayıcısı", no_args_is_help=True)
 
 
-def setup_logging() -> None:
+@app.callback()
+def main() -> None:
     s = get_settings()
     s.log_dir.mkdir(parents=True, exist_ok=True)
     logger.add(
@@ -26,11 +25,6 @@ def setup_logging() -> None:
         backtrace=False,
         diagnose=False,
     )
-
-
-@app.callback()
-def main() -> None:
-    setup_logging()
 
 
 @app.command("init-db")
@@ -128,7 +122,6 @@ def digest(
     if send:
         from jobwatch.notify.email import send_summary
         from jobwatch.notify.saved_search import run_due
-
         from jobwatch.notify.teams import configured as teams_configured
         from jobwatch.notify.teams import send_digest_card
 

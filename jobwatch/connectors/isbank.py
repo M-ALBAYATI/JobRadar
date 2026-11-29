@@ -1,7 +1,3 @@
-"""Türkiye İş Bankası kariyer (ik.isbank.com.tr, Bölüm 7.2 sunucu HTML, Faz 4): /is-ilanlari-listesi kartları
-`div.openings__content__opening` (başlık h2, kısa metin, tür h5, "Son Başvuru Tarihi"); detay /is-ilani-detayi/<slug>-<kod>.
-Yazılım ilanları çoğunlukla Softtech'te; burada genç yetenek programları ve dönemsel ilanlar görülür."""
-
 import re
 from datetime import datetime
 
@@ -14,12 +10,10 @@ from jobwatch.core.models import ConnectorResult, ProbeResult, RawJob, SchemaExp
 ID_RE = re.compile(r"-([0-9A-Za-z]+)$")
 TR_MONTHS = {"ocak": 1, "şubat": 2, "mart": 3, "nisan": 4, "mayıs": 5, "haziran": 6, "temmuz": 7, "ağustos": 8,
              "eylül": 9, "ekim": 10, "kasım": 11, "aralık": 12}
-# Detay sayfası: açıklama paragrafları + "Aranan nitelikler" vb. akordeon kartları.
 DETAIL_SELECTOR = "div.positiondetails__desctext, div.accordioncard__desc"
 
 
 def parse_tr_date(text: str | None) -> datetime | None:
-    """'11 Aralık 2026' -> 2026-12-11 23:59."""
     m = re.search(r"(\d{1,2})\s+(\w+)\s+(\d{4})", text or "")
     if not m:
         return None

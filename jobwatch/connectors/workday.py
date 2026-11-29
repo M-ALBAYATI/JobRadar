@@ -1,5 +1,3 @@
-"""Workday CXS (ING, Citi): POST .../wday/cxs/{tenant}/{site}/jobs + ilan başına detay GET."""
-
 from loguru import logger
 
 from jobwatch.connectors import register
@@ -18,10 +16,7 @@ def _api(source: Source, cfg: dict) -> str:
 
 
 def resolve_facets(facets: list[dict], wanted: dict[str, list[str]]) -> dict[str, list[str]]:
-    """config {"Country": ["Türkiye"]} -> {"Country_and_Jurisdiction": ["<id>"]}.
-
-    Parametre adı önekle, değer adı önekle (katlanmış) eşlenir; Workday facet id'leri kiracıya özeldir.
-    """
+    # Workday facet adları ve id'leri kiracıya özel; config'teki adlar önekle eşlenir.
     applied: dict[str, list[str]] = {}
     for key, names in (wanted or {}).items():
         for facet in facets:

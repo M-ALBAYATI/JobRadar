@@ -8,7 +8,6 @@ from jobwatch.core.clock import now
 
 
 def backup_database(settings: Settings | None = None) -> Path:
-    """VACUUM INTO backups/jobwatch-YYYYMMDD.db; en fazla settings.backup_keep kopya kalır."""
     s = settings or get_settings()
     s.backup_dir.mkdir(parents=True, exist_ok=True)
     target = s.backup_dir / f"jobwatch-{now():%Y%m%d}.db"

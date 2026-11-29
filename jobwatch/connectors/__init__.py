@@ -1,5 +1,3 @@
-"""Connector kaydı: her connector connector_type değeriyle REGISTRY'de bulunur."""
-
 REGISTRY: dict[str, type] = {}
 
 

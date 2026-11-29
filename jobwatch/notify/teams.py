@@ -1,7 +1,3 @@
-"""Teams Workflows (Bölüm 11, Faz 5, isteğe bağlı): Power Automate "Teams webhook isteği alındığında" akışının URL'sine
-Adaptive Card POST edilir; Office 365 Connector kullanılmaz. TEAMS_WEBHOOK_URL boşsa hiçbir şey yapmaz.
-Sabah özetiyle birlikte (digest --send) son 24 saatin yeni yazılım ilanları tek kart olarak gider."""
-
 import ssl
 from datetime import timedelta
 
@@ -63,6 +59,7 @@ def build_card(subject: str, rows: list[tuple]) -> dict:
             "attachments": [{"contentType": "application/vnd.microsoft.card.adaptive", "content": card}]}
 
 
+# URL, Power Automate "Teams webhook isteği alındığında" akışınındır; Office 365 Connector kullanılmaz.
 def send_digest_card(session: Session, subject: str, accept: float) -> bool:
     url = get_settings().teams_webhook_url
     if not url:

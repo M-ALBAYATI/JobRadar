@@ -1,5 +1,3 @@
-"""JobSourceConnector arayüzü (Bölüm 7.1): probe() -> fetch()."""
-
 import json
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -15,8 +13,8 @@ from jobwatch.db.models import Source
 class CrawlContext:
     client: PoliteClient
     settings: Settings
-    crawl_run_id: int | None = None  # bağımsız `jobwatch probe`'da None
-    # Bu kaynakta açıklaması zaten kayıtlı ilanların external_id'leri: detay GET'i atlanabilir.
+    crawl_run_id: int | None = None
+    # Açıklaması zaten kayıtlı ilanların external_id'leri: detay GET'i atlanır.
     known_ids: set[str] = field(default_factory=set)
 
 
@@ -35,7 +33,6 @@ def source_config(source: Source) -> dict:
 
 
 def source_expectation(source: Source, default: SchemaExpectation) -> SchemaExpectation:
-    """Source.schema_expectation_json connector varsayılanının üzerine yazılır."""
     data = json.loads(source.schema_expectation_json) if source.schema_expectation_json else {}
     merged = default.model_dump()
     merged.update({k: v for k, v in data.items() if v is not None})
@@ -43,7 +40,6 @@ def source_expectation(source: Source, default: SchemaExpectation) -> SchemaExpe
 
 
 def probe_from_response(response, item_count: int | None = None, note: str | None = None) -> ProbeResult:
-    """HTTP yanıtından ProbeResult: 2xx ok, 401/403 forbidden, 429/5xx network_error."""
     code = response.status_code
     if 200 <= code < 300:
         return ProbeResult(ok=True, http_status=code, item_count=item_count, note=note)
@@ -58,8 +54,6 @@ def probe_from_response(response, item_count: int | None = None, note: str | Non
 
 
 def parse_iso(value) -> datetime | None:
-    """'2026-11-24T05:52:00+0000', '2026-07-14', '21/10/2026' -> naive yerel datetime."""
-
     if not value:
         return None
     text = str(value).strip()

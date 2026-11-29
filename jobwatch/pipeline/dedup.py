@@ -1,5 +1,3 @@
-"""Tekilleştirme yardımcıları (Bölüm 9). Otomatik birleştirme yok; yalnızca anahtar ve benzerlik."""
-
 import hashlib
 import re
 from datetime import datetime
@@ -36,7 +34,6 @@ TITLE_ONLY_THRESHOLD = 0.96
 
 
 def simhash64(description_norm: str | None) -> str | None:
-    """Katlanmış açıklamanın 64 bit SimHash'i (16 hex); açıklama yoksa None."""
     tokens = (description_norm or "").split()
     if len(tokens) < 20:
         return None
@@ -49,15 +46,14 @@ def simhash64(description_norm: str | None) -> str | None:
 
 
 def hamming(hex_a: str, hex_b: str) -> int:
-    return bin(int(hex_a, 16) ^ int(hex_b, 16)).count("1")
+    return (int(hex_a, 16) ^ int(hex_b, 16)).bit_count()
 
 
+# Aynı gruptaki (şirket + başlık + şehir) önceki günlerde yayınlanmış kayıtlar ve ilanın kaldırılıp yeniden
+# açılması tekrar sayılır; aynı gün açılan aynı başlıklı ilanlar ayrı pozisyondur.
 def repost_counts(
     items: list[tuple[int, str, datetime]], reopened: dict[int, int] | None = None,
 ) -> dict[int, tuple[int, list[datetime]]]:
-    """Her ilan için bundan önceki yayın sayısı ve önceki yayın tarihleri. items: (ilan no, grup anahtarı, yayın anı).
-    Aynı gruptaki (şirket + başlık + şehir) daha önceki bir günde yayınlanmış kayıtlar ve ilanın kaldırılıp yeniden
-    açılması tekrar sayılır; aynı gün açılan aynı başlıklı ilanlar ayrı pozisyon sayılır."""
     groups: dict[str, list[tuple[int, datetime]]] = {}
     for posting_id, key, moment in items:
         groups.setdefault(key, []).append((posting_id, moment))
@@ -73,8 +69,6 @@ def is_probable_duplicate(
     title_norm_a: str, title_norm_b: str, simhash_a: str | None = None, simhash_b: str | None = None,
     threshold: float = JARO_WINKLER_THRESHOLD,
 ) -> bool:
-    """"Muhtemel kopya" (Bölüm 9 fuzzy): başlık Jaro-Winkler >= 0.92 ve açıklama SimHash Hamming <= 3;
-    aynı şirket + şehir + 30 gün penceresi crawl katmanında kontrol edilir. Otomatik birleştirme yok."""
     similarity = title_similarity(title_norm_a, title_norm_b)
     if simhash_a and simhash_b:
         return similarity >= threshold and hamming(simhash_a, simhash_b) <= SIMHASH_MAX_DISTANCE

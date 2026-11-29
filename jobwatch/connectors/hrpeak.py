@@ -1,7 +1,3 @@
-"""HRPeak ailesi (Architecht, Ziraat Teknoloji, Albaraka, Vakıf Katılım, Emlak Katılım; Bölüm 7.2): sunucu HTML.
-Liste `table#C_G` satırları (`a.PL` -> /{id}.job), detayda `div.ilanMetni`. "Yayınlanmış bir açık pozisyon
-bulunamadı" = LegitimateZero."""
-
 import re
 
 from selectolax.lexbor import LexborHTMLParser
@@ -40,7 +36,7 @@ def parse_list(html: str) -> list[dict]:
 
 
 def parse_detail(html: str) -> dict:
-    """HRPeak ve Katılbize detay sayfası aynı şablonu kullanır."""
+    # Katılbize detay sayfası da aynı şablonu kullanır.
     tree = LexborHTMLParser(html)
     body = tree.css_first("div.ilanMetni")
     workplace = None

@@ -1,10 +1,4 @@
-"""initial schema (Bölüm 6). job_fts ve tetikleyiciler jobwatch.db.fts.ensure_fts ile ayrıca kurulur.
-
-Revision ID: 0001_initial
-Revises:
-Create Date: 2026-11-28
-
-"""
+"""İlk şema. job_fts ve tetikleyiciler jobwatch.db.fts.ensure_fts ile ayrıca kurulur."""
 from collections.abc import Sequence
 
 import sqlalchemy as sa

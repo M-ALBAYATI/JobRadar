@@ -1,7 +1,5 @@
-"""Başvuru asistanı: profil (data/profile.json + data/cv/), Claude ile ön yazı ve form cevabı taslağı, başvuru paketi
-(data/applications/<ilan no>.json). Portaldaki formu bir Claude oturumu doldurur (.claude/skills/basvur); doldurunca ve
-gönderince `jobwatch apply-status <ilan no> filled|submitted` ile durumu buraya yazar. Bu dosyaların hepsi yereldir
-(.gitignore); kişisel bilgiler yalnız taslak için Claude API'ye ve başvurulan şirketin kendi formuna gider."""
+"""Başvuru asistanı. Profil, CV ve başvuru paketleri data/ altında yereldir (.gitignore); kişisel bilgiler yalnız
+taslak için Claude'a ve başvurulan şirketin kendi formuna gider."""
 
 import base64
 import json
@@ -80,7 +78,6 @@ def save_profile(profile: dict) -> None:
 
 
 def save_cv(name: str, data: bytes, old: str = "") -> str:
-    """CV'yi data/cv/ altına yazar, yerine geçtiği eski dosyayı siler; profile yazılacak dosya adını döner."""
     CV_DIR.mkdir(parents=True, exist_ok=True)
     if old and old != name:
         (CV_DIR / old).unlink(missing_ok=True)
@@ -109,7 +106,6 @@ def save_application(application: dict) -> None:
 
 
 def set_status(session: Session, posting_id: int, status: str, note: str = "") -> dict:
-    """Paketin durumunu yazar; "submitted" ilanı Başvurdum olarak işaretler."""
     if status not in STATUSES:
         raise ValueError(f"durum {', '.join(STATUSES)} olmalı")
     application = load_application(posting_id)
@@ -146,8 +142,7 @@ def cv_path(profile: dict):
 
 
 def draft_with_claude_code(title: str, company: str, description: str, profile: dict, known: list[str]) -> dict:
-    """ANTHROPIC_API_KEY yoksa taslağı bu bilgisayardaki Claude Code'a (claude -p, kullanıcının Claude hesabı)
-    yazdırır. MCP sunucuları kapalı; CV varsa yalnız Read aracı açık ve çalışma klasörü data/cv."""
+    """ANTHROPIC_API_KEY yoksa taslağı yerel Claude Code'a (claude -p) yazdırır; MCP kapalı, yalnız CV için Read açık."""
     exe = shutil.which("claude")
     if exe is None:
         raise ValueError("claude komutu bulunamadı: Claude Code kurulu değil ya da PATH'te yok")
@@ -172,7 +167,6 @@ def draft_with_claude_code(title: str, company: str, description: str, profile: 
 
 
 def draft_application(client, title: str, company: str, description: str, profile: dict, known: list[str]) -> dict:
-    """Claude'dan ön yazı (TR/EN) ve form cevabı taslağı. Hata durumunda anthropic istisnası ya da ValueError çıkar."""
     content = [{"type": "text", "text": draft_text(title, company, description, profile, known)}]
     cv = cv_path(profile)
     if cv is not None:

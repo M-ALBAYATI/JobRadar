@@ -1,5 +1,3 @@
-"""Sabah özeti e-postası (stdlib smtplib + email). Ayarlar boşsa loglar ve geçer."""
-
 import re
 import smtplib
 from email.message import EmailMessage

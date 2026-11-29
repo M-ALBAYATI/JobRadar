@@ -48,3 +48,7 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
+
+[tool.ruff.lint]
+# Tur içinde bir kaynağın hatası diğerlerini durdurmasın diye geniş except bilerek kullanılıyor.
+ignore = ["BLE001"]

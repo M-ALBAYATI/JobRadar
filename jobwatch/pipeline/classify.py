@@ -1,11 +1,6 @@
-"""Kural motoru (Bölüm 8): data/taxonomy.json ile puanlama, güven, halka ve kıdem.
-
-TitleLabelCache isabeti crawl katmanında kontrol edilir (ClassResult.from_json ile).
-"""
-
 import json
 import re
-from dataclasses import asdict, dataclass, field, fields
+from dataclasses import dataclass, field, fields
 from pathlib import Path
 
 from jobwatch.config import DATA_DIR
@@ -28,9 +23,6 @@ class ClassResult:
     confidence: float = 0.0
     matched_keywords: list[str] = field(default_factory=list)
 
-    def to_json(self) -> str:
-        return json.dumps(asdict(self), ensure_ascii=False)
-
     @classmethod
     def from_json(cls, text: str, method: str = "cache") -> "ClassResult":
         data = json.loads(text)
@@ -40,8 +32,8 @@ class ClassResult:
         return cls(**data)
 
 
+# taxonomy'de Türkçe ve ASCII yazımlar katlanınca aynı anahtara iner; tekilleştirilir.
 def _folded(keywords: list[str]) -> list[str]:
-    """Katlar ve tekilleştirir (taxonomy'de Türkçe + ASCII çiftleri aynı anahtara iner)."""
     return list(dict.fromkeys(fold(k) for k in keywords if fold(k)))
 
 
@@ -82,7 +74,6 @@ class Taxonomy:
             tag: [re.compile(p, re.IGNORECASE) for p in patterns]
             for tag, patterns in data.get("tech_tags", {}).items()
         }
-        # Şemanın üstündeki isteğe bağlı alanlar (yoksa kod varsayılanı kullanılır).
         young_rule = data.get("young_talent_rule", {})
         self.young_requires_technical = bool(young_rule.get("requires_technical_keyword", False))
         self.young_technical = _folded(young_rule.get("technical_keywords", []))
@@ -141,7 +132,6 @@ def detect_seniority(title_folded: str, tx: Taxonomy) -> str:
 
 def _score_category(cat: dict, title_f: str, desc_f: str, tx: Taxonomy,
                     context_ok: bool = True) -> tuple[float, float, list[str]]:
-    """(başlık puanı, açıklama puanı, eşleşen anahtarlar)."""
     score = 0.0
     matched: list[str] = []
     for keyword in cat["title"]:
@@ -170,7 +160,6 @@ def classify(
     taxonomy: Taxonomy | None = None,
     confidence_cap: float | None = None,
 ) -> ClassResult:
-    """confidence_cap: Jooble/LinkedIn guest gibi açıklaması kısa kaynaklarda 0.75 (Bölüm 8)."""
     tx = taxonomy or get_taxonomy()
     title_f = fold(title)
     desc_f = fold((description or "")[:DESCRIPTION_CHARS])
@@ -196,18 +185,16 @@ def classify(
         if cat["key"] == "developer_general":
             general = (score, matched)  # yalnızca daha özel kategori yoksa
             continue
-        # Başlık eşleşmesi açıklama eşleşmesinden önce gelir.
         if (title_score, score) > best_rank:
             best_rank = (title_score, score)
             best_key, best_ring, best_score, best_matched = cat["key"], cat["ring"], score, matched
     if best_rank[0] <= 0 and general is not None and general[0] >= best_score:
         best_key, best_ring, best_score, best_matched = "developer_general", "core", general[0], general[1]
-    # Genç yetenek: başlıkta stajyer/yeni mezun/program adı + başlıkta teknik sinyal; kıdemli ilan olamaz.
     if young is not None and seniority in SENIOR_LEVELS:
         young = None
-    if young is not None and tx.young_requires_technical and best_rank[0] <= 0:
-        if not any(contains_word(title_f, k) for k in tx.young_technical):
-            young = None
+    if (young is not None and tx.young_requires_technical and best_rank[0] <= 0
+            and not any(contains_word(title_f, k) for k in tx.young_technical)):
+        young = None
     if young is not None:
         best_key, best_ring = "young_talent", "core"
         best_score = max(best_score, young[0])

@@ -1,4 +1,4 @@
-"""Tarama turu (Bölüm 4 veri akışı) ve Bölüm 9 durum makinesi: new -> active -> suspected -> closed / reopened."""
+"""Tarama turu ve ilan durum makinesi: new -> active -> suspected -> closed / reopened."""
 
 import json
 import statistics
@@ -46,7 +46,7 @@ STALE_RUN_AFTER = timedelta(hours=3)
 ZERO_RESULTS_BASELINE = 5
 CRAWL_ERROR_RETENTION = timedelta(days=90)
 # Kariyer.net listesi tam değil (sektör sayfalarının ilk sayfaları): görülmeme sayılmaz, kapanış ValidThrough /
-# haftalık kontrolle (Bölüm 9).
+# haftalık kontrolle.
 NO_MISS_CONNECTORS = {"kariyernet_sector"}
 KARIYER_WEEKLY_CHECK_LIMIT = 10
 # Sayfa açılıyor ama listede yok: SPA/ATS sayfaları kaldırılan ilanda da 200 dönebilir; eşikten bu kadar tur
@@ -72,13 +72,9 @@ class TourCounters:
     errors: int = 0
 
 
-# --- CrawlRun kilidi -------------------------------------------------------
-
-
 def open_crawl_run(engine: Engine, trigger: str) -> int | None:
-    """Kısa BEGIN IMMEDIATE: açık tur var mı (3 saatten yeni) -> None; eski açık tur -> aborted;
-    sonra yeni CrawlRun satırı ve hemen commit."""
     with engine.connect() as conn:
+        # Yazma kilidi baştan alınır: iki süreç aynı anda tur açamasın.
         conn.exec_driver_sql("BEGIN IMMEDIATE")
         current = now()
         open_runs = conn.execute(
@@ -125,11 +121,7 @@ def close_crawl_run(engine: Engine, run_id: int, status: str, c: TourCounters) -
         session.commit()
 
 
-# --- Tur ---------------------------------------------------------------------
-
-
 async def run_tour(source_key: str | None = None, kind: str | None = None, trigger: str = "cli") -> int:
-    """Çıkış kodu: 0 tamam, 2 tur zaten çalışıyor."""
     settings = get_settings()
     engine = get_engine()
     run_id = open_crawl_run(engine, trigger)
@@ -146,7 +138,13 @@ async def run_tour(source_key: str | None = None, kind: str | None = None, trigg
         if kind:
             stmt = stmt.where(func.lower(Source.kind) == kind.lower())
         with Session(engine, expire_on_commit=False) as session:
-            sources = [s for s in session.scalars(stmt) if source_key or not skip_outside_morning(s)]
+            sources = []
+            for source in session.scalars(stmt):
+                # Kariyer.net, Jooble ve LinkedIn yalnızca sabah turunda koşar; --source ile elle çalıştırma serbest.
+                cfg = json.loads(source.config_json) if source.config_json else {}
+                morning_only = cfg.get("morning_run_only") or source.connector_type in ("kariyernet_sector", "jooble", "linkedin_guest")
+                if source_key or not (morning_only and now().hour >= 12):
+                    sources.append(source)
             counters.sources_total = len(sources)
             if not sources:
                 logger.warning("Aktif kaynak bulunamadı (source={}, kind={})", source_key, kind)
@@ -201,14 +199,13 @@ async def run_tour(source_key: str | None = None, kind: str | None = None, trigg
         counters.new, counters.updated, counters.closed, counters.errors,
     )
     try:
-        backup_database(settings)  # Bölüm 10: tur sonunda günlük dosya yedeği
+        backup_database(settings)
     except Exception:
         logger.exception("Yedek alınamadı")
     return 0
 
 
 async def probe_source(source_key: str) -> ProbeResult | None:
-    """`jobwatch probe KEY`: CrawlRun açmaz, kilide bakmaz."""
     settings = get_settings()
     with Session(get_engine()) as session:
         source = session.scalar(select(Source).where(Source.key == source_key))
@@ -228,17 +225,13 @@ async def probe_source(source_key: str) -> ProbeResult | None:
             return await connector.probe(source, ctx)
 
 
-# --- Kaynak başına akış ---------------------------------------------------------
-
-
 async def crawl_source(
     session: Session, source: Source, ctx: CrawlContext, taxonomy: Taxonomy, counters: TourCounters
 ) -> bool:
     current = now()
     started = time.monotonic()
     allowed, state = circuit_check(source.circuit_state, source.circuit_opened_at, current)
-    if state != source.circuit_state:
-        source.circuit_state = state
+    source.circuit_state = state
     if not allowed:
         logger.warning("{}: devre açık ({}), atlandı", source.key, source.circuit_opened_at)
         return False
@@ -260,7 +253,17 @@ async def crawl_source(
         record_health(session, source, False, 0, started, [probe.outcome])
         return False
 
-    ctx.known_ids = known_external_ids(session, source)
+    # Açıklaması kayıtlı, kapanmamış ilanlar: connector bunların detay sayfasını yeniden açmayabilir.
+    ctx.known_ids = set(session.scalars(
+        select(JobPostingSource.external_id)
+        .join(JobPosting, JobPosting.id == JobPostingSource.job_posting_id)
+        .where(
+            JobPostingSource.source_id == source.id,
+            JobPosting.status != "closed",
+            JobPosting.description.is_not(None),
+            JobPosting.description != "",
+        )
+    ))
     result = await connector.fetch(source, ctx)
     if result.warning:
         logger.info("{}: {}", source.key, result.warning)
@@ -313,7 +316,6 @@ async def crawl_source(
 def schema_guard(
     source: Source, result: ConnectorResult, expect: SchemaExpectation
 ) -> tuple[list[RawJob], list[tuple[str, str]]]:
-    """Beklenen alanlar, min öğe ve medyan tabanlı sıfır kontrolü (Bölüm 7.3)."""
     anomalies: list[tuple[str, str]] = []
     valid: list[RawJob] = []
     dropped = 0
@@ -505,9 +507,6 @@ def classify_and_store(
     return result
 
 
-# --- Yardımcılar ----------------------------------------------------------------
-
-
 def record_error(
     session: Session, run_id: int | None, source_id: int | None, phase: str, error_type: str,
     message: str | None, http_status: int | None = None, url: str | None = None,
@@ -527,34 +526,8 @@ def mark_failure(source: Source) -> None:
         logger.warning("{}: devre açıldı ({} ardışık hata)", source.key, failures)
 
 
-# --- Durum makinesi (Bölüm 9) ----------------------------------------------------
-
-
-def skip_outside_morning(source: Source) -> bool:
-    """Kariyer.net ve Jooble yalnızca sabah turunda (öğleden önce) koşar; `--source` ile elle çalıştırma serbest."""
-    cfg = json.loads(source.config_json) if source.config_json else {}
-    morning_only = cfg.get("morning_run_only") or source.connector_type in ("kariyernet_sector", "jooble", "linkedin_guest")
-    return bool(morning_only) and now().hour >= 12
-
-
-def known_external_ids(session: Session, source: Source) -> set[str]:
-    """Açıklaması kayıtlı, kapanmamış ilanlar: connector bunların detay sayfasını yeniden açmayabilir."""
-    rows = session.scalars(
-        select(JobPostingSource.external_id)
-        .join(JobPosting, JobPosting.id == JobPostingSource.job_posting_id)
-        .where(
-            JobPostingSource.source_id == source.id,
-            JobPosting.status != "closed",
-            JobPosting.description.is_not(None),
-            JobPosting.description != "",
-        )
-    )
-    return set(rows)
-
-
 def count_misses(session: Session, source: Source, tour_start) -> None:
-    """Tamamlanmış turda bu kaynağın (birincil kaynak olduğu) ilanlarından görülmeyenlerin sayacı artar;
-    eşiğe gelen `suspected` olur. Sayaç takvim gününe değil tur sayısına bağlıdır."""
+    # Sayaç takvim gününe değil tur sayısına bağlıdır.
     rows = session.scalars(
         select(JobPosting)
         .join(JobPostingSource, JobPostingSource.job_posting_id == JobPosting.id)
@@ -586,7 +559,7 @@ def close_posting(session: Session, posting: JobPosting, run_id: int | None, rea
 
 
 async def check_closed(ctx: CrawlContext, posting: JobPosting) -> tuple[str, str | None]:
-    """('closed' | 'unknown', neden). 404/410 ve liste sayfasına yönlenme kapanış; 403/429/5xx/challenge belirsiz."""
+    # 403/429/5xx/challenge kapanış sayılmaz, belirsiz kalır.
     if posting.valid_through is not None and posting.valid_through < now():
         return "closed", "son_basvuru_gecti"
     try:
@@ -604,8 +577,6 @@ async def check_closed(ctx: CrawlContext, posting: JobPosting) -> tuple[str, str
 
 
 async def verify_closures(session: Session, ctx: CrawlContext, counters: TourCounters, healthy_source_ids: set[int]) -> None:
-    """Tur sonu: suspected ilanlara tek GET; Kariyer.net'te ValidThrough ve Pazartesi en eski ilanlar.
-    Yalnızca bu turda başarıyla taranmış (zero_results askısında olmayan) kaynakların ilanları kapanır."""
     suspects = session.scalars(select(JobPosting).where(JobPosting.status == "suspected")).all()
     for posting in suspects:
         source = session.get(Source, posting.primary_source_id) if posting.primary_source_id else None
@@ -630,7 +601,6 @@ async def verify_closures(session: Session, ctx: CrawlContext, counters: TourCou
         close_posting(session, posting, ctx.crawl_run_id, "son_basvuru_gecti", counters)
 
     if now().weekday() == 0 and now().hour < 12:
-        # Haftalık Kariyer.net kontrolü (Pazartesi sabah turu): 6 gündür sektör sayfasında görülmeyen en eski ilanlar.
         oldest = session.scalars(
             select(JobPosting)
             .where(
@@ -647,11 +617,7 @@ async def verify_closures(session: Session, ctx: CrawlContext, counters: TourCou
                 close_posting(session, posting, ctx.crawl_run_id, reason, counters)
 
 
-# --- Kaynak sağlığı ---------------------------------------------------------------
-
-
 def record_health(session: Session, source: Source, ok: bool, items: int, started: float, anomalies: list[str]) -> None:
-    """SourceHealthDaily günlük satırı + 7 günlük öğe medyanı (zero_results tabanı)."""
     today = now().date()
     duration_ms = int((time.monotonic() - started) * 1000)
     row = session.scalar(
@@ -670,6 +636,7 @@ def record_health(session: Session, source: Source, ok: bool, items: int, starte
         old = json.loads(row.anomalies_json) if row.anomalies_json else []
         row.anomalies_json = json.dumps(sorted(set(old) | set(anomalies)))
     session.flush()
+    # 7 günlük medyan, schema_guard'daki zero_results kontrolünün tabanıdır.
     values = session.scalars(
         select(SourceHealthDaily.avg_items).where(
             SourceHealthDaily.source_id == source.id,
@@ -682,7 +649,6 @@ def record_health(session: Session, source: Source, ok: bool, items: int, starte
 
 
 def find_duplicate_candidate(session: Session, posting: JobPosting, window_start) -> int | None:
-    """Aynı şirket + şehir, 30 gün içinde görülmüş, kapanmamış ve başlık/açıklaması çok benzer ilk ilan."""
     if posting.company_id is None and not posting.company_name:
         return None
     company_filter = (

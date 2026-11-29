@@ -1,7 +1,3 @@
-"""Claude Haiku ikinci görüş (Bölüm 8, Faz 3): kural motorunun "emin değilim" bandındaki (review <= güven < accept)
-ilanları tur sonunda Claude'a sorar. ANTHROPIC_API_KEY boşsa hiçbir şey yapmaz. Sonuç Classification(method="llm")
-olarak yazılır ve aynı başlık bir daha geldiğinde API'ye gitmemek için TitleLabelCache'e konur."""
-
 import json
 
 from loguru import logger
@@ -52,7 +48,6 @@ def output_schema(tx: Taxonomy) -> dict:
 
 
 def ask_claude(client, tx: Taxonomy, title: str, company: str, description: str) -> tuple[dict, dict]:
-    """(etiket, kullanım). Hata durumunda anthropic istisnası yukarı çıkar."""
     content = (
         f"Kategori anahtarları: {', '.join(c['key'] for c in tx.categories)}\n\n"
         f"Şirket: {company}\nBaşlık: {title}\n\nAçıklama:\n{(description or '(yok)')[:DESCRIPTION_CHARS]}"
@@ -78,7 +73,6 @@ def ask_claude(client, tx: Taxonomy, title: str, company: str, description: str)
 
 
 def review_uncertain(session: Session, limit: int = MAX_CALLS_PER_TOUR) -> int:
-    """Emin değilim bandındaki kural etiketlerine Claude ikinci görüşü; işlenen ilan sayısı."""
     settings = get_settings()
     if not settings.anthropic_api_key:
         return 0

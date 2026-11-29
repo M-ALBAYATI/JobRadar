@@ -1,5 +1,3 @@
-"""IBTech (QNB teknoloji iştiraki): GET /api/HRApplication/GetJobOpportunityList — tüm alanlar listede."""
-
 from html import escape
 
 from jobwatch.connectors import register
@@ -35,17 +33,6 @@ def build_description(item: dict) -> str:
     return "\n".join(html)
 
 
-def _workplace(value: str | None) -> str | None:
-    v = fold(value or "")
-    if "hibrit" in v or "hybrid" in v:
-        return "hybrid"
-    if "uzaktan" in v or "remote" in v:
-        return "remote"
-    if "ofis" in v or "yerinde" in v:
-        return "onsite"
-    return None
-
-
 @register
 class IbtechConnector:
     connector_type = "ibtech"
@@ -71,8 +58,19 @@ class IbtechConnector:
         data = response.json()
         if not isinstance(data, list):
             return ConnectorResult(is_complete=False, structure_suspect=True, warning="liste bekleniyordu")
-        jobs = [
-            RawJob(
+        jobs = []
+        for item in data:
+            if item.get("OID") is None or not item.get("PUBLISH", True) or not item.get("STATUS", True):
+                continue
+            manner = fold(item.get("MANNER_OF_WORK") or "")
+            workplace = None
+            if "hibrit" in manner or "hybrid" in manner:
+                workplace = "hybrid"
+            elif "uzaktan" in manner or "remote" in manner:
+                workplace = "remote"
+            elif "ofis" in manner or "yerinde" in manner:
+                workplace = "onsite"
+            jobs.append(RawJob(
                 external_id=str(item["OID"]),
                 title=item.get("POSITION") or "",
                 url=f"{source.base_url.rstrip('/')}/career#ilan-{item['OID']}",
@@ -80,11 +78,8 @@ class IbtechConnector:
                 city=item.get("LOCATION"),
                 posted_at=parse_iso(item.get("PPN_DATE")),
                 description_html=build_description(item),
-                workplace_hint=_workplace(item.get("MANNER_OF_WORK")),
+                workplace_hint=workplace,
                 category_hint="IT",
                 raw_json={"team": item.get("TEAM"), "experience": item.get("EXPERIENCE")},
-            )
-            for item in data
-            if item.get("OID") is not None and item.get("PUBLISH", True) and item.get("STATUS", True)
-        ]
+            ))
         return ConnectorResult(jobs=jobs, is_complete=True, legitimate_zero=not jobs)

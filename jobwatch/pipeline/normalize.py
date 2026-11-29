@@ -1,5 +1,3 @@
-"""RawJob -> normalize edilmiş alanlar (Bölüm 8 normalize, Bölüm 9 ContentHash/CrossKey)."""
-
 import hashlib
 import re
 from dataclasses import dataclass, field
@@ -87,7 +85,6 @@ def canonical_city(city: str | None, taxonomy: Taxonomy | None = None) -> str:
 
 
 def detect_workplace(hint: str | None, description_norm: str, taxonomy: Taxonomy | None = None) -> str:
-    """ATS alanı (hint) önce; yoksa taxonomy.workplace_regex, o da yoksa yerleşik regex."""
     hint_f = fold(hint or "")
     if hint_f:
         for needle, value in WORKPLACE_HINTS:
@@ -135,9 +132,9 @@ def summarize(description: str, max_chars: int = 300) -> str:
     return summary[:max_chars].strip()
 
 
-def content_hash(norm: "NormalizedJob") -> str:
+def content_hash(norm: NormalizedJob) -> str:
     salary = f"{norm.salary_min}|{norm.salary_max}|{norm.salary_currency}"
-    raw = "|".join([norm.title_norm, norm.description_norm, norm.city_norm, norm.workplace_type, salary])
+    raw = f"{norm.title_norm}|{norm.description_norm}|{norm.city_norm}|{norm.workplace_type}|{salary}"
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 

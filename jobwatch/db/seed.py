@@ -1,5 +1,3 @@
-"""data/companies.json ve data/sources.json -> Company/Source (idempotent upsert)."""
-
 import json
 from pathlib import Path
 
@@ -23,7 +21,7 @@ def load_seed_file(path: Path) -> list[dict]:
     with path.open(encoding="utf-8") as f:
         data = json.load(f)
     if not isinstance(data, list):
-        raise ValueError(f"{path.name} bir liste olmalı")
+        raise TypeError(f"{path.name} bir liste olmalı")
     return data
 
 
@@ -70,7 +68,7 @@ def seed_companies(session: Session, path: Path = COMPANIES_FILE) -> tuple[int, 
     return created, updated
 
 
-# Bölüm 9: ATS/JSON API N=2, HTML liste N=3, Jooble ve LinkedIn guest N=6 (Kariyer.net sayaç kullanmaz).
+# Kariyer.net görülmeme saymaz; bu eşik ona uygulanmaz.
 MISS_THRESHOLD_BY_KIND = {"JsonApi": 2, "EmbeddedJson": 2, "ServerHtml": 3, "JsonLd": 3, "SfSitemap": 3, "Rss": 3,
                           "Playwright": 3, "Aggregator": 6}
 

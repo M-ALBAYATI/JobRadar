@@ -1,6 +1,3 @@
-"""Kaydedilmiş aramalar (Bölüm 11, Faz 3): filtre -> kanal (e-posta / Telegram) + sıklık (günlük / haftalık).
-Sabah özeti görevinde (`jobwatch digest --send`) zamanı gelenler gönderilir; kurulumla 4 varsayılan arama gelir."""
-
 import asyncio
 import json
 from datetime import timedelta
@@ -112,7 +109,6 @@ def send(search: SavedSearch, items) -> bool:
 
 
 def run_due(session: Session, force: bool = False) -> list[tuple[str, int, bool]]:
-    """Zamanı gelen aramaları gönderir; (ad, ilan sayısı, gönderildi mi). Eşleşme yoksa mesaj gitmez."""
     current = now()
     results = []
     for search in session.scalars(select(SavedSearch).order_by(SavedSearch.id)):

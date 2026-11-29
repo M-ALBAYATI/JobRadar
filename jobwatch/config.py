@@ -37,9 +37,7 @@ class Settings(BaseSettings):
     telegram_chat_id: str = ""
     teams_webhook_url: str = ""
 
-    # Bölüm 9: CrossKey ve fuzzy eşleme penceresi (gün)
     dedup_window_days: int = 30
-    # Bölüm 10: son başarılı turdan bu yana geçebilecek azami süre (saat)
     health_max_age_hours: int = 26
     backup_keep: int = 14
 

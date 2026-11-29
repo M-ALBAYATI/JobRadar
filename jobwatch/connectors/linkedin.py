@@ -1,9 +1,3 @@
-"""LinkedIn guest arama (Bölüm 7.2, Faz 4 P2 deneme): giriş gerektirmeyen jobs-guest ucu HTML kart listesi döner.
-Arama bulanık (ör. "Fibabanka" sorgusu Akbank ilanı da getirir), bu yüzden 79'luk listedeki herhangi bir şirketle
-eşleşen ve başlığı yazılım/BT olan kartlar tutulur. fetch_detail açıksa açıklaması kayıtlı olmayan ilanların detayı
-girişsiz jobPosting ucundan alınır (tur başına en çok detail_limit; detayda 429 gelirse detaylar o tur durur, ilanlar
-açıklamasız gelir). 429'da bir kez bekleyip yeniden dener, yine 429 ise o gün durur."""
-
 import asyncio
 import html
 import re
@@ -21,7 +15,6 @@ DETAIL_PATH = "/jobs-guest/jobs/api/jobPosting/{job_id}"
 
 
 def parse_detail(page: str) -> str | None:
-    """İlan detayının açıklama HTML'i ve altındaki kıdem / istihdam türü / sektör satırları."""
     tree = LexborHTMLParser(page)
     markup = tree.css_first("div.show-more-less-html__markup")
     if markup is None:
@@ -56,23 +49,24 @@ def parse_cards(html: str) -> list[dict]:
     return cards
 
 
+# Arama bulanık ("Fibabanka" sorgusu Akbank ilanı da getirir); şirket listesiyle eşleşen kartlar tutulur.
 @register
 class LinkedinGuestConnector:
     connector_type = "linkedin_guest"
     kind = "Aggregator"
     expect = SchemaExpectation(min_items=0)
 
-    def _url(self, source, keywords: str, start: int = 0) -> str:
+    def _url(self, source) -> str:
         cfg = source_config(source)
         path = cfg.get("search_path", "/jobs-guest/jobs/api/seeMoreJobPostings/search")
         return f"{source.base_url.rstrip('/')}{path}"
 
-    def _params(self, source, keywords: str, start: int = 0) -> dict:
-        return {"keywords": keywords, "location": source_config(source).get("location", "Türkiye"), "start": start}
+    def _params(self, source, keywords: str) -> dict:
+        return {"keywords": keywords, "location": source_config(source).get("location", "Türkiye"), "start": 0}
 
     async def probe(self, source, ctx: CrawlContext) -> ProbeResult:
         queries = source_config(source).get("company_queries") or ["Softtech"]
-        response = await ctx.client.get(self._url(source, queries[0]), params=self._params(source, queries[0]))
+        response = await ctx.client.get(self._url(source), params=self._params(source, queries[0]))
         if response.status_code != 200:
             return probe_from_response(response)
         cards = parse_cards(response.text)
@@ -87,12 +81,11 @@ class LinkedinGuestConnector:
         complete = True
         scanned = 0
         for keywords in cfg.get("company_queries", []):
-            response = await ctx.client.get(self._url(source, keywords), params=self._params(source, keywords),
-                                            retry=False)
+            response = await ctx.client.get(self._url(source), params=self._params(source, keywords), retry=False)
+            # 429'da bir kez bekleyip yeniden dener; yine 429 ise kalan sorgular yarına kalır.
             if response.status_code == 429:
                 await asyncio.sleep(cfg.get("retry_after_429_seconds", 20))
-                response = await ctx.client.get(self._url(source, keywords), params=self._params(source, keywords),
-                                                retry=False)
+                response = await ctx.client.get(self._url(source), params=self._params(source, keywords), retry=False)
             if response.status_code == 429:
                 complete = False
                 break
@@ -115,7 +108,9 @@ class LinkedinGuestConnector:
                     posted_at=parse_iso(card["posted"]),
                     raw_json={"company_raw": card["company"], "company_canonical": matched[0], "query": keywords},
                 )
-        details = await self._details(source, ctx, list(jobs.values()), stop=not complete) if cfg.get("fetch_detail") else ""
+        details = ""
+        if cfg.get("fetch_detail"):
+            details = await self._details(source, ctx, list(jobs.values()), stop=not complete)
         return ConnectorResult(jobs=list(jobs.values()), is_complete=complete, legitimate_zero=True,
                                warning=f"{scanned} kart tarandı, {len(jobs)} yazılım ilanı seçildi{details}"
                                + ("" if complete else " (429 ya da hata: kalan sorgular yarına)"))

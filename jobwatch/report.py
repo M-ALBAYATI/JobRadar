@@ -1,6 +1,3 @@
-"""Faz 5 raporları (Bölüm 13): şirket bazında ilan sayıları ve ömürleri, kategori/kıdem dağılımı, teknoloji trendi.
-Panel "Raporlar" sayfası tabloları buradan alır; `jobwatch report` aynı tabloları HTML dosyasına yazar."""
-
 import json
 import statistics
 from datetime import timedelta
@@ -17,7 +14,6 @@ RING_LABEL = {"core": "Yazılım", "it_adjacent": "BT-yakın"}
 
 
 def load_software(session: Session) -> list[tuple]:
-    """(ilan, şirket adı, sınıflandırma): yalnız yazılım/BT-yakın ilanlar."""
     stmt = (
         select(JobPosting, Company.name, Classification)
         .join(Company, JobPosting.company_id == Company.id, isouter=True)
@@ -66,7 +62,6 @@ def company_report(rows: list[tuple], days: int) -> list[dict]:
 
 
 def lifetime_report(rows: list[tuple]) -> list[dict]:
-    """Kategori bazında kapanmış ilanların ömrü ve açık ilanların yaşı."""
     groups: dict[str, dict] = {}
     current = now()
     for posting, _, cls in rows:
@@ -99,7 +94,6 @@ def distribution_report(rows: list[tuple], days: int) -> list[dict]:
 
 
 def tech_report(rows: list[tuple], days: int, top: int = 25) -> list[dict]:
-    """Son `days` gün ile önceki aynı uzunluktaki dönemde ilk görülen ilanlardaki teknoloji etiketleri."""
     current = now()
     since = current - timedelta(days=days)
     before = since - timedelta(days=days)
@@ -140,7 +134,6 @@ def _table(title: str, rows: list[dict]) -> str:
 
 
 def build_report(session: Session, days: int = 90) -> tuple[str, str]:
-    """(konu, html)."""
     rows = load_software(session)
     html = (
         "<div style='font-family:Segoe UI,Arial,sans-serif;max-width:960px'>"

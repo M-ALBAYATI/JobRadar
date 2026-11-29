@@ -1,5 +1,3 @@
-"""iCIMS / Jibe (AXA Türkiye): GET /api/jobs?location=Türkiye&page=N — açıklama listede gelir."""
-
 from urllib.parse import quote
 
 from jobwatch.connectors import register

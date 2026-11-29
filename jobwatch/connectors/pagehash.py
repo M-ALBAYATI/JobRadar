@@ -1,5 +1,4 @@
-"""PageHash (Bölüm 7.2, P2): kamu bankaları ve BDDK duyuru sayfalarının ana içeriği hash'lenir; değişince crawl katmanı
-`page_changed` uyarısı üretir. İlan üretmez."""
+"""Duyuru sayfasının ana içeriğini hash'ler; değişince crawl katmanı page_changed uyarısı üretir."""
 
 import hashlib
 import re
@@ -22,7 +21,6 @@ def page_url(source) -> str:
 
 
 def content_hash(html: str, selector: str | None) -> tuple[str, int]:
-    """(sha256, metin uzunluğu): seçici yoksa main/article/body; script/style/nav/header/footer atılır."""
     tree = LexborHTMLParser(html)
     for node in tree.css("script, style, noscript, nav, header, footer, form, iframe"):
         node.decompose()

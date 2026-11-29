@@ -1,7 +1,3 @@
-"""Jooble REST API (Bölüm 7.2, P1 yedek toplayıcı): POST https://jooble.org/api/<key> {keywords, location}.
-16 anahtar kelime + 13 şirket adı sorgusu; sonuç `company` alanıyla 79'luk listeye ya da sektör sözcüklerine
-göre süzülür; açıklama kısaltılmış geldiği için güven tavanı 0.75 (crawl katmanında)."""
-
 import hashlib
 
 from jobwatch.connectors import register
@@ -16,12 +12,6 @@ def _api_url(source, ctx: CrawlContext) -> str | None:
     if not key:
         return None
     return f"{(source.base_url or 'https://jooble.org/api/').rstrip('/')}/{key}"
-
-
-def _external_id(job: dict) -> str:
-    if job.get("id"):
-        return str(job["id"])
-    return hashlib.sha1((job.get("link") or job.get("title") or "").encode("utf-8")).hexdigest()[:16]
 
 
 @register
@@ -74,7 +64,10 @@ class JoobleConnector:
                     continue
                 if not matched and not has_sector_word(company, sector_words):
                     continue
-                external_id = _external_id(job)
+                if job.get("id"):
+                    external_id = str(job["id"])
+                else:
+                    external_id = hashlib.sha1((job.get("link") or job.get("title") or "").encode("utf-8")).hexdigest()[:16]
                 if external_id in jobs or not job.get("link"):
                     continue
                 jobs[external_id] = RawJob(

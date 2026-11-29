@@ -1,6 +1,3 @@
-"""Telegram Bot API sendMessage (Bölüm 11, Faz 3): ayrı bot süreci yok, httpx ile POST. Ayarlar boşsa loglar ve geçer.
-Tur sonunda yeni çekirdek ilanlar (güven >= accept) anlık mesaj olarak gider; kuyruk 1 mesaj/sn, 429'da retry_after."""
-
 import asyncio
 import ssl
 from datetime import timedelta
@@ -13,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from jobwatch.config import Settings, get_settings
 from jobwatch.core.clock import now
-from jobwatch.db.models import Classification, JobChange, JobPosting
+from jobwatch.db.models import Classification, Company, JobChange, JobPosting
 
 MAX_INSTANT_PER_TOUR = 30
 
@@ -68,11 +65,8 @@ def job_text(posting: JobPosting, company: str, cls: Classification) -> str:
 
 
 async def notify_new_core(session: Session, accept: float) -> int:
-    """Bildirilmemiş 'created/reopened' değişikliklerinden çekirdek ve güveni yüksek olanlar; gönderilen sayı."""
     if not configured():
         return 0
-    from jobwatch.db.models import Company
-
     rows = session.execute(
         select(JobChange, JobPosting, Classification)
         .join(JobPosting, JobPosting.id == JobChange.job_posting_id)

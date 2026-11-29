@@ -1,7 +1,3 @@
-"""Phenom kariyer portalları (ör. careers.allianz.com): sayfanın kendi arama çağrısı POST /widgets (refineSearch) ülke
-süzgeciyle ilan listesini JSON döner; açıklama ilan sayfasındaki phApp.ddo.jobDetail'dedir. Açıklaması kayıtlı ilanların
-sayfası yeniden açılmaz. Şirket her ilanda employingEntity / unit alanından eşleştirilir (kaynağın şirketi yoktur)."""
-
 import json
 import re
 
@@ -43,15 +39,12 @@ class PhenomConnector:
     kind = "JsonApi"
     expect = SchemaExpectation(min_items=0)
 
-    def _headers(self, source) -> dict:
-        base = source.base_url.rstrip("/")
-        return {"Content-Type": "application/json", "Origin": base,
-                "Referer": f"{base}{source_config(source).get('site_path', '/global/en')}/search-results"}
-
     async def _search(self, source, ctx: CrawlContext, start: int, size: int):
+        base = source.base_url.rstrip("/")
+        headers = {"Content-Type": "application/json", "Origin": base,
+                   "Referer": f"{base}{source_config(source).get('site_path', '/global/en')}/search-results"}
         body = json.dumps(search_body(source_config(source), start, size), ensure_ascii=False)
-        return await ctx.client.post(f"{source.base_url.rstrip('/')}/widgets", content=body.encode("utf-8"),
-                                     headers=self._headers(source), retry=True)
+        return await ctx.client.post(f"{base}/widgets", content=body.encode("utf-8"), headers=headers, retry=True)
 
     async def probe(self, source, ctx: CrawlContext) -> ProbeResult:
         response = await self._search(source, ctx, 0, 1)
@@ -88,6 +81,7 @@ class PhenomConnector:
             if not external_id or not row.get("title"):
                 continue
             url = f"{base}{cfg.get('site_path', '/global/en')}/job/{external_id}"
+            # Kaynağın şirketi yok; şirket her ilanda employingEntity / unit alanından eşleştirilir.
             matched = match_company(row.get("employingEntity")) or match_company(row.get("unit"))
             raw_json = {"unit": row.get("unit"), "employing_entity": row.get("employingEntity"),
                         "category": row.get("multi_category"), "company_canonical": matched[0] if matched else None}

@@ -1,4 +1,4 @@
-"""Türkçe metin katlama (Bölüm 8). casefold/unidecode kullanılmaz: İ/ı tuzağı."""
+"""Türkçe metin katlama. casefold/unidecode kullanılmaz: İ/ı tuzağı."""
 
 import re
 
@@ -34,11 +34,7 @@ def fold(s: str) -> str:
 
 
 def contains_word(haystack_folded: str, needle_folded: str) -> bool:
-    """Katlanmış metinde katlanmış anahtar kelimeyi sözcük sınırlarıyla arar.
-
-    4+ harfli anahtarda sondaki Türkçe ek (stajyer-i, gelistirici-si, uzman-lari) tolere edilir;
-    kısa anahtarlarda ("go", "bt") tam sözcük aranır.
-    """
+    # 4+ harfli anahtarda sondaki Türkçe ek (stajyer-i, uzman-lari) tolere edilir; kısa anahtarda ("go", "bt") tam sözcük.
     if not needle_folded:
         return False
     suffix = r"\w{0,4}" if len(needle_folded) >= 4 else ""

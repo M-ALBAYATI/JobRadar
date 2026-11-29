@@ -1,5 +1,3 @@
-"""Oracle Recruiting Cloud (Bupa Acıbadem): kimliksiz hcmRestApi liste + ilan detayı."""
-
 from loguru import logger
 
 from jobwatch.connectors import register
@@ -18,13 +16,6 @@ def _list_url(source: Source, site: str, offset: int, limit: int) -> str:
         f"{source.base_url.rstrip('/')}{API}/recruitingCEJobRequisitions?onlyData=true"
         f"&expand=requisitionList.secondaryLocations"
         f"&finder=findReqs;siteNumber={site},limit={limit},offset={offset},sortBy=POSTING_DATES_DESC"
-    )
-
-
-def _detail_url(source: Source, site: str, req_id: str) -> str:
-    return (
-        f"{source.base_url.rstrip('/')}{API}/recruitingCEJobRequisitionDetails?onlyData=true&expand=all"
-        f"&finder=ById;Id=%22{req_id}%22,siteNumber={site}"
     )
 
 
@@ -65,11 +56,14 @@ class OracleHcmConnector:
         complete = total is not None and len(reqs) >= total
 
         jobs: list[RawJob] = []
-        lang = "tr"
         for r in reqs:
             req_id = str(r.get("Id"))
             detail: dict = {}
-            response = await ctx.client.get(_detail_url(source, site, req_id), headers={"Accept": "application/json"})
+            detail_url = (
+                f"{source.base_url.rstrip('/')}{API}/recruitingCEJobRequisitionDetails?onlyData=true&expand=all"
+                f"&finder=ById;Id=%22{req_id}%22,siteNumber={site}"
+            )
+            response = await ctx.client.get(detail_url, headers={"Accept": "application/json"})
             if response.status_code == 200:
                 detail = (response.json().get("items") or [{}])[0]
             else:
@@ -80,7 +74,7 @@ class OracleHcmConnector:
             jobs.append(RawJob(
                 external_id=req_id,
                 title=r.get("Title") or "",
-                url=f"{source.base_url.rstrip('/')}/hcmUI/CandidateExperience/{lang}/sites/{site}/job/{req_id}",
+                url=f"{source.base_url.rstrip('/')}/hcmUI/CandidateExperience/tr/sites/{site}/job/{req_id}",
                 company_name=source.company.name if source.company else None,
                 city=r.get("PrimaryLocation"),
                 posted_at=parse_iso(r.get("PostedDate")),

@@ -1,6 +1,3 @@
-"""Kuveyt Türk Katılbize (Bölüm 7.2): sunucu HTML (WebForms). Liste `table#C_G` satırları (`a.GL` -> /{id}.JOB),
-sayfalama `?p=N` (0 tabanlı, ilk sayfa parametresiz), detay şablonu HRPeak ile aynı (`div.ilanMetni`)."""
-
 import re
 
 from selectolax.lexbor import LexborHTMLParser
@@ -16,7 +13,6 @@ MAX_PAGES = 10
 
 
 def parse_list(html: str) -> tuple[list[dict], bool]:
-    """(satırlar, sonraki sayfa var mı)."""
     tree = LexborHTMLParser(html)
     rows = []
     for tr in tree.css("table#C_G tr"):

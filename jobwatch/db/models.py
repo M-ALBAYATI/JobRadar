@@ -1,5 +1,3 @@
-"""Bölüm 6 veri modeli. Alan ve sütun adları snake_case."""
-
 from datetime import date, datetime
 
 from sqlalchemy import (

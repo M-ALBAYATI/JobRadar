@@ -1,10 +1,4 @@
-"""job_posting.company_name: toplayıcıdan gelen, 79'luk listede olmayan şirketin görünen adı (Bölüm 7.2 "listeye ekle").
-
-Revision ID: 0002_posting_company_name
-Revises: 0001_initial
-Create Date: 2026-11-28
-
-"""
+"""job_posting.company_name: toplayıcıdan gelen, şirket listesinde olmayan şirketin görünen adı."""
 from collections.abc import Sequence
 
 import sqlalchemy as sa

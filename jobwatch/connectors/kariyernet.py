@@ -1,9 +1,3 @@
-"""Kariyer.net günlük tarama (Bölüm 7.2, 28.11.2026 yöntemi): /is-ilanlari/bankacilik ve /is-ilanlari/sigortacilik
-sektör sayfaları, ?cp=N sayfalama, düz httpx GET (anahtar kelime araması PerimeterX tetiklediği için kullanılmaz).
-Kartlardan başlık taksonomisiyle yazılım ilanları seçilir, şirket 79'luk listeyle eşlenir; detay yalnızca seçilenlere
-ve günlük sayfa bütçesi içinde açılır. Engellenirse (403/challenge) o gün durur; Playwright + kalıcı profil yedeği
-Faz 4 Playwright altyapısıyla gelir."""
-
 import re
 from datetime import timedelta
 
@@ -32,7 +26,6 @@ BLOCK_MARKERS = ("px-captcha", "perimeterx", "access denied", "_pxhd")
 
 
 def parse_relative(text: str | None, current):
-    """'58 gün', '3 saat', 'Bugün', 'Son gün' -> yaklaşık yayın/güncelleme zamanı."""
     value = (text or "").strip().lower()
     if not value:
         return None
@@ -82,17 +75,7 @@ def looks_blocked(response) -> bool:
     return any(marker in head for marker in BLOCK_MARKERS) and "job-list-card-item" not in response.text
 
 
-def _workplace(value: str | None) -> str | None:
-    v = (value or "").lower()
-    if "hibrit" in v:
-        return "hybrid"
-    if "uzaktan" in v:
-        return "remote"
-    if "yerinde" in v:
-        return "onsite"
-    return None
-
-
+# Anahtar kelime araması PerimeterX'i tetiklediği için sektör sayfaları taranır.
 @register
 class KariyernetConnector:
     connector_type = "kariyernet_sector"
@@ -191,6 +174,14 @@ class KariyernetConnector:
                 elif response.status_code == 200:
                     node = LexborHTMLParser(response.text).css_first(selectors["description"])
                     description = node.html if node is not None else None
+            work_model = (c["workplace"] or "").lower()
+            workplace = None
+            if "hibrit" in work_model:
+                workplace = "hybrid"
+            elif "uzaktan" in work_model:
+                workplace = "remote"
+            elif "yerinde" in work_model:
+                workplace = "onsite"
             jobs.append(RawJob(
                 external_id=c["id"],
                 title=c["title"],
@@ -201,7 +192,7 @@ class KariyernetConnector:
                 valid_through=current.replace(hour=23, minute=59, second=0, microsecond=0)
                 if "son gün" in (c["time"] or "").lower() else None,
                 description_html=description,
-                workplace_hint=_workplace(c["workplace"]),
+                workplace_hint=workplace,
                 raw_json=raw_json,
             ))
         if not warning:
