@@ -1,6 +1,3 @@
-"""Bölüm 9 durum makinesi: yapay kapanış senaryosu (N tur görülmeme -> suspected -> doğrulama -> closed),
-Kariyer.net'te sayaç yok, belirsiz yanıtta suspected kalır, tekrar görülen kapalı ilan reopened olur."""
-
 import time
 from datetime import timedelta
 
@@ -10,8 +7,6 @@ import respx
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 
-from jobwatch.config import get_settings
-from jobwatch.connectors.base import CrawlContext
 from jobwatch.core.clock import now
 from jobwatch.core.crawl import (
     TourCounters,
@@ -21,7 +16,6 @@ from jobwatch.core.crawl import (
     verify_closures,
 )
 from jobwatch.core.models import RawJob
-from jobwatch.core.polite_client import PoliteClient
 from jobwatch.db.models import (
     Base,
     JobChange,
@@ -52,12 +46,6 @@ def add_posting(session, source, external_id, url, seen_at):
                                  first_seen_at=seen_at, last_seen_at=seen_at))
     session.flush()
     return posting
-
-
-@pytest.fixture
-async def ctx():
-    async with PoliteClient(get_settings(), default_rate=100.0) as client:
-        yield CrawlContext(client=client, settings=get_settings(), crawl_run_id=None)
 
 
 @respx.mock

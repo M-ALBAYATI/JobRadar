@@ -1,6 +1,3 @@
-"""Faz 4 connector'ları (İş Bankası, LinkedIn guest, Secretcv, PageHash): kaydedilmiş gerçek sayfalarla
-(tests/fixtures/faz4, 28.11.2026) ağsız testler."""
-
 import json
 import re
 from datetime import datetime
@@ -8,11 +5,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import httpx
-import pytest
 import respx
 
-from jobwatch.config import get_settings
-from jobwatch.connectors.base import CrawlContext
 from jobwatch.connectors.isbank import IsbankConnector, parse_list, parse_tr_date
 from jobwatch.connectors.lever import LeverConnector
 from jobwatch.connectors.linkedin import LinkedinGuestConnector, parse_cards, parse_detail
@@ -20,10 +14,9 @@ from jobwatch.connectors.pagehash import content_hash
 from jobwatch.connectors.phenom import PhenomConnector, parse_job_page
 from jobwatch.connectors.secretcv import SecretcvConnector
 from jobwatch.connectors.secretcv import parse_cards as secretcv_cards
-from jobwatch.core.polite_client import PoliteClient
 from jobwatch.pipeline.classify import classify, get_taxonomy
 
-FIX = Path(__file__).parent / "fixtures" / "faz4"
+FIX = Path(__file__).parent / "fixtures"
 
 
 def page(name: str) -> str:
@@ -35,14 +28,8 @@ def make_source(key, base_url, config, name="Test"):
                            company=SimpleNamespace(name=name), rate_limit_per_sec=100.0)
 
 
-@pytest.fixture
-async def ctx():
-    async with PoliteClient(get_settings(), default_rate=100.0) as client:
-        yield CrawlContext(client=client, settings=get_settings())
-
-
 def test_isbank_list_and_dates():
-    rows = parse_list(page("isbank.html"))
+    rows = parse_list(page("isbank/list.html"))
     assert [r["id"] for r in rows] == ["2026MCDGP1", "2026FTH1"]
     assert rows[0]["kind"] == "Staj" and rows[0]["deadline"] == datetime(2026, 12, 11, 23, 59)
     assert parse_tr_date("3 Ağustos 2027") == datetime(2027, 8, 3, 23, 59)
@@ -52,9 +39,9 @@ def test_isbank_list_and_dates():
 @respx.mock
 async def test_isbank_fetch_detail_and_known(ctx):
     base = "https://ik.isbank.com.tr"
-    respx.get(f"{base}/is-ilanlari-listesi").mock(return_value=httpx.Response(200, text=page("isbank.html")))
+    respx.get(f"{base}/is-ilanlari-listesi").mock(return_value=httpx.Response(200, text=page("isbank/list.html")))
     detail = respx.get(re.compile(re.escape(base) + r"/is-ilani-detayi/.*")).mock(
-        return_value=httpx.Response(200, text=page("isbank_detail.html"))
+        return_value=httpx.Response(200, text=page("isbank/detail.html"))
     )
     src = make_source("server_html:turkiye-is-bankasi", base, {"list_path": "/is-ilanlari-listesi"}, "Türkiye İş Bankası")
     result = await IsbankConnector().fetch(src, ctx)
@@ -68,7 +55,7 @@ async def test_isbank_fetch_detail_and_known(ctx):
 
 
 def test_linkedin_cards():
-    cards = parse_cards(page("linkedin_fibabanka.html"))
+    cards = parse_cards(page("linkedin/list.html"))
     assert len(cards) == 10
     assert all(c["id"].isdigit() and "linkedin.com/jobs/view/" in c["url"] for c in cards)
 
@@ -78,7 +65,7 @@ async def test_linkedin_keeps_listed_software_and_stops_on_429(ctx):
     base = "https://www.linkedin.com"
     path = "/jobs-guest/jobs/api/seeMoreJobPostings/search"
     respx.get(f"{base}{path}", params={"keywords": "Fibabanka"}).mock(
-        return_value=httpx.Response(200, text=page("linkedin_fibabanka.html"))
+        return_value=httpx.Response(200, text=page("linkedin/list.html"))
     )
     respx.get(f"{base}{path}", params={"keywords": "Odeabank"}).mock(return_value=httpx.Response(429))
     src = make_source("linkedin_guest:tr", base, {"search_path": path, "company_queries": ["Fibabanka", "Odeabank"],
@@ -86,7 +73,7 @@ async def test_linkedin_keeps_listed_software_and_stops_on_429(ctx):
     result = await LinkedinGuestConnector().fetch(src, ctx)
     assert not result.is_complete
     taxonomy = get_taxonomy()
-    expected = [c for c in parse_cards(page("linkedin_fibabanka.html"))
+    expected = [c for c in parse_cards(page("linkedin/list.html"))
                 if classify(c["title"], "", None, taxonomy).is_software]
     assert [j.external_id for j in result.jobs] == [c["id"] for c in expected]
     assert result.jobs and all(j.raw_json["company_canonical"] for j in result.jobs)
@@ -94,7 +81,7 @@ async def test_linkedin_keeps_listed_software_and_stops_on_429(ctx):
 
 
 def test_linkedin_detail():
-    description = parse_detail(page("linkedin_detail.html"))
+    description = parse_detail(page("linkedin/detail.html"))
     assert "Türkiye Finans" in description
     assert "<li>Kıdem düzeyi: Uzman</li>" in description
     assert parse_detail("<html><body>yok</body></html>") is None
@@ -105,10 +92,10 @@ async def test_linkedin_fetches_detail_once_and_stops_on_429(ctx):
     base = "https://www.linkedin.com"
     path = "/jobs-guest/jobs/api/seeMoreJobPostings/search"
     respx.get(f"{base}{path}", params={"keywords": "Fibabanka"}).mock(
-        return_value=httpx.Response(200, text=page("linkedin_fibabanka.html"))
+        return_value=httpx.Response(200, text=page("linkedin/list.html"))
     )
     detail = respx.get(re.compile(re.escape(base) + r"/jobs-guest/jobs/api/jobPosting/\d+")).mock(
-        return_value=httpx.Response(200, text=page("linkedin_detail.html"))
+        return_value=httpx.Response(200, text=page("linkedin/detail.html"))
     )
     src = make_source("linkedin_guest:tr", base, {"search_path": path, "company_queries": ["Fibabanka"],
                                                      "fetch_detail": True})
@@ -167,10 +154,9 @@ def test_phenom_job_page_without_ddo():
     assert parse_job_page("<html></html>") is None
 
 
-
 @respx.mock
 async def test_lever_keeps_country_jobs_with_description(ctx):
-    rows = json.loads((Path(__file__).parent / "fixtures" / "lever" / "dreamgames.json").read_text(encoding="utf-8"))
+    rows = json.loads((FIX / "lever" / "dreamgames.json").read_text(encoding="utf-8"))
     abroad = dict(rows[0], id="abroad-1", country="GB")
     respx.get("https://api.lever.co/v0/postings/dreamgames", params={"mode": "json"}).mock(
         return_value=httpx.Response(200, json=[*rows, abroad]))
@@ -183,16 +169,17 @@ async def test_lever_keeps_country_jobs_with_description(ctx):
     assert len(first.description_html) > 200 and first.company_name == "Dream Games"
     assert "abroad-1" not in {j.external_id for j in result.jobs}
 
+
 @respx.mock
 async def test_secretcv_selects_software_only(ctx):
     base = "https://www.secretcv.com"
     respx.get(re.compile(re.escape(base) + r"/is-ilanlari/.*")).mock(
-        return_value=httpx.Response(200, text=page("secretcv_banka.html"))
+        return_value=httpx.Response(200, text=page("secretcv/list.html"))
     )
     respx.get(re.compile(re.escape(base) + r"/[^/]+/[^/]+-is-ilanlari-\d+")).mock(
-        return_value=httpx.Response(200, text=page("secretcv_detail.html"))
+        return_value=httpx.Response(200, text=page("secretcv/detail.html"))
     )
-    cards = secretcv_cards(page("secretcv_banka.html"))
+    cards = secretcv_cards(page("secretcv/list.html"))
     assert len(cards) == 20
     src = make_source("secretcv:tr", base, {"sector_paths": ["/is-ilanlari/bankacilik-finans-is-ilanlari"]})
     result = await SecretcvConnector().fetch(src, ctx)
@@ -215,10 +202,10 @@ def test_pagehash_ignores_clock_but_not_content():
 async def test_secretcv_accepts_410_with_listing(ctx):
     base = "https://www.secretcv.com"
     respx.get(re.compile(re.escape(base) + r"/is-ilanlari/.*")).mock(
-        return_value=httpx.Response(410, text=page("secretcv_banka_sorted.html"))
+        return_value=httpx.Response(410, text=page("secretcv/list_sorted.html"))
     )
     respx.get(re.compile(re.escape(base) + r"/[^/]+/[^/]+-is-ilanlari-\d+")).mock(
-        return_value=httpx.Response(200, text=page("secretcv_detail.html"))
+        return_value=httpx.Response(200, text=page("secretcv/detail.html"))
     )
     src = make_source("secretcv:tr", base, {"sector_paths": ["/is-ilanlari/bankacilik-finans-is-ilanlari"]})
     probe = await SecretcvConnector().probe(src, ctx)

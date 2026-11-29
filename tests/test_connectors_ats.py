@@ -1,21 +1,15 @@
-"""Faz 1 connector'ları: kaydedilmiş gerçek yanıtlarla (tests/fixtures) ağsız testler."""
-
 import json
 import re
 from pathlib import Path
 from types import SimpleNamespace
 
 import httpx
-import pytest
 import respx
 
-from jobwatch.config import get_settings
-from jobwatch.connectors.base import CrawlContext
 from jobwatch.connectors.ibtech import IbtechConnector
 from jobwatch.connectors.icims import IcimsConnector, is_it_category
 from jobwatch.connectors.oracle_hcm import OracleHcmConnector
 from jobwatch.connectors.workday import WorkdayConnector, resolve_facets
-from jobwatch.core.polite_client import PoliteClient
 
 FIX = Path(__file__).parent / "fixtures"
 
@@ -29,12 +23,6 @@ def make_source(key, base_url, config, name="Test"):
         key=key, base_url=base_url, config_json=json.dumps(config),
         company=SimpleNamespace(name=name), rate_limit_per_sec=100.0,
     )
-
-
-@pytest.fixture
-async def ctx():
-    async with PoliteClient(get_settings(), default_rate=100.0) as client:
-        yield CrawlContext(client=client, settings=get_settings())
 
 
 def test_resolve_facets_by_prefix():

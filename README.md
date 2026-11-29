@@ -1,6 +1,6 @@
 # JobWatch
 
-Türkiye'deki banka, sigorta/emeklilik/reasürans şirketleri, teknoloji iştirakleri ve yazılımda iyi ödeyen sektörlerin (savunma, fintech, e-ticaret, telekom / global teknoloji, oyun) **yazılımla ilgili** iş ilanlarını toplayıp tek panelde "yeni / güncellendi / kaldırıldı" olarak gösteren kişisel araç. Ayrıntılı plan: `PLAN.md`. Yeni kaynak eklemek: `docs/yeni-kaynak-ekleme.md`.
+Türkiye'deki banka, sigorta/emeklilik/reasürans şirketleri, teknoloji iştirakleri ve yazılımda iyi ödeyen sektörlerin (savunma, fintech, e-ticaret, telekom / global teknoloji, oyun) **yazılımla ilgili** iş ilanlarını toplayıp tek panelde "yeni / güncellendi / kaldırıldı" olarak gösteren kişisel araç. Ayrıntılı plan: `docs/PLAN.md`. Yeni kaynak eklemek: `docs/yeni-kaynak-ekleme.md`.
 
 Yığın: Python 3.12 + httpx (+ Playwright yalnız probe betiklerinde, sistemdeki Edge ile) + SQLite (SQLAlchemy 2.0, Alembic, FTS5) + Streamlit. Tek paket (`jobwatch/`), tek veritabanı dosyası (`jobwatch.db`), tek Windows makinesi.
 
@@ -88,18 +88,18 @@ Pasif kalanlar ve nedeni `data/sources.json` içindeki `notes` alanında. 28.11.
 jobwatch/
   cli.py            typer komutları
   config.py         pydantic-settings (.env), PROJECT_ROOT
-  report.py         Faz 5 raporları (panel Raporlar + jobwatch report)
+  report.py         raporlar (panel Raporlar + jobwatch report)
   core/             text (Türkçe katlama), models (RawJob...), polite_client, crawl (tur, durum makinesi, kapanış doğrulama)
   connectors/       REGISTRY + JobSourceConnector Protocol; workday, oracle_hcm, icims, ibtech, garanti, katilbize,
                     hrpeak, isbank, kariyernet, secretcv, linkedin, jooble, pagehash, phenom, lever, null
   pipeline/         normalize, classify (taxonomy.json kural motoru), dedup (simhash), company_match, llm (Claude Haiku)
   db/               engine (WAL pragma), models, fts (job_fts), seed, backup
   notify/           email, digest, telegram, saved_search, teams
-  ui/app.py         Streamlit paneli
+  ui/               Streamlit paneli: app.py (giriş, menü), common.py, views/ (sayfalar), style.css
   apply.py          başvuru asistanı: profil, CV, Claude taslağı, başvuru paketi
 alembic/            migration'lar (0001_initial, 0002_posting_company_name, 0003_source_page_hash)
 data/               companies.json, sources.json, taxonomy.json
-docs/               yeni-kaynak-ekleme.md
+docs/               PLAN.md, yeni-kaynak-ekleme.md
 scripts/            install_tasks.ps1, fetch_sample.py (örnek sayfa indirme), playwright_probe.py (JS sayfaların iç uçları)
 tests/              pytest (+ respx); tests/fixtures/<connector>/ kaydedilmiş gerçek yanıtlar
 logs/ backups/ reports/   çalışma zamanında oluşur (.gitignore)

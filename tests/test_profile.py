@@ -1,5 +1,3 @@
-"""Full stack profili kuralı (pipeline/profile.py)."""
-
 import json
 from datetime import datetime
 from types import SimpleNamespace

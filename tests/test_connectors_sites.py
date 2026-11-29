@@ -1,5 +1,3 @@
-"""Faz 2 connector'ları: kaydedilmiş gerçek sayfalarla (tests/fixtures, 28.11.2026) ağsız testler."""
-
 import json
 import re
 from datetime import datetime
@@ -7,11 +5,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import httpx
-import pytest
 import respx
 
-from jobwatch.config import get_settings
-from jobwatch.connectors.base import CrawlContext
 from jobwatch.connectors.garanti import GarantiConnector, _page_cache, parse_favorites
 from jobwatch.connectors.hrpeak import HrpeakConnector
 from jobwatch.connectors.kariyernet import (
@@ -21,7 +16,6 @@ from jobwatch.connectors.kariyernet import (
     parse_relative,
 )
 from jobwatch.connectors.katilbize import KatilbizeConnector
-from jobwatch.core.polite_client import PoliteClient
 from jobwatch.pipeline.company_match import match_company
 
 FIX = Path(__file__).parent / "fixtures"
@@ -36,12 +30,6 @@ def make_source(key, base_url, config, name="Test", connector_type="x"):
         key=key, base_url=base_url, config_json=json.dumps(config), connector_type=connector_type,
         company=SimpleNamespace(name=name), rate_limit_per_sec=100.0,
     )
-
-
-@pytest.fixture
-async def ctx():
-    async with PoliteClient(get_settings(), default_rate=100.0) as client:
-        yield CrawlContext(client=client, settings=get_settings())
 
 
 @respx.mock

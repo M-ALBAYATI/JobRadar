@@ -74,7 +74,7 @@ Kurallar:
 
 ## 5. Test ve ilk tur (30 dk)
 
-1. `tests/test_connectors_<faz>.py` içine respx ile kaydedilmiş sayfaları dönen bir test: ilan sayısı, bir ilanın başlık/şehir/tarih alanları, detay açıklaması, boş liste durumu, `known_ids` ile detay atlanması. Örnekler: `tests/test_connectors_faz2.py`, `tests/test_connectors_faz4.py`.
+1. `tests/test_connectors_*.py` dosyalarından uygun olanına respx ile kaydedilmiş sayfaları dönen bir test: ilan sayısı, bir ilanın başlık/şehir/tarih alanları, detay açıklaması, boş liste durumu, `known_ids` ile detay atlanması. Örnekler: `tests/test_connectors_sites.py`, `tests/test_connectors_boards.py`.
 2. `uv run pytest`
 3. Terminalde: `uv run jobwatch probe ornek:sirket-adi`, sonra `uv run jobwatch run --source ornek:sirket-adi`.
 4. Panel › Kaynak sağlığı'nda kaynak yeşil mi, panel › Tüm ilanlar'da ilanlar doğru sınıflanmış mı bakın. Yanlış sınıflanan başlık için İlan detayı › elle etiket; tekrar eden bir kalıpsa `data/taxonomy.json` + `uv run jobwatch reclassify`.
