@@ -16,6 +16,8 @@ from jobwatch.db.models import JobPosting
 PROFILE_PATH = DATA_DIR / "profile.json"
 CV_DIR = DATA_DIR / "cv"
 APPLY_DIR = DATA_DIR / "applications"
+ACCOUNTS_PATH = DATA_DIR / "portal_accounts.json"
+BROWSER_PROFILE_DIR = DATA_DIR / "browser-profile"
 PROFILE_FIELDS = {
     "first_name": "Ad", "last_name": "Soyad", "email": "E-posta", "phone": "Telefon", "city": "Şehir",
     "linkedin": "LinkedIn", "github": "GitHub", "website": "Portföy / web sitesi", "salary": "Maaş beklentisi",
@@ -98,6 +100,31 @@ def save_cv(name: str, data: bytes, old: str = "") -> str:
         (CV_DIR / old).unlink(missing_ok=True)
     (CV_DIR / name).write_bytes(data)
     return name
+
+
+def load_accounts() -> dict:
+    try:
+        return json.loads(ACCOUNTS_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def save_account(url: str, status: str, email: str = "", logged_in: bool = False) -> dict:
+    """Portal hesabının yalnız var/yok bilgisini, e-postasını ve son giriş zamanını tutar; şifre hiç tutulmaz."""
+    if status not in ("var", "yok"):
+        raise ValueError(f"Geçersiz hesap durumu: {status} (var | yok)")
+    host = urlparse(url).netloc.lower() or url.lower()
+    accounts = load_accounts()
+    account = accounts.get(host, {})
+    account["status"] = status
+    if email:
+        account["email"] = email
+    if logged_in:
+        account["last_login"] = now().isoformat(timespec="seconds")
+    accounts[host] = account
+    ACCOUNTS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    ACCOUNTS_PATH.write_text(json.dumps(accounts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return account
 
 
 def portal_of(url: str | None) -> str:

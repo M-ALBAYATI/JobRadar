@@ -287,6 +287,24 @@ def apply_status(
     typer.echo(f"#{posting_id}: {status}")
 
 
+@app.command("portal-account")
+def portal_account(
+    url: str = typer.Argument(..., help="Portalın giriş ya da kayıt sayfasının adresi"),
+    status: str = typer.Argument(..., help="var | yok"),
+    email: str = typer.Option("", "--email", help="Hesabın e-postası"),
+    logged_in: bool = typer.Option(False, "--giris", help="Şimdi giriş yapıldı (son giriş zamanını yazar)"),
+) -> None:
+    """Portal hesabı bilgisini yazar (formu dolduran Claude oturumu kullanır); şifre tutulmaz."""
+    from jobwatch.apply import save_account
+
+    try:
+        account = save_account(url, status, email, logged_in)
+    except ValueError as exc:
+        typer.echo(str(exc))
+        raise typer.Exit(1) from exc
+    typer.echo(f"{url}: {account}")
+
+
 @app.command()
 def report(
     days: int = typer.Option(90, "--days", help="Dönem uzunluğu (gün)"),

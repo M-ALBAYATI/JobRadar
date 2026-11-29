@@ -22,3 +22,5 @@ scripts/samples/
 scripts/*.txt
 .claude/settings.local.json
 .claude/launch.json
+data/portal_accounts.json
+data/browser-profile/

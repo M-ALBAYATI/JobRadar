@@ -1,15 +1,19 @@
 import html
+import json
 import shutil
 import subprocess
+from urllib.parse import urlparse
 
 import anthropic
 import streamlit as st
 from sqlalchemy.orm import Session
 
 from jobwatch.apply import (
+    BROWSER_PROFILE_DIR,
     STATUSES,
     draft_application,
     draft_with_claude_code,
+    load_accounts,
     load_application,
     load_profile,
     portal_of,
@@ -66,8 +70,12 @@ def start_claude(posting_id: int) -> None:
     if exe is None:
         st.session_state.claude_error = "Claude Code bulunamadı: claude komutu kurulu değil ya da PATH'te yok."
         return
+    browser = {"command": "cmd", "args": ["/c", "npx", "-y", "chrome-devtools-mcp@1.9.0", "--userDataDir",
+                                          str(BROWSER_PROFILE_DIR), "--no-usage-statistics", "--no-performance-crux"]}
+    mcp_config = json.dumps({"mcpServers": {"basvuru-tarayici": browser}})
     try:
-        subprocess.Popen([exe, f"/basvur {posting_id}", "--permission-mode", "auto"], cwd=PROJECT_ROOT,
+        subprocess.Popen([exe, f"/basvur {posting_id}", "--permission-mode", "auto", "--mcp-config", mcp_config,
+                          "--strict-mcp-config"], cwd=PROJECT_ROOT,
                          creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0))
     except OSError as exc:
         st.session_state.claude_error = f"Claude Code açılamadı: {exc}"
@@ -179,6 +187,17 @@ def page_apply() -> None:
         st.caption("Claude portalı kendi tarayıcısında açar, formu profilinizle ve bu taslakla doldurur, CV'yi yükler. "
                    "Şifreyi, doğrulama kodunu ve CAPTCHA'yı siz girersiniz; hesap açmadan önce sorar. Dolu formun "
                    "ekran görüntüsünü gösterir ve Gönder'e yalnız siz açıkça onay verince basar.")
+        host = urlparse(url).netloc.lower()
+        account = load_accounts().get(host)
+        if account is None:
+            st.caption(f"{host} için kayıtlı hesap bilgisi yok; Claude ilk başvuruda hesabınız olup olmadığını sorar.")
+        elif account["status"] == "var":
+            last_login = account.get("last_login", "-").replace("T", " ")
+            st.caption(f"{host} hesabı var · {account.get('email', '-')} · son giriş {last_login}")
+        else:
+            st.caption(f"{host} hesabı yok; Claude açmadan önce sorar.")
+        st.caption("Şifreleri Claude'un açtığı tarayıcıya ya da bir şifre yöneticisine kaydedin; her portalda yalnız "
+                   "ilk seferde uğraşırsınız.")
         if status == "filled":
             st.info(f"Form dolduruldu, gönderim Claude sohbetinde onayınızı bekliyor.{note}")
     if st.button("Başvurdum" if linkedin else "Kendim başvurdum", icon=":material/check:"):

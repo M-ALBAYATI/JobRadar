@@ -13,6 +13,7 @@ def data_dir(tmp_path, monkeypatch):
     monkeypatch.setattr(apply, "PROFILE_PATH", tmp_path / "profile.json")
     monkeypatch.setattr(apply, "CV_DIR", tmp_path / "cv")
     monkeypatch.setattr(apply, "APPLY_DIR", tmp_path / "applications")
+    monkeypatch.setattr(apply, "ACCOUNTS_PATH", tmp_path / "portal_accounts.json")
     return tmp_path
 
 
@@ -43,6 +44,20 @@ def test_profile_and_cv_roundtrip(data_dir):
     apply.save_cv("cv-en.pdf", b"%PDF-3")
     assert sorted(p.name for p in (data_dir / "cv").iterdir()) == ["cv-en.pdf", "yeni.pdf"]
     assert apply.cv_path({"cv_file_en": "cv-en.pdf"}).name == "cv-en.pdf"
+
+
+def test_portal_accounts(data_dir):
+    assert apply.load_accounts() == {}
+    url = "https://garanti.wd3.myworkdayjobs.com/tr-TR/login"
+    assert apply.save_account(url, "yok") == {"status": "yok"}
+    account = apply.save_account(url, "var", "ayse@example.com", logged_in=True)
+    assert account["email"] == "ayse@example.com" and account["last_login"]
+    apply.save_account("https://garanti.wd3.myworkdayjobs.com/job/123", "var")
+    accounts = apply.load_accounts()
+    assert list(accounts) == ["garanti.wd3.myworkdayjobs.com"]
+    assert accounts["garanti.wd3.myworkdayjobs.com"]["email"] == "ayse@example.com"
+    with pytest.raises(ValueError):
+        apply.save_account(url, "belki")
 
 
 def test_portal_of():
