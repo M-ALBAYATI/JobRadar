@@ -3,122 +3,252 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JobRadar — Canlı ilanlar</title>
+<title>JobRadar — Canlı demo</title>
 <link rel="icon" type="image/svg+xml" href="../jobradar-icon.svg">
-<meta name="description" content="JobRadar canlı ilanlar: Türkiye'deki banka, sigorta ve teknoloji şirketlerinin kendi kariyer sitelerinde yayımladığı güncel yazılım ilanları.">
+<meta name="description" content="JobRadar canlı demo: banka, sigorta ve teknoloji şirketlerinin kendi kariyer sitelerindeki güncel yazılım ilanları ve panelin bütün sayfaları, örnek bir kişiyle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=block">
 <style>
 :root{--bg:#0F1220;--side:#141826;--card:#171B29;--field:#1C2131;--line:#252A3A;--line2:#2E3446;--mute:#8B90A0;--sub:#A6ABBA;
-  --text:#EDEEF3;--accent:#D946EF;--accent2:#F0ABFC;--blue:#60A5FA;--amber:#F59E0B}
+  --text:#EDEEF3;--accent:#D946EF;--accent2:#F0ABFC;--blue:#60A5FA;--amber:#F59E0B;--red:#F87171;--green:#22C55E}
 *{box-sizing:border-box}
 html{color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
 a{color:var(--accent2)}
-.i{font-family:'Material Symbols Rounded';font-size:16px;line-height:1;vertical-align:-3px;margin-right:4px;color:var(--mute);
+.i,.jw-i{font-family:'Material Symbols Rounded';font-size:16px;line-height:1;vertical-align:-3px;margin-right:4px;color:var(--mute);
   font-weight:400;font-style:normal;letter-spacing:normal;text-transform:none;white-space:nowrap;display:inline-block}
 .app{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
 aside{background:var(--side);border-right:1px solid #1F2433;padding:18px 16px 28px;position:sticky;top:0;height:100vh;overflow-y:auto}
-.logo{display:block;padding:2px 2px 14px;margin-bottom:14px;border-bottom:2px solid var(--accent)}
+.logo{display:block;padding:2px 2px 14px;margin-bottom:6px;border-bottom:2px solid var(--accent)}
 .logo img{height:32px;display:block}
+.nav-h{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);margin:16px 0 4px 10px}
+.nav a{position:relative;display:flex;align-items:center;gap:10px;padding:6px 10px;margin:1px 0;border-radius:9px;color:#E8EAF0;
+  text-decoration:none;font-weight:500;transition:background .15s,box-shadow .15s}
+.nav a .i{font-size:19px;color:#B8BECC;margin:0}
+.nav a:hover{background:#1E2333;box-shadow:inset 0 0 0 1px rgba(217,70,239,.35);color:#fff}
+.nav a:hover .i{color:var(--accent2)}
+.nav a.on{background:rgba(217,70,239,.16);box-shadow:inset 0 0 0 1px rgba(217,70,239,.5);color:#fff;font-weight:600}
+.nav a.on .i{color:var(--accent2)}
+.nav a.on::before{content:"";position:absolute;left:-14px;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:#E879F9}
+.side-sep{border-top:1px solid #232838;margin:16px 0 14px}
 .live{display:flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #262C3D;border-radius:10px;font-size:12px;
   color:var(--sub);white-space:nowrap}
 .live b{margin-left:auto;color:var(--text);font-weight:600}
-.dot{flex:none;width:7px;height:7px;border-radius:50%;background:#22C55E;animation:pulse 2.4s infinite}
+.dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.45)}70%{box-shadow:0 0 0 6px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 .search{position:relative;margin-top:12px}
 .search .i{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:18px}
-input[type=search],select{width:100%;height:38px;border:1px solid #2E3446;border-radius:10px;background:var(--field);color:var(--text);
+input[type=search],input[type=text],select,textarea{width:100%;border:1px solid #2E3446;border-radius:10px;background:var(--field);color:var(--text);
   font:inherit;padding:0 10px;outline:none;transition:border-color .15s,box-shadow .15s}
+input[type=search],input[type=text],select{height:38px}
+textarea{padding:10px;resize:vertical;line-height:1.5}
 input[type=search]{padding-left:34px}
-input[type=search]:hover,select:hover,input[type=search]:focus,select:focus{border-color:var(--accent);
+input:hover,select:hover,textarea:hover,input:focus,select:focus,textarea:focus{border-color:var(--accent);
   box-shadow:0 0 0 3px rgba(217,70,239,.14),0 0 14px rgba(217,70,239,.25)}
+input[readonly],textarea[readonly]{color:#D5D8E2}
 .fhead{display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px;min-height:22px}
 .fhead>span{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);padding-left:2px}
-.reset{border:0;background:none;color:#F87171;font:inherit;font-size:13px;cursor:pointer;padding:0;display:none}
+.reset{border:0;background:none;color:var(--red);font:inherit;font-size:13px;cursor:pointer;padding:0;display:none}
 .reset.on{display:inline-flex;align-items:center}
-.reset .i{color:#F87171;font-size:15px}
+.reset .i{color:var(--red);font-size:15px}
 .check{display:flex;align-items:center;gap:9px;margin:6px 0;font-size:14px;cursor:pointer;user-select:none}
 .check input{width:17px;height:17px;accent-color:var(--accent);margin:0}
 .days{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 4px}
-.days button{height:32px;border:1px solid #2E3446;border-radius:999px;background:transparent;color:var(--sub);font:inherit;font-size:13px;
+.days button,.seg button{height:32px;border:1px solid #2E3446;border-radius:999px;background:transparent;color:var(--sub);font:inherit;font-size:13px;
   cursor:pointer;transition:border-color .15s,box-shadow .15s,color .15s,background .15s}
 .days button:last-child{grid-column:1/-1}
-.days button:hover{border-color:var(--accent);color:#F5D0FE;box-shadow:0 0 0 1px rgba(217,70,239,.35),0 0 16px rgba(217,70,239,.45)}
-.days button.on{background:rgba(217,70,239,.16);border-color:rgba(217,70,239,.6);color:#fff;box-shadow:0 0 14px rgba(217,70,239,.45)}
+.days button:hover,.seg button:hover{border-color:var(--accent);color:#F5D0FE;box-shadow:0 0 0 1px rgba(217,70,239,.35),0 0 16px rgba(217,70,239,.45)}
+.days button.on,.seg button.on{background:rgba(217,70,239,.16);border-color:rgba(217,70,239,.6);color:#fff;box-shadow:0 0 14px rgba(217,70,239,.45)}
 .field{margin-top:12px}
 .field label{display:block;font-size:13px;color:#E4E6EE;margin:0 0 5px 2px;font-weight:500}
 .links{margin-top:22px;padding-top:14px;border-top:1px solid #232838;display:grid;gap:4px}
 .links a{display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:9px;color:#E8EAF0;text-decoration:none;font-weight:500}
 .links a .i{font-size:19px;color:#B8BECC}
 .links a:hover{background:#1E2333;box-shadow:inset 0 0 0 1px rgba(217,70,239,.35)}
-.links a:hover .i{color:var(--accent2)}
 main{padding:26px 32px 48px;max-width:1500px;width:100%}
+.demo{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:#2a0833;background:linear-gradient(135deg,#F0ABFC,#D946EF);border-radius:999px;padding:2px 10px;vertical-align:middle}
 .bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .h1{position:relative;padding-left:14px;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:0 4px 0 0}
 .h1::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:4px;border-radius:4px;background:var(--accent)}
+.sub{color:var(--mute);font-size:14px;margin:6px 0 16px}
+.sub b{color:var(--text)}
 .k{border:1px solid #2A3042;border-radius:999px;padding:2px 11px;font-size:13px;color:var(--sub);white-space:nowrap;
   transition:border-color .15s,box-shadow .15s}
 .k b{font-size:14px;margin-right:4px;color:var(--text);font-weight:600}
 .k.a b{color:var(--amber)}.k.b b{color:var(--blue)}.k.ai b{color:#67E8F9}.k.g b{color:var(--accent)}
 .k:hover{border-color:rgba(217,70,239,.7);box-shadow:0 0 14px rgba(217,70,239,.35)}
-.lead{color:var(--mute);margin:8px 0 18px;max-width:900px}
-.list{display:grid;gap:8px}
+.tools{display:flex;gap:10px;align-items:center;margin-left:auto}
+.tools select{width:auto;height:34px}
+.seg{display:inline-flex;gap:4px}
+.seg button{border-radius:9px;padding:0 12px;display:inline-flex;align-items:center;gap:4px}
+.seg button .i{margin:0;font-size:17px;color:inherit}
+.note{color:var(--mute);font-size:13px;margin:10px 0 16px;max-width:980px}
+.list{display:grid;gap:8px;margin-top:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
 .card{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) auto;gap:6px 18px;align-items:center;
   background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px 14px 74px;
   animation:in .3s ease backwards;transition:transform .2s ease}
-.card::after{content:"";position:absolute;inset:-1px;border-radius:14px;pointer-events:none;opacity:0;transition:opacity .2s ease;
+.card::after,.box.hov::after{content:"";position:absolute;inset:-1px;border-radius:14px;pointer-events:none;opacity:0;transition:opacity .2s ease;
   box-shadow:0 0 0 1px rgba(217,70,239,.8),0 0 12px rgba(217,70,239,.35)}
 .card:hover{transform:translateY(-2px)}
-.card:hover::after{opacity:1}
+.card:hover::after,.box.hov:hover::after{opacity:1}
+.grid3 .card{display:flex;flex-direction:column;align-items:stretch;padding:16px 18px;gap:10px}
+.grid3 .card .logo-co{position:static;width:36px;height:36px;border-radius:10px}
+.grid3 .card .acts{margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
 @keyframes in{from{opacity:0;transform:translateY(4px)}}
 .top{display:flex;align-items:center;gap:10px;row-gap:4px;flex-wrap:wrap;min-height:22px;margin-bottom:3px}
 .logo-co{position:absolute;left:18px;top:16px;width:40px;height:40px;border-radius:11px;background:#232838;color:var(--sub);
-  font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
-.logo-co img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:11px}
+  font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.logo-co img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.grid3 .logo-co{position:relative}
 .co{font-size:13.5px;font-weight:600;color:var(--text)}
 .sec{font-size:12px;font-weight:500;color:#6E7385}
-.pill{font-size:11.5px;line-height:18px;padding:1px 8px;border-radius:6px;font-weight:500;white-space:nowrap}
-.pill.new{background:rgba(245,158,11,.12);color:#FBBF24;margin-left:4px}
+.src{font-size:12px;font-weight:500;color:var(--mute);white-space:nowrap;padding-left:10px;border-left:1px solid #2A3042}
+.src .i{font-size:14px;margin-right:3px;vertical-align:-2px}
+.pill,.jw-pill{font-size:11.5px;line-height:18px;padding:1px 8px;border-radius:6px;font-weight:500;white-space:nowrap}
+.pill.new,.jw-pill.new{background:rgba(245,158,11,.12);color:#FBBF24}
+.top .pill.new{margin-left:4px}
+.pill.fit{background:rgba(217,70,239,.16);color:#F0ABFC;box-shadow:0 0 10px rgba(217,70,239,.25)}
 .pill.ai{background:rgba(34,211,238,.14);color:#67E8F9;box-shadow:0 0 10px rgba(34,211,238,.22)}
-.pill.cat{background:rgba(96,165,250,.10);color:#93C5FD}
-.pill.sen{background:rgba(255,255,255,.05);color:#C6C9D4}
-.pill.stack{background:rgba(217,70,239,.10);color:#F0ABFC}
+.pill.cat,.jw-pill.cat{background:rgba(96,165,250,.10);color:#93C5FD}
+.pill.sen,.jw-pill.sen{background:rgba(255,255,255,.05);color:#C6C9D4}
+.pill.stack,.jw-pill.stack{background:rgba(217,70,239,.10);color:#F0ABFC}
+.pill.warn{background:rgba(248,113,113,.12);color:#FCA5A5}
 .title{display:block;font-size:16px;font-weight:600;line-height:1.35;letter-spacing:-.01em;color:#fff;text-decoration:none;
   margin:1px 0 3px;transition:color .15s}
 .title:hover{color:var(--accent2)}
-.meta{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:12.5px;color:var(--mute)}
+.meta,.jw-meta{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:12.5px;color:var(--mute)}
 .meta b{color:#CACDD8;font-weight:500}
 .meta .dim{color:#6E7385}
 .tech{display:flex;flex-wrap:wrap;gap:5px}
 .t{font-size:11.5px;line-height:18px;padding:0 7px;border-radius:6px;border:1px solid var(--line2);color:var(--sub)}
-.go{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:9px;color:#fff;font-weight:600;font-size:13px;
-  text-decoration:none;white-space:nowrap;background:linear-gradient(135deg,#D946EF,#A855F7);transition:filter .15s,box-shadow .15s}
-.go .i{color:#fff;font-size:16px;margin:0}
-.go:hover{filter:brightness(1.08);box-shadow:0 0 0 1px rgba(240,171,252,.6),0 0 22px rgba(217,70,239,.7)}
-.empty{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:rgba(96,165,250,.08);color:#BFDBFE}
-.more{margin:14px auto 0;display:block;border:0;background:none;color:var(--accent2);font:inherit;font-weight:500;cursor:pointer;padding:6px 10px;
-  border-radius:9px}
+.t.hit{background:rgba(34,211,238,.10);border-color:rgba(34,211,238,.35);color:#A5F3FC;font-weight:500}
+.acts{display:flex;gap:6px;align-items:center;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 14px;border-radius:9px;color:var(--text);
+  font:inherit;font-weight:500;font-size:13px;text-decoration:none;white-space:nowrap;border:1px solid #2E3446;background:transparent;cursor:pointer;
+  transition:border-color .15s,box-shadow .15s,filter .15s,color .15s}
+.btn .i{margin:0;font-size:17px;color:inherit}
+.btn:hover{border-color:var(--accent);color:#F5D0FE;box-shadow:0 0 0 1px rgba(217,70,239,.35),0 0 16px rgba(217,70,239,.45)}
+.btn.p{background:linear-gradient(135deg,#D946EF,#A855F7);border:none;color:#fff;font-weight:600}
+.btn.p:hover{filter:brightness(1.08);color:#fff;box-shadow:0 0 0 1px rgba(240,171,252,.6),0 0 22px rgba(217,70,239,.7)}
+.btn.ghost{border-color:transparent;color:var(--mute)}
+.btn.ghost:hover{background:rgba(255,255,255,.07);color:#fff;box-shadow:none;border-color:transparent}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none;box-shadow:none}
+.back{display:inline-flex;align-items:center;gap:6px;color:#E8EAF0;text-decoration:none;font-weight:500;margin-bottom:14px}
+.back:hover{color:var(--accent2)}
+.empty,.info{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:rgba(96,165,250,.08);color:#BFDBFE;margin:10px 0}
+.ok{border-radius:12px;padding:12px 16px;background:rgba(34,197,94,.12);color:#86EFAC;margin:10px 0}
+.warnbox{border-radius:12px;padding:12px 16px;background:rgba(245,158,11,.12);color:#FCD34D;margin:10px 0}
+.more{margin:14px auto 0;display:block;border:0;background:none;color:var(--accent2);font:inherit;font-weight:500;cursor:pointer;padding:6px 10px;border-radius:9px}
 .more:hover{background:rgba(255,255,255,.06)}
 .more[hidden]{display:none}
-footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;max-width:900px}
-.ftoggle{display:none}
-@media (max-width:1100px){.card{grid-template-columns:minmax(0,1fr) auto}.card .tech{grid-column:1/-1;grid-row:2}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{border:1px solid var(--line);border-radius:12px;padding:8px 16px;background:var(--card);display:flex;align-items:baseline;gap:10px}
+.stat .n{font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.02em}
+.stat .l{color:var(--mute);font-size:13px}
+.stat.g .n{color:var(--accent)}.stat.b .n{color:var(--blue)}.stat.a .n{color:var(--amber)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0}
+.metrics div{font-size:13px;color:var(--sub)}
+.metrics b{display:block;font-size:34px;font-weight:500;color:var(--text);line-height:1.2}
+h2{font-size:22px;font-weight:700;margin:28px 0 10px;letter-spacing:-.01em}
+h3{font-size:17px;font-weight:650;margin:22px 0 8px}
+.tbl{border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:520px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{position:sticky;top:0;background:#151927;text-align:left;font-weight:500;color:var(--sub);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:7px 10px;border-bottom:1px solid #1E2333;white-space:nowrap}
+td.n,th.n{text-align:right}
+td.dim{color:#6E7385}
+tr:hover td{background:rgba(255,255,255,.02)}
+td a{color:#7DD3FC}
+.prog{display:flex;align-items:center;gap:8px}
+.prog i{display:block;width:90px;height:6px;border-radius:9px;background:#262C3D;overflow:hidden}
+.prog i b{display:block;height:100%;background:var(--accent)}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px}
+.half{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.dates>div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card)}
+.dates .l{font-size:12px;color:var(--mute)}.dates .v{font-size:15px;font-weight:600}.dates .s{font-size:12px;color:var(--mute)}
+.sum li{margin:5px 0}.sum ul ul{margin:4px 0;padding-left:20px;list-style:none}
+.side{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.side-t{font-weight:600;font-size:15px}
+.side-h{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px}
+.side-s{font-size:12.5px;color:var(--mute);margin-top:4px}
+.meter{height:6px;border-radius:9px;background:#262C3D;overflow:hidden;margin:8px 0 2px}
+.meter i{display:block;height:100%;background:var(--accent);box-shadow:0 0 10px rgba(217,70,239,.6)}
+.file{border:1px dashed var(--line2);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:6px}
+.file b{color:#93C5FD}
+.steps{display:flex;gap:8px;margin:12px 0 10px}
+.step{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;color:var(--mute)}
+.step b{display:block;color:var(--text);font-size:13.5px}
+.step.on{border-color:rgba(217,70,239,.55);background:rgba(217,70,239,.08);box-shadow:0 0 14px rgba(217,70,239,.25)}
+.step.on b,.step.done b{color:#F0ABFC}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:14px 0 10px}
+.tabs button{border:0;background:none;color:var(--sub);font:inherit;font-weight:500;padding:8px 12px;cursor:pointer;border-bottom:2px solid transparent}
+.tabs button.on{color:#fff;border-bottom-color:var(--accent)}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form2 .wide{grid-column:1/-1}
+.form2 label{display:block;font-size:13px;color:#E4E6EE;margin:0 0 5px 2px;font-weight:500}
+.portal{border:1px solid var(--line2);border-radius:14px;background:#11141F;overflow:hidden}
+.portal-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#1A1E2C;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--sub)}
+.portal-bar i{width:10px;height:10px;border-radius:50%;background:#3A4056;display:inline-block}
+.portal-body{padding:16px}
+.portal-body .filled{border-color:rgba(34,197,94,.55);box-shadow:0 0 0 3px rgba(34,197,94,.12)}
+.portal-body .typing{border-color:var(--accent);box-shadow:0 0 0 3px rgba(217,70,239,.18)}
+.log{font:12.5px/1.6 Consolas,"Cascadia Code",monospace;color:#C9CDD8;background:#0C0F18;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:220px}
+.log div{white-space:pre-wrap}
+.log b{color:var(--accent2);font-weight:600}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(240,171,252,.3);border-top-color:var(--accent2);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.send-note{display:inline-flex;align-items:center;gap:6px;margin-left:10px;color:#FCD34D;font-weight:500}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1E2333;border:1px solid rgba(217,70,239,.5);
+  color:#fff;border-radius:10px;padding:10px 16px;box-shadow:0 8px 30px rgba(0,0,0,.4);opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.jw-top{display:flex;align-items:center;gap:10px;row-gap:4px;flex-wrap:wrap;min-height:22px;margin-bottom:3px}
+.jw-co{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--sub)}
+.jw-sec{font-size:11px;font-weight:500;color:#6E7385}
+.jw-top .jw-pill{margin-left:auto}
+.jw-exam-title{font-size:17px;font-weight:650;margin:6px 0 4px}
+.jw-stages{margin:8px 0;padding-left:10px;border-left:2px solid var(--line2)}
+.jw-stage{font-size:13.5px;padding:2px 0}
+.jw-stage span{color:var(--sub)}
+.jw-stage.past,.jw-stage.past span{color:#737889}
+.jw-stage.next,.jw-stage.next span{font-weight:600;color:#FBBF24}
+.jw-exam-note{font-size:13px;color:#BEC2CE;margin-top:6px}
+.jw-exam-src{font-size:12px;color:var(--mute);margin-top:6px}
+.jw-exam-src a{color:#93C5FD}
+.box{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.exams{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.chart{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.crow{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:12.5px;margin:3px 0}
+.crow .b1,.crow .b2{height:8px;border-radius:4px;display:block;margin:1px 0}
+.crow .b1{background:var(--accent)}.crow .b2{background:var(--blue);opacity:.75}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--sub);margin-bottom:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.kbd{font-size:12px;color:var(--mute)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.menu-toggle{display:none}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;max-width:980px}
+@media (max-width:1100px){.card{grid-template-columns:minmax(0,1fr) auto}.card .tech{grid-column:1/-1;grid-row:2}
+  .grid3{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){
   .app{display:block}
   aside{position:static;height:auto;border-right:0;border-bottom:1px solid #1F2433}
-  .ftoggle{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;height:38px;padding:0 12px;
+  .menu-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;height:38px;padding:0 12px;
     border:1px solid #262C3D;border-radius:10px;background:transparent;color:var(--text);font:inherit;font-weight:500;cursor:pointer}
-  .ftoggle .i{margin:0;color:#B8BECC}
-  .filters{display:none}
-  .filters.open{display:block}
+  .menu-toggle .i{margin:0;color:#B8BECC}
+  .collapsible{display:none}
+  .collapsible.open{display:block}
   main{padding:20px 16px 40px}
   .card{grid-template-columns:minmax(0,1fr);padding:14px 16px 14px 66px}
   .card .tech{grid-column:auto;grid-row:auto}
+  .card .acts{justify-content:flex-start}
   .logo-co{left:14px;width:38px;height:38px}
-  .go{justify-self:start}
+  .grid3,.exams,.half,.form2,.stats{grid-template-columns:1fr}
+  .tools{margin-left:0;flex-wrap:wrap}
+  .steps{flex-direction:column}
 }
 </style>
 </head>
@@ -126,66 +256,99 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
 <div class="app">
  <aside>
   <a class="logo" href="../" title="JobRadar proje tanıtımı"><img src="../jobradar-logo.svg" alt="JobRadar"></a>
-  <div class="live"><span class="dot"></span><span id="updated">Yükleniyor</span><b id="open-count"></b></div>
-  <div class="search"><span class="i">search</span><input type="search" id="q" placeholder="java, react, veri ambarı..." aria-label="Ara"></div>
-  <button class="ftoggle" id="ftoggle" aria-expanded="false">Filtreler<span class="i">tune</span></button>
-  <div class="filters" id="filters">
-   <div class="fhead"><span>Filtreler</span><button class="reset" id="reset"><span class="i">filter_alt_off</span>Filtreleri sıfırla</button></div>
-   <label class="check"><input type="checkbox" id="fullstack">Full stack'e uygun</label>
-   <label class="check"><input type="checkbox" id="ai">Yapay zeka</label>
-   <div class="days" id="days">
-    <button data-days="3">Son 3 gün</button><button data-days="7">Son 1 hafta</button><button data-days="10">Son 10 gün</button>
-    <button data-days="14">Son 2 hafta</button><button data-days="30">Son 1 ay</button>
+  <button class="menu-toggle" id="menu-toggle" aria-expanded="false">Menü ve filtreler<span class="i">menu</span></button>
+  <div class="collapsible" id="collapsible">
+   <nav class="nav" id="nav"></nav>
+   <div id="filters-area">
+    <div class="side-sep"></div>
+    <div class="live"><span class="dot"></span><span id="updated">Yükleniyor</span><b id="open-count"></b></div>
+    <div class="search"><span class="i">search</span><input type="search" id="q" placeholder="java, react, veri ambarı..." aria-label="Ara"></div>
+    <div class="fhead"><span>Filtreler</span><button class="reset" id="reset"><span class="i">filter_alt_off</span><span id="reset-text">Filtreleri sıfırla</span></button></div>
+    <label class="check"><input type="checkbox" id="fullstack">Full stack'e uygun</label>
+    <label class="check"><input type="checkbox" id="fit">Bana uygun</label>
+    <label class="check"><input type="checkbox" id="ai">Yapay zeka</label>
+    <div class="days" id="days">
+     <button data-days="3">Son 3 gün</button><button data-days="7">Son 1 hafta</button><button data-days="10">Son 10 gün</button>
+     <button data-days="14">Son 2 hafta</button><button data-days="30">Son 1 ay</button>
+    </div>
+    <div class="field"><label for="city">Şehir</label><select id="city"></select></div>
+    <div class="field"><label for="sector">Sektör</label><select id="sector"></select></div>
+    <div class="field"><label for="category">Alan</label><select id="category"></select></div>
+    <div class="field"><label for="seniority">Kıdem</label><select id="seniority"></select></div>
+    <div class="field"><label for="tech">Teknoloji</label><select id="tech"></select></div>
    </div>
-   <div class="field"><label for="city">Şehir</label><select id="city"></select></div>
-   <div class="field"><label for="sector">Sektör</label><select id="sector"></select></div>
-   <div class="field"><label for="category">Alan</label><select id="category"></select></div>
-   <div class="field"><label for="seniority">Kıdem</label><select id="seniority"></select></div>
-   <div class="field"><label for="tech">Teknoloji</label><select id="tech"></select></div>
+   <nav class="links">
+    <a href="../"><span class="i">info</span>Proje tanıtımı</a>
+    <a href="https://github.com/M-ALBAYATI/JobRadar"><span class="i">code</span>Kaynak kodu</a>
+   </nav>
   </div>
-  <nav class="links">
-   <a href="../"><span class="i">info</span>Proje tanıtımı</a>
-   <a href="https://github.com/M-ALBAYATI/JobRadar"><span class="i">code</span>Kaynak kodu</a>
-  </nav>
  </aside>
  <main>
-  <div class="bar" id="kpis"><h1 class="h1">Canlı ilanlar</h1></div>
-  <p class="lead">Türkiye'deki banka, sigorta ve teknoloji şirketlerinin kendi kariyer sitelerinde ve başvuru platformlarında yayımladığı
-   güncel yazılım ilanları. JobRadar bunları tarayıp sınıflandırır; her ilan şirketin kendi sayfasına bağlanır.</p>
-  <div class="list" id="list"></div>
-  <button class="more" id="more" hidden></button>
-  <footer>Yalnız şirketlerin kendi kariyer sitelerinde ve başvuru platformlarında herkese açık yayımlanan ilanlar listelenir; ilan metni
-   gösterilmez, başvuru şirketin kendi sayfasından yapılır. Liste JobRadar'ın son taramasından üretilir.
-   · <a href="../">JobRadar</a> · Mübarek ALBAYATI</footer>
+  <div id="page"></div>
+  <footer>Canlı demo. İlanlar şirketlerin kendi kariyer sitelerinde ve başvuru platformlarında herkese açık yayımlanan ilanlardır; ilan metni
+   gösterilmez. Profil, başvuru taslakları ve "Bana uygun" işaretleri uydurma bir örnek kişiye (Ayşe Yılmaz) aittir; bu sayfadan hiçbir başvuru
+   gönderilmez, hiçbir şey kaydedilmez. · <a href="../">JobRadar</a> · © 2026 Mübarek ALBAYATI</footer>
  </main>
 </div>
+<div class="toast" id="toast"></div>
 <script>
-const MONTHS = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 const PAGE_SIZE = 20;
+const NAV = [
+  ["İlanlar", [["bugun", "today", "Bugün"], ["ilanlar", "work", "Tüm ilanlar"], ["ilan", "description", "İlan detayı"], ["basvuru", "send", "Başvuru"]]],
+  ["Takip", [["sinavli-alimlar", "assignment", "Sınavlı alımlar"], ["gozden-gecir", "rule", "Gözden geçir"], ["sirketler", "apartment", "Şirketler"],
+    ["aramalar", "bookmark", "Kaydedilmiş aramalar"]]],
+  ["Sistem", [["raporlar", "insights", "Raporlar"], ["kaynak-sagligi", "monitor_heart", "Kaynak sağlığı"], ["profil", "person", "Profil"]]],
+];
+// Uydurma örnek kişi: gerçek bir kişiye ait değildir.
+const DEMO = {
+  first_name: "Ayşe", last_name: "Yılmaz", email: "ayse.yilmaz@example.com", phone: "+90 555 000 00 00", city: "İstanbul",
+  linkedin: "linkedin.com/in/ornek-profil", github: "github.com/ornek-kullanici", website: "ornek-portfolyo.example.com",
+  salary: "Görüşmede konuşmak isterim",
+  experience: "5 yıl C# ve .NET ile backend, 2 yıl React ve TypeScript ile arayüz geliştirme. Ödeme ve müşteri yönetimi sistemlerinde REST API, SQL Server ve Docker ile çalıştı.",
+  education: "Bilgisayar Mühendisliği, lisans",
+  intro: "Bankacılık ve fintech alanında ölçeklenebilir servisler geliştiren bir full stack geliştiriciyim. Temiz mimariye, test edilebilir koda ve ekip içi kod incelemesine önem veririm.",
+  cv: "ayse-yilmaz-cv-tr.pdf", cv_en: "ayse-yilmaz-cv-en.pdf",
+  known: [".NET", "Entity Framework", "React", "TypeScript", "SQL Server", "Docker", "Azure", "REST API", "Git"],
+};
+const PROFILE_FIELDS = [["first_name", "Ad"], ["last_name", "Soyad"], ["email", "E-posta"], ["phone", "Telefon"], ["city", "Şehir"],
+  ["linkedin", "LinkedIn"], ["github", "GitHub"], ["website", "Portföy / web sitesi"]];
+const SAVED = [
+  {name: ".NET backend İstanbul", channel: "email", frequency: "günlük", filter: {tech: ".NET", cities: ["İstanbul"]}, def: false},
+  {name: "Yapay zeka ilanları", channel: "telegram", frequency: "günlük", filter: {ai: true}, def: true},
+  {name: "Full stack · mid / senior", channel: "email", frequency: "haftalık", filter: {fullstack: true, seniority: ["Mid", "Senior"]}, def: false},
+  {name: "Uzaktan ya da hibrit", channel: "email", frequency: "haftalık", filter: {remote: true}, def: false},
+];
+const BACK = [".NET", "Java", "Node", "Python", "Go"], FRONT = ["React", "Angular", "Vue", "TypeScript", "JavaScript"];
+const DBT = ["SQL Server", "Oracle", "PostgreSQL", "MongoDB"], MOBILE = ["Swift", "Kotlin", "Flutter"];
+const FRAMEWORK = BACK.concat(FRONT, MOBILE, ["jQuery", "Redux", "Entity Framework"]);
+const LANGUAGE = BACK.concat(MOBILE);
 const $ = id => document.getElementById(id);
-let all = [];
-let days = null;
-let shown = PAGE_SIZE;
+let LISTINGS = [], PANEL = null, GENERATED = null;
+let days = null, view = "Liste", sort = "fit", shown = PAGE_SIZE, reviewIndex = 0, timers = [];
 
 function esc(text) {
-  return String(text).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  return String(text ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 }
-
 function fold(text) {
   return text.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i");
 }
-
-function toDate(iso) {
-  const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, m - 1, d);
+function icon(name) {
+  return `<span class="i">${name}</span>`;
 }
-
+function toDate(iso) {
+  const [d, t] = iso.split("T");
+  const [y, m, day] = d.split("-").map(Number);
+  const [hh, mm] = (t || "0:0").split(":").map(Number);
+  return new Date(y, m - 1, day, hh, mm);
+}
 function daysAgo(iso) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  return Math.round((today - toDate(iso)) / 86400000);
+  const d = toDate(iso);
+  d.setHours(0, 0, 0, 0);
+  return Math.round((today - d) / 86400000);
 }
-
 function ago(iso) {
   const n = daysAgo(iso);
   if (n <= 0) return "bugün";
@@ -194,109 +357,519 @@ function ago(iso) {
   if (n < 60) return Math.floor(n / 7) + " hafta önce";
   return Math.floor(n / 30) + " ay önce";
 }
-
-function fillSelect(id, values, all_label) {
-  const counts = {};
-  values.forEach(v => { if (v) counts[v] = (counts[v] || 0) + 1; });
-  const keys = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b, "tr"));
-  $(id).innerHTML = `<option value="">${all_label}</option>` + keys.map(k => `<option value="${esc(k)}">${esc(k)} (${counts[k]})</option>`).join("");
+function longDate(iso, withTime) {
+  const d = toDate(iso);
+  let text = `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  if (withTime && (d.getHours() || d.getMinutes())) text += `, ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  return text;
 }
-
-function card(job) {
+function shortDate(iso) {
+  if (!iso) return "-";
+  const d = toDate(iso);
+  return `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+}
+function toast(text) {
+  $("toast").textContent = text;
+  $("toast").classList.add("on");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => $("toast").classList.remove("on"), 2200);
+}
+function hits(job) {
+  return DEMO.known.filter(t => job.tech.includes(t));
+}
+function knowsMain(job) {
+  return hits(job).some(t => FRAMEWORK.includes(t));
+}
+function fitScore(job) {
+  const h = hits(job);
+  const tools = h.filter(t => !FRAMEWORK.includes(t) && !DBT.includes(t));
+  const unknown = job.tech.filter(t => LANGUAGE.includes(t) && !DEMO.known.includes(t));
+  return 10 * h.filter(t => FRAMEWORK.includes(t)).length + 3 * h.filter(t => DBT.includes(t)).length + tools.length - 10 * unknown.length;
+}
+function head(title, subtitle) {
+  return `<div class="bar"><h1 class="h1">${title}</h1><span class="demo">Demo</span></div>` + (subtitle ? `<div class="sub">${subtitle}</div>` : "");
+}
+function table(columns, rows) {
+  const th = columns.map(c => `<th class="${c.n ? "n" : ""}">${esc(c.label)}</th>`).join("");
+  const body = rows.map(r => "<tr>" + columns.map(c => {
+    const v = c.render ? c.render(r) : esc(r[c.key] ?? "-");
+    return `<td class="${c.n ? "n" : ""}${r[c.key] === null ? " dim" : ""}">${v}</td>`;
+  }).join("") + "</tr>").join("");
+  return `<div class="tbl"><table><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+function num(v) {
+  return v === null || v === undefined ? "-" : String(Math.round(v * 10) / 10);
+}
+function job(id) {
+  return LISTINGS.find(j => j.id === Number(id));
+}
+function logo(job, cls) {
   const initials = (job.company.match(/[\p{L}\p{N}]+/gu) || []).slice(0, 2).map(w => w[0]).join("").toLocaleUpperCase("tr");
-  const logo = `<span class="logo-co">${esc(initials)}` +
+  return `<span class="logo-co ${cls || ""}">${esc(initials)}` +
     (job.domain ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(job.domain)}&sz=64" alt="" loading="lazy">` : "") + "</span>";
-  let top = `<div class="top"><span class="co">${esc(job.company)}</span>`;
-  if (job.sector) top += `<span class="sec">${esc(job.sector)}</span>`;
-  if (job.new) top += `<span class="pill new">Yeni</span>`;
-  if (job.ai) top += `<span class="pill ai">Yapay zeka</span>`;
-  top += "</div>";
-  const place = [job.city === "Belirtilmemiş" ? "" : job.city, job.workplace].filter(Boolean).join(" · ") || "Yer belirtilmemiş";
-  const d = toDate(job.date);
-  const meta = `<div class="meta"><span><span class="i">location_on</span>${esc(place)}</span>` +
-    `<span><span class="i">event</span><b>${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}</b><span class="dim"> · ${ago(job.date)}</span></span></div>`;
-  const pills = [["cat", job.category], ["sen", job.seniority], ["stack", job.stack]].filter(p => p[1])
-    .map(p => `<span class="pill ${p[0]}">${esc(p[1])}</span>`).join("");
-  const chips = job.tech.slice(0, 8).map(t => `<span class="t">${esc(t)}</span>`).join("");
-  return `<article class="card">${logo}<div>${top}<a class="title" href="${esc(job.url)}" target="_blank" rel="noopener">${esc(job.title)}</a>${meta}</div>` +
-    `<div class="tech">${pills}${chips}</div>` +
-    `<a class="go" href="${esc(job.url)}" target="_blank" rel="noopener"><span class="i">open_in_new</span>İlana git</a></article>`;
+}
+function place(job) {
+  const city = job.city === "Belirtilmemiş" ? "" : job.city;
+  return [city, job.workplace === city ? "" : job.workplace].filter(Boolean).join(" · ") || "Yer belirtilmemiş";
 }
 
-function filtered() {
-  const q = fold($("q").value.trim());
-  return all.filter(job =>
-    (!q || job._text.includes(q)) &&
-    (!$("fullstack").checked || job.fullstack) &&
-    (!$("ai").checked || job.ai) &&
-    (!days || daysAgo(job.date) < days) &&
-    (!$("city").value || job.city === $("city").value) &&
-    (!$("sector").value || job.sector === $("sector").value) &&
-    (!$("category").value || job.category === $("category").value) &&
-    (!$("seniority").value || job.seniority === $("seniority").value) &&
-    (!$("tech").value || job.tech.includes($("tech").value)));
+function setFilters(visible) {
+  $("filters-area").style.display = visible ? "" : "none";
 }
-
-function render() {
-  const rows = filtered();
-  const kpis = [["ilan", rows.length, ""], ["yeni", rows.filter(j => j.new).length, "a"],
-    ["full stack'e uygun", rows.filter(j => j.fullstack).length, "b"], ["yapay zeka", rows.filter(j => j.ai).length, "ai"],
-    ["şirket", new Set(rows.map(j => j.company)).size, "g"]];
-  $("kpis").innerHTML = `<h1 class="h1">Canlı ilanlar</h1>` + kpis.map(k => `<span class="k ${k[2]}"><b>${k[1]}</b>${k[0]}</span>`).join("");
-  $("list").innerHTML = rows.length ? rows.slice(0, shown).map(card).join("") : `<div class="empty">Bu filtrelere uyan ilan yok.</div>`;
-  $("more").hidden = rows.length <= shown;
-  $("more").textContent = `Daha fazla göster (${rows.length - shown} ilan daha)`;
-  const active = ["q", "city", "sector", "category", "seniority", "tech"].filter(id => $(id).value).length +
-    ["fullstack", "ai"].filter(id => $(id).checked).length + (days ? 1 : 0);
-  $("reset").classList.toggle("on", active > 0);
-  $("reset").lastChild.textContent = active ? `Filtreleri sıfırla (${active})` : "Filtreleri sıfırla";
+function nav(route) {
+  $("nav").innerHTML = NAV.map(([group, items]) => `<div class="nav-h">${group}</div>` +
+    items.map(([key, ic, label]) => `<a href="#${key}" class="${key === route ? "on" : ""}">${icon(ic)}${label}</a>`).join("")).join("");
+}
+function route() {
+  timers.forEach(clearTimeout);
+  timers = [];
+  const [name, arg] = location.hash.slice(1).split("/");
+  const key = NAV.flatMap(g => g[1]).some(i => i[0] === name) ? name : "bugun";
+  nav(key);
+  setFilters(key === "bugun" || key === "ilanlar");
+  const pages = {bugun: () => listPage("today"), ilanlar: () => listPage("all"), ilan: () => detailPage(arg), basvuru: () => applyPage(arg),
+    "sinavli-alimlar": examsPage, "gozden-gecir": reviewPage, sirketler: companiesPage, aramalar: savedPage, raporlar: reportsPage,
+    "kaynak-sagligi": sourcesPage, profil: profilePage};
+  pages[key]();
   document.querySelectorAll(".logo-co img").forEach(img => { img.onerror = () => img.remove(); });
 }
 
-function update() {
-  shown = PAGE_SIZE;
-  render();
+function filtered(rows) {
+  const q = fold($("q").value.trim());
+  return rows.filter(j =>
+    (!q || j._text.includes(q)) &&
+    (!$("fullstack").checked || j.fullstack) &&
+    (!$("fit").checked || knowsMain(j)) &&
+    (!$("ai").checked || j.ai) &&
+    (!days || daysAgo(j.date) < days) &&
+    (!$("city").value || j.city === $("city").value) &&
+    (!$("sector").value || j.sector === $("sector").value) &&
+    (!$("category").value || j.category === $("category").value) &&
+    (!$("seniority").value || j.seniority === $("seniority").value) &&
+    (!$("tech").value || j.tech.includes($("tech").value)));
+}
+function sorted(rows) {
+  if (sort === "seen") return rows.slice().sort((a, b) => b.first_seen.localeCompare(a.first_seen));
+  if (sort === "posted") return rows.slice().sort((a, b) => b.date.localeCompare(a.date));
+  return rows.slice().sort((a, b) => fitScore(b) - fitScore(a) || b.date.localeCompare(a.date));
+}
+function card(j, grid) {
+  const fit = knowsMain(j);
+  const h = hits(j);
+  let top = `<div class="top">${grid ? logo(j) : ""}<span class="co">${esc(j.company)}</span>`;
+  if (j.sector) top += `<span class="sec">${esc(j.sector)}</span>`;
+  top += `<span class="src" title="Şirketin kendi kariyer sitesi">${icon("apartment")}${esc(j.portal)}</span>`;
+  if (j.new) top += `<span class="pill new">Yeni</span>`;
+  if (fit) top += `<span class="pill fit" title="Örnek profilin bildiği ana teknolojilere uyuyor">✓ Sana uygun</span>`;
+  if (j.ai) top += `<span class="pill ai">Yapay zeka</span>`;
+  top += "</div>";
+  const meta = `<div class="meta"><span>${icon("location_on")}${esc(place(j))}</span>` +
+    `<span title="${j.posted ? "Yayın" : "İlk görüldü"}">${icon("event")}<b>${toDate(j.date).getDate()} ${MONTHS[toDate(j.date).getMonth()].slice(0, 3)} ${toDate(j.date).getFullYear()}</b><span class="dim"> · ${ago(j.date)}</span></span></div>`;
+  const pills = [["cat", j.category], ["sen", j.seniority], ["stack", j.stack]].filter(p => p[1]).map(p => `<span class="pill ${p[0]}">${esc(p[1])}</span>`).join("");
+  const chips = h.map(t => `<span class="t hit">✓ ${esc(t)}</span>`).join("") +
+    j.tech.filter(t => !h.includes(t)).slice(0, Math.max(0, 8 - h.length)).map(t => `<span class="t">${esc(t)}</span>`).join("");
+  const acts = `<div class="acts"><a class="btn ghost" href="${esc(j.url)}" target="_blank" rel="noopener" title="İlana git">${icon("open_in_new")}${grid ? "İlana git" : ""}</a>` +
+    `<a class="btn p" href="#basvuru/${j.id}">Başvur</a></div>`;
+  return `<article class="card">${grid ? "" : logo(j)}<div>${top}<a class="title" href="#ilan/${j.id}">${esc(j.title)}</a>${meta}</div>` +
+    `<div class="tech">${pills}${chips}</div>${acts}</article>`;
+}
+function listPage(scope) {
+  let rows = LISTINGS;
+  let note = "";
+  if (scope === "today") {
+    const since = toDate(GENERATED).getTime() - 86400000;
+    rows = LISTINGS.filter(j => toDate(j.first_seen).getTime() >= since);
+    if (!rows.length) {
+      rows = LISTINGS.slice().sort((a, b) => b.first_seen.localeCompare(a.first_seen)).slice(0, 12);
+      note = `<div class="note">Son taramada yeni ilan gelmedi; en son eklenen ${rows.length} ilan gösteriliyor.</div>`;
+    }
+  }
+  rows = sorted(filtered(rows));
+  const fit = rows.filter(knowsMain).length, ai = rows.filter(j => j.ai).length;
+  const kpis = scope === "today"
+    ? [["yeni", rows.filter(j => j.new).length, "a"], ["bildiklerine uyan", fit, "g"], ["full stack'e uygun", rows.filter(j => j.fullstack).length, "b"], ["yapay zeka", ai, "ai"]]
+    : [["ilan", rows.length, ""], ["bildiklerinle eşleşiyor", fit, "g"], ["yapay zeka", ai, "ai"]];
+  const views = [["Liste", "view_list"], ["Kart", "grid_view"], ["Tablo", "table_rows"]];
+  let html = `<div class="bar"><h1 class="h1">${scope === "today" ? "Bugün" : "Tüm ilanlar"}</h1><span class="demo">Demo</span>` +
+    kpis.map(k => `<span class="k ${k[2]}"><b>${k[1]}</b>${k[0]}</span>`).join("") +
+    `<div class="tools"><select id="sort" aria-label="Sırala">${[["fit", "Bildiklerim önce"], ["posted", "Yayın tarihi"], ["seen", "İlk görülme"]]
+      .map(([k, l]) => `<option value="${k}" ${k === sort ? "selected" : ""}>Sırala: ${l}</option>`).join("")}</select>` +
+    `<div class="seg">${views.map(([v, ic]) => `<button data-view="${v}" class="${v === view ? "on" : ""}">${icon(ic)}${v}</button>`).join("")}</div></div></div>`;
+  html += `<div class="note">Banka, sigorta ve teknoloji şirketlerinin kendi kariyer sitelerinden toplanan güncel yazılım ilanları. "Bildiklerim önce" sıralaması ve ✓ işaretleri örnek kişinin (Ayşe Yılmaz) teknolojilerine göredir.</div>` + note;
+  if (!rows.length) {
+    html += `<div class="empty">Bu filtrelere uyan ilan yok.</div>`;
+  } else if (view === "Tablo") {
+    html += table([
+      {label: "İlan", render: r => `<a href="#ilan/${r.id}">${esc(r.title)}</a>`},
+      {label: "Şirket", key: "company"}, {label: "Yer", render: r => esc(place(r))}, {label: "Alan", key: "category"},
+      {label: "Kıdem", key: "seniority"}, {label: "Yapay zeka", render: r => r.ai ? "✓" : ""},
+      {label: "Teknoloji", render: r => hits(r).concat(r.tech.filter(t => !hits(r).includes(t))).map(t => `<span class="t ${DEMO.known.includes(t) ? "hit" : ""}">${esc(t)}</span>`).join(" ")},
+      {label: "Yayın", render: r => esc(toDate(r.date).toLocaleDateString("tr-TR"))},
+    ], rows);
+  } else {
+    const grid = view === "Kart";
+    html += `<div class="${grid ? "grid3" : "list"}">${rows.slice(0, shown).map(j => card(j, grid)).join("")}</div>`;
+    if (rows.length > shown) html += `<button class="more" id="more">Daha fazla göster (${rows.length - shown} ilan daha)</button>`;
+  }
+  $("page").innerHTML = html;
+  $("sort").onchange = e => { sort = e.target.value; route(); };
+  document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { view = b.dataset.view; route(); });
+  if ($("more")) $("more").onclick = () => { shown += PAGE_SIZE; route(); };
+  const active = ["q", "city", "sector", "category", "seniority", "tech"].filter(id => $(id).value).length +
+    ["fullstack", "fit", "ai"].filter(id => $(id).checked).length + (days ? 1 : 0);
+  $("reset").classList.toggle("on", active > 0);
+  $("reset-text").textContent = active ? `Filtreleri sıfırla (${active})` : "Filtreleri sıfırla";
 }
 
-fetch("listings.json", {cache: "no-cache"}).then(r => r.json()).then(data => {
-  all = data.listings;
-  all.forEach(job => { job._text = fold(`${job.title} ${job.company} ${job.tech.join(" ")}`); });
-  const g = new Date(data.generated_at);
-  $("updated").textContent = `Son tarama ${g.getDate()} ${MONTHS[g.getMonth()]} ${String(g.getHours()).padStart(2, "0")}:${String(g.getMinutes()).padStart(2, "0")}`;
-  $("open-count").textContent = `${all.length} açık`;
-  fillSelect("city", all.map(j => j.city), "Tüm şehirler");
-  fillSelect("sector", all.map(j => j.sector), "Tüm sektörler");
-  fillSelect("category", all.map(j => j.category), "Tümü");
-  fillSelect("seniority", all.map(j => j.seniority), "Tümü");
-  fillSelect("tech", all.flatMap(j => j.tech), "Tümü");
-  render();
-}).catch(() => {
-  $("updated").textContent = "İlanlar yüklenemedi";
-});
+function summary(j) {
+  const h = hits(j);
+  const techs = j.tech.length ? j.tech.map(t => `<li>${DEMO.known.includes(t) ? "✅" : "❌"} ${esc(t)}</li>`).join("") : "<li>Etiketlenmiş teknoloji yok</li>";
+  const level = j.seniority ? `${j.seniority.toLocaleLowerCase("tr")} seviyede ` : "";
+  return `<ul class="sum">
+    <li><b>Pozisyon:</b> ${esc(j.company)} bünyesinde ${esc(level)}"${esc(j.category)}" alanında bir rol${j.stack ? ` (${esc(j.stack)})` : ""}.</li>
+    <li><b>Çalışma şekli:</b> ${esc(place(j))}.</li>
+    <li><b>Teknolojiler:</b><ul>${techs}</ul></li>
+    <li><b>Uygunluk:</b> ${h.length} / ${j.tech.length} teknoloji örnek profille eşleşiyor${knowsMain(j) ? "; ana dil ya da çatı tutuyor, ilan listede üste çıkar" : ""}.</li>
+    <li><b>Deneyim ve yan haklar:</b> ilan metninde yazar; demo ilan metnini yayımlamadığı için burada gösterilmez.</li></ul>`;
+}
+function detailPage(id) {
+  const j = job(id);
+  let html = `<a class="back" href="#ilanlar">${icon("arrow_back")}Listeye dön</a>` + head("İlan detayı");
+  html += `<div class="field" style="max-width:420px"><label for="pick">İlan</label><select id="pick"><option value="">İlan seçin</option>${sorted(LISTINGS)
+    .map(x => `<option value="${x.id}" ${j && x.id === j.id ? "selected" : ""}>#${x.id} · ${esc(x.title)} · ${esc(x.company)}</option>`).join("")}</select></div>`;
+  if (!j) {
+    $("page").innerHTML = html + `<div class="info">Tüm ilanlar ya da Bugün sayfasındaki ilan başlığıyla gelin veya listeden bir ilan seçin.</div>`;
+    $("pick").onchange = e => { location.hash = e.target.value ? `ilan/${e.target.value}` : "ilan"; };
+    return;
+  }
+  const dates = [
+    ["Yayın", j.posted ? longDate(j.date) : "-", j.posted ? ago(j.date) : ""],
+    ["İlk görüldü", longDate(j.first_seen, true), ago(j.first_seen)],
+    ["Son görüldü", longDate(j.last_seen, true), ago(j.last_seen)],
+    ["Son başvuru", j.deadline ? longDate(j.deadline) : "-", ""],
+  ];
+  html += `<h2 style="margin-top:18px">${esc(j.title)}</h2><div><b>${esc(j.company)}</b> · ${esc(place(j))} · durum: <b>aktif</b></div>` +
+    `<div class="btnrow"><a class="btn p" href="#basvuru/${j.id}">Başvur</a><a class="btn" href="${esc(j.url)}" target="_blank" rel="noopener">${icon("open_in_new")}İlana git</a></div>` +
+    `<div class="dates">${dates.map(d => `<div><div class="l">${d[0]}</div><div class="v">${esc(d[1])}</div><div class="s">${esc(d[2])}</div></div>`).join("")}</div>`;
+  if (j.tech.length) html += `<div>Teknoloji: ${esc(j.tech.join(", "))}</div>`;
+  html += `<div class="two"><div><h3>Özet <span class="demo">Demo</span></h3>${summary(j)}` +
+    `<div class="note">Panelde bu özeti Claude ilan metnini ve profili okuyarak yazar; ✅ bildiğim, ❌ bilmediğim teknolojidir. Demoda ilan metni yayımlanmadığı için özet ilanın etiketlerinden ve örnek kişinin profilinden üretilir.</div></div>` +
+    `<div><h3>Kaynaklar</h3><ul><li><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.portal)}</a> · şirketin kendi sitesi</li></ul>` +
+    `<h3>Değişiklikler</h3><ul><li>${esc(shortDate(j.first_seen))} İlk görüldü</li></ul>` +
+    `<h3>Sınıflandırma</h3><div>Yazılım / ${esc(j.category)} / ${esc(j.seniority || "belirsiz")} · güven ${j.confidence.toFixed(2)} · yöntem ${esc(j.method)}</div>` +
+    `<div class="btnrow"><button class="btn" data-demo="Demo: elle etiket kaydedilmez">Onayla / düzelt</button></div></div></div>`;
+  $("page").innerHTML = html;
+  $("pick").onchange = e => { location.hash = e.target.value ? `ilan/${e.target.value}` : "ilan"; };
+}
 
-["q"].forEach(id => $(id).addEventListener("input", update));
-["fullstack", "ai", "city", "sector", "category", "seniority", "tech"].forEach(id => $(id).addEventListener("change", update));
+function letters(j) {
+  const h = hits(j);
+  const match = h.length ? `İlanda öne çıkan ${h.join(", ")} konularında doğrudan deneyimim var.` : "İlandaki teknolojilere hızla uyum sağlayabileceğime inanıyorum.";
+  const matchEn = h.length ? `I have hands-on experience with ${h.join(", ")}, which the role highlights.` : "I am confident I can ramp up quickly on the technologies in this role.";
+  return {
+    tr: `Merhaba ${j.company} İşe Alım Ekibi,\n\n${j.title} pozisyonu için başvuruyorum. Son beş yılda C# ve .NET ile bankacılık ve ödeme sistemleri için REST API'ler geliştirdim; arayüz tarafında React ve TypeScript kullandım. ${match}\n\nTemiz mimariye, test edilebilir koda ve ekip içi kod incelemesine önem veriyorum. ${j.company} ekibinde ölçeklenebilir ve güvenilir servisler geliştirmeye katkı vermek isterim.\n\nSaygılarımla,\nAyşe Yılmaz`,
+    en: `Dear ${j.company} Recruiting Team,\n\nI am applying for the ${j.title} position. Over the last five years I have built REST APIs for banking and payment systems with C# and .NET, and front ends with React and TypeScript. ${matchEn}\n\nI care about clean architecture, testable code and thoughtful code reviews, and I would like to help ${j.company} build scalable, reliable services.\n\nBest regards,\nAyşe Yılmaz`,
+    answers: [
+      ["Bu pozisyonla neden ilgileniyorsunuz?", `${j.company} ekibinin "${j.category}" alanındaki işleri deneyimimle örtüşüyor; ${h.length ? h.slice(0, 3).join(", ") + " ile" : "yeni teknolojilerle"} çalışmaya devam etmek istiyorum.`],
+      ["Kaç yıllık deneyiminiz var?", "5 yıl backend (.NET, C#), 2 yıl React ve TypeScript ile arayüz geliştirme."],
+      ["Maaş beklentiniz nedir?", "Görüşmede rolün kapsamına göre konuşmak isterim."],
+      ["Ne zaman başlayabilirsiniz?", "Bir aylık bildirim süresinin ardından."],
+    ],
+  };
+}
+function applyPage(id) {
+  const j = job(id);
+  let html = `<a class="back" href="#ilanlar">${icon("arrow_back")}Listeye dön</a>`;
+  if (!j) {
+    html += head("Başvuru", "İlan kartındaki ya da ilan detayındaki Başvur düğmesiyle gelin veya aşağıdan bir ilan seçin.");
+    html += `<div class="field" style="max-width:520px"><label for="pick">İlan</label><select id="pick"><option value="">İlan seçin</option>${sorted(LISTINGS)
+      .map(x => `<option value="${x.id}">${knowsMain(x) ? "✓ " : ""}${esc(x.title)} · ${esc(x.company)}</option>`).join("")}</select></div>`;
+    $("page").innerHTML = html;
+    $("pick").onchange = e => { if (e.target.value) location.hash = `basvuru/${e.target.value}`; };
+    return;
+  }
+  const d = letters(j);
+  html += `<div class="top"><span class="co">${esc(j.company)} · ${esc(j.portal)}</span><span class="demo">Demo</span></div>` +
+    `<div class="h1" style="font-size:24px;font-weight:700">${esc(j.title)}</div><div id="steps"></div>` +
+    `<div class="btnrow"><a class="btn" href="${esc(j.url)}" target="_blank" rel="noopener">${icon("open_in_new")}İlana git</a><a class="btn" href="#ilan/${j.id}">${icon("description")}İlan detayı</a></div>` +
+    `<div id="flow"></div>`;
+  $("page").innerHTML = html;
+  const steps = status => {
+    const items = [["1 · Taslak", "ön yazı + form cevapları"], ["2 · Form", "Claude portalda doldurur"], ["3 · Onay", "gönder · Başvurdum"]];
+    $("steps").innerHTML = `<div class="steps">${items.map((s, i) => `<div class="step ${i < status ? "done" : i === status ? "on" : ""}"><b>${i < status ? "✓ " : ""}${s[0]}</b>${s[1]}</div>`).join("")}</div>`;
+  };
+  steps(0);
+  $("flow").innerHTML = `<p>Claude ilan metnini ve profili (CV dahil) okuyup Türkçe ve İngilizce ön yazı ile sık sorulan form sorularının cevap taslaklarını hazırlar. Taslak burada düzenlenip onaylanır.</p>` +
+    `<div class="note">Demo: taslaklar örnek kişi (Ayşe Yılmaz) için önceden hazırlanmış örnek metinlerdir; Claude'a istek gitmez.</div>` +
+    `<button class="btn p" id="draft">${icon("edit_note")}Taslak hazırla</button>`;
+  $("draft").onclick = () => {
+    $("flow").innerHTML = `<div class="info"><span class="spin"></span>Claude taslağı yazıyor…</div>`;
+    timers.push(setTimeout(() => {
+      $("flow").innerHTML = `<div class="tabs" id="tabs"><button class="on" data-t="tr">Ön yazı (TR)</button><button data-t="en">Cover letter (EN)</button><button data-t="qa">Form cevapları</button></div>` +
+        `<div data-p="tr"><textarea rows="14">${esc(d.tr)}</textarea></div><div data-p="en" hidden><textarea rows="14">${esc(d.en)}</textarea></div>` +
+        `<div data-p="qa" hidden>${d.answers.map(([q, a]) => `<div class="field"><label>${esc(q)}</label><textarea rows="2">${esc(a)}</textarea></div>`).join("")}</div>` +
+        `<div class="btnrow"><button class="btn" data-demo="Demo: taslak yeniden üretilmez">${icon("refresh")}Yeniden üret</button><button class="btn" data-demo="Demo: taslak kaydedilmez">Kaydet</button>` +
+        `<button class="btn p" id="approve">Taslağı onayla</button></div><div class="note">Taslağı onaylayınca Claude formu kendisi doldurmaya başlar.</div>`;
+      document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+        document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+        document.querySelectorAll("[data-p]").forEach(p => { p.hidden = p.dataset.p !== b.dataset.t; });
+      });
+      $("approve").onclick = () => fillForm(j, d, steps);
+    }, 1400));
+  };
+}
+function fillForm(j, d, steps) {
+  steps(1);
+  const fields = [["Ad", DEMO.first_name], ["Soyad", DEMO.last_name], ["E-posta", DEMO.email], ["Telefon", DEMO.phone], ["Şehir", DEMO.city],
+    ["LinkedIn", DEMO.linkedin], ["CV (PDF)", DEMO.cv], ["Ön yazı", d.tr.split("\n").filter(Boolean).slice(0, 3).join(" ")]];
+  $("flow").innerHTML = `<h3>2 · Formu Claude dolduruyor</h3><div class="half"><div class="portal"><div class="portal-bar"><i></i><i></i><i></i>${esc(j.portal)} · ${esc(j.company)} başvuru formu (örnek)</div>` +
+    `<div class="portal-body"><div class="form2">${fields.map(([label], i) => `<div class="${i > 5 ? "wide" : ""}"><label>${label}</label>` +
+      (i === 7 ? `<textarea rows="4" id="f${i}" readonly></textarea>` : `<input type="text" id="f${i}" readonly>`) + "</div>").join("")}</div>` +
+    `<div class="btnrow" id="sendrow"></div></div></div><div class="log" id="log"></div></div>`;
+  const log = text => { $("log").insertAdjacentHTML("beforeend", `<div><b>Claude</b> · ${esc(text)}</div>`); };
+  log(`${j.portal} portalını kendi tarayıcısında açtı.`);
+  log("Profil ve onaylı taslak okundu.");
+  let i = 0;
+  const next = () => {
+    if (i >= fields.length) {
+      log("Form dolduruldu. Gönder'e yalnız siz onay verince basılır.");
+      steps(2);
+      $("sendrow").innerHTML = `<button class="btn p" disabled>${icon("send")}Gönder</button><span class="send-note">${icon("info")}Demo: başvuru gönderilmez</span>`;
+      return;
+    }
+    const [label, value] = fields[i];
+    const el = $("f" + i);
+    el.classList.add("typing");
+    log(label === "CV (PDF)" ? `CV yükleniyor: ${value}` : `${label} alanı dolduruluyor.`);
+    let n = 0;
+    const type = () => {
+      n += label === "Ön yazı" ? 6 : 1;
+      el.value = value.slice(0, n);
+      if (n < value.length) {
+        timers.push(setTimeout(type, 22));
+      } else {
+        el.classList.remove("typing");
+        el.classList.add("filled");
+        i += 1;
+        timers.push(setTimeout(next, 260));
+      }
+    };
+    type();
+  };
+  timers.push(setTimeout(next, 600));
+}
+
+function examsPage() {
+  const e = PANEL.exams;
+  $("page").innerHTML = head("Sınavlı alımlar", `Sınavla kadroya alan kurumların 2026 BT ilanları · güncelleme ${esc(e.updated)}`) +
+    `<div class="stats"><div class="stat g"><div class="n">${e.open}</div><div class="l">Başvuru açık</div></div><div class="stat a"><div class="n">${e.running}</div><div class="l">Sınav süreci sürüyor</div></div>` +
+    `<div class="stat b"><div class="n">${e.past}</div><div class="l">Takvim geçti</div></div></div><div class="note">${esc(e.note)}</div>` +
+    `<div class="exams">${e.cards.map(c => `<div class="box hov">${c}</div>`).join("")}</div>`;
+}
+
+function reviewPage() {
+  const queue = PANEL.review;
+  let html = head("Gözden geçir", "Kural motorunun emin olmadığı ilanlar. Kısayollar: J sonraki · K önceki · Y yazılım · N değil · C kategoriyle kaydet");
+  if (!queue.length) {
+    $("page").innerHTML = html + `<div class="ok">Gözden geçirilecek ilan yok.</div>`;
+    return;
+  }
+  reviewIndex = Math.min(reviewIndex, queue.length - 1);
+  const r = queue[reviewIndex];
+  const cats = Object.keys(PANEL.categories);
+  html += `<div class="meter"><i style="width:${100 * (reviewIndex + 1) / queue.length}%"></i></div><div class="kbd">${reviewIndex + 1} / ${queue.length}</div>` +
+    `<h2>${esc(r.title)}</h2><div><b>${esc(r.company || "-")}</b> · ${esc(r.city || "-")} · <a href="${esc(r.url)}" target="_blank" rel="noopener">kaynak</a></div>` +
+    `<div class="info">Şu anki etiket: ${esc(r.ring)} / ${esc(r.category)} / ${esc(r.seniority)} · güven ${r.confidence.toFixed(2)} · ${esc(r.method)}</div>` +
+    `<div class="kbd">Eşleşmeler: ${esc(r.keywords.join(", "))}</div><div class="note">Demo: ilan metni yayımlanmaz; tam metin için kaynak linkine bakın.</div>` +
+    `<div class="half"><div class="field"><label>Kategori</label><select>${cats.map(c => `<option ${c === r.category ? "selected" : ""}>${c}</option>`).join("")}</select></div>` +
+    `<div class="field"><label>Halka</label><select><option>Yazılım</option><option ${r.ring === "BT-yakın" ? "selected" : ""}>BT-yakın</option></select></div></div>` +
+    `<div class="btnrow"><button class="btn" id="prev">Önceki</button><button class="btn" id="next">Sonraki</button>` +
+    `<button class="btn p" data-demo="Demo: etiket kaydedilmez">Yazılım</button><button class="btn" data-demo="Demo: etiket kaydedilmez">Değil</button>` +
+    `<button class="btn" data-demo="Demo: etiket kaydedilmez">Kategoriyle kaydet</button></div>`;
+  $("page").innerHTML = html;
+  $("prev").onclick = () => { reviewIndex = Math.max(0, reviewIndex - 1); route(); };
+  $("next").onclick = () => { reviewIndex = Math.min(queue.length - 1, reviewIndex + 1); route(); };
+}
+
+function bars(values) {
+  const max = Math.max(1, ...values);
+  const w = 120 / values.length;
+  return `<svg width="120" height="22" viewBox="0 0 120 22">${values.map((v, i) =>
+    `<rect x="${i * w + 1}" y="${22 - Math.max(v ? 2 : 0, 22 * v / max)}" width="${w - 2}" height="${Math.max(v ? 2 : 0, 22 * v / max)}" rx="1" fill="#D946EF"/>`).join("")}` +
+    `<line x1="0" y1="21.5" x2="120" y2="21.5" stroke="#2E3446"/></svg>`;
+}
+function companiesPage() {
+  const c = PANEL.companies;
+  const only = companiesPage.only !== false;
+  const rows = only ? c.table.filter(r => r.active || r.trend.some(Boolean)) : c.table;
+  $("page").innerHTML = head("Şirketler") + `<label class="check"><input type="checkbox" id="only" ${only ? "checked" : ""}>Yalnız ilanı olan şirketler</label>` +
+    table([
+      {label: "Şirket", key: "name"},
+      {label: "Glassdoor", render: r => `<a href="${esc(r.glassdoor)}" target="_blank" rel="noopener">Yorumlar</a>`},
+      {label: "İşteMülakat", render: r => `<a href="${esc(r.istemulakat)}" target="_blank" rel="noopener">Maaş, mülakat</a>`},
+      {label: "Sektör", key: "sector"}, {label: "Aktif ilan", key: "active", n: true}, {label: "Aktif yazılım", key: "software", n: true},
+      {label: "90 gün (haftalık yeni)", render: r => bars(r.trend)},
+      {label: "Medyan ömür (gün)", key: "lifetime", n: true, render: r => num(r.lifetime)},
+      {label: "Kendi kaynağı", render: r => r.own_source ? "✓" : ""},
+    ], rows) +
+    `<h2>İzleme listesi</h2><div class="note">Otomatik izlenemeyen şirketler: haftada bir profiline bakılıp "Kontrol ettim" işaretlenir. Pazartesi sabah özeti 7 günden eski kontrolleri hatırlatır.</div>` +
+    table([{label: "Şirket", key: "name"}, {label: "Profil", render: r => r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>` : "-"},
+      {label: "Kontrol ettim", render: () => `<input type="checkbox" data-demo="Demo: kaydedilmez">`}], c.watch);
+  $("only").onchange = e => { companiesPage.only = e.target.checked; route(); };
+}
+
+function savedMatches(s) {
+  return LISTINGS.filter(j => {
+    const f = s.filter;
+    return (!f.tech || j.tech.includes(f.tech)) && (!f.cities || f.cities.includes(j.city)) && (!f.ai || j.ai) &&
+      (!f.fullstack || j.fullstack) && (!f.seniority || f.seniority.includes(j.seniority)) && (!f.remote || ["Uzaktan", "Hibrit"].includes(j.workplace));
+  }).length;
+}
+function savedPage() {
+  const cats = Object.values(PANEL.categories);
+  $("page").innerHTML = head("Kaydedilmiş aramalar", "Zamanı gelen aramalar her sabah özetle birlikte gönderilir (eşleşme yoksa mesaj gitmez).") +
+    table([{label: "Ad", key: "name"}, {label: "Kanal", key: "channel"}, {label: "Sıklık", key: "frequency"},
+      {label: "Şu an eşleşen", n: true, render: r => savedMatches(r)}, {label: "Filtre", render: r => `<code>${esc(JSON.stringify(r.filter))}</code>`},
+      {label: "Varsayılan", render: r => r.def ? "✓" : ""}], SAVED) +
+    `<div class="btnrow"><select style="max-width:280px">${SAVED.map(s => `<option>${esc(s.name)}</option>`).join("")}</select>` +
+    `<button class="btn" data-demo="Demo: e-posta / Telegram gönderilmez">Test gönder</button><button class="btn" data-demo="Demo: silinmez">Sil</button></div>` +
+    `<h3>Yeni arama</h3><div class="form2"><div><label>Ad</label><input type="text" placeholder="ör. Kubernetes ilanları"></div>` +
+    `<div><label>Metin araması (isteğe bağlı)</label><input type="text" placeholder="ör. kubernetes"></div>` +
+    `<div><label>Kategori</label><select><option>Tümü</option>${cats.map(c => `<option>${esc(c)}</option>`).join("")}</select></div>` +
+    `<div><label>Kanal</label><select><option>email</option><option>telegram</option></select></div></div>` +
+    `<div class="btnrow"><button class="btn p" data-demo="Demo: arama kaydedilmez">Kaydet</button></div>`;
+}
+
+function reportsPage() {
+  const r = PANEL.reports;
+  const cat = c => PANEL.categories[c] || c, sen = s => PANEL.seniorities[s] || s;
+  const max = Math.max(1, ...r.tech.map(t => Math.max(t["Bu dönem"], t["Önceki dönem"])));
+  $("page").innerHTML = head("Raporlar") +
+    `<div class="field" style="max-width:420px"><label>Dönem</label><select disabled><option>Son ${r.days} gün</option></select></div>` +
+    `<div class="btnrow"><button class="btn" data-demo="Demo: rapor dosyası kaydedilmez">HTML olarak kaydet</button></div>` +
+    `<h2>Şirketler</h2>` + table(Object.keys(r.companies[0] || {"Şirket": 0}).map(k => ({label: k, key: k, n: k !== "Şirket",
+      render: k.startsWith("Medyan") ? x => num(x[k]) : null})), r.companies) +
+    `<h2>Teknoloji trendi</h2><div class="note">Son ${r.days} günde ilk görülen yazılım/BT-yakın ilanlardaki etiketler, önceki ${r.days} günle karşılaştırma.</div>` +
+    `<div class="chart"><div class="legend"><span><i style="background:#D946EF"></i>Bu dönem</span><span><i style="background:#60A5FA"></i>Önceki dönem</span></div>` +
+    r.tech.map(t => `<div class="crow"><span>${esc(t.Teknoloji)}</span><span><i class="b1" style="width:${100 * t["Bu dönem"] / max}%"></i>` +
+      `<i class="b2" style="width:${100 * t["Önceki dönem"] / max}%"></i></span><span class="kbd">${t["Bu dönem"]} · ${t["Önceki dönem"]}</span></div>`).join("") + "</div>" +
+    `<div class="half"><div><h2>İlan ömrü</h2>` + table(Object.keys(r.lifetime[0] || {"Kategori": 0}).map(k => ({label: k, key: k, n: k !== "Kategori",
+      render: k === "Kategori" ? x => esc(cat(x[k])) : x => num(x[k])})), r.lifetime) + `</div>` +
+    `<div><h2>Kategori ve kıdem</h2>` + table([{label: "Kategori", render: x => esc(cat(x.Kategori))}, {label: "Kıdem", render: x => esc(sen(x["Kıdem"]))},
+      {label: "İlan", key: "İlan", n: true}], r.distribution) + `</div></div>`;
+}
+
+function spark(values) {
+  if (!values.length) return "";
+  const max = Math.max(1, ...values);
+  const pts = values.map((v, i) => `${values.length === 1 ? 60 : 120 * i / (values.length - 1)},${20 - 18 * v / max}`).join(" ");
+  return `<svg width="120" height="22" viewBox="0 0 120 22"><polyline points="${pts}" fill="none" stroke="#D946EF" stroke-width="1.5"/></svg>`;
+}
+function sourcesPage() {
+  const s = PANEL.sources;
+  const circuit = {open: "🔴 açık", half_open: "🟡 yarı açık"};
+  let html = head("Kaynak sağlığı");
+  if (s.last_ok) {
+    const o = s.last_ok;
+    html += `<div class="ok">Son başarılı tur #${o.id} - ${esc(longDate(o.finished, true))} (yeni ${o.new}, güncel ${o.updated}, kaldırılan ${o.closed}, hata ${o.errors})</div>`;
+  }
+  html += `<div class="btnrow"><button class="btn" data-demo="Demo: tarama başlatılmaz">Şimdi tara</button>` +
+    `<select style="max-width:320px">${s.table.map(x => `<option>${esc(x.key)}</option>`).join("")}</select><button class="btn" data-demo="Demo: probe çalıştırılmaz">Probe</button></div>` +
+    `<div class="note">İlan sitelerinin kaynakları bu demoda listelenmez; yalnız şirket kariyer siteleri ve başvuru platformları.</div>` +
+    table([{label: "Kaynak", key: "key"}, {label: "Aktif", render: x => x.active ? "✓" : ""}, {label: "Devre", render: x => circuit[x.circuit] || "🟢 kapalı"},
+      {label: "Ardışık hata", key: "failures", n: true}, {label: "Son başarı", render: x => esc(shortDate(x.last_success))},
+      {label: "Son ilan", key: "last_count", n: true}, {label: "7g medyan", key: "median", n: true, render: x => num(x.median)},
+      {label: "7g başarı", render: x => x.rate === null ? "-" : `<span class="prog"><i><b style="width:${100 * x.rate}%"></b></i>%${Math.round(100 * x.rate)}</span>`},
+      {label: "7g ilan trendi", render: x => spark(x.trend)}, {label: "Tür", key: "kind"}], s.table);
+  const m = s.model;
+  html += `<h2>Model sağlığı</h2><div class="metrics"><div>Açık ilan<b>${m.open}</b></div><div>Yazılım / BT-yakın<b>${m.software}</b></div>` +
+    `<div>Emin değilim oranı<b>${m.unsure}%</b></div><div>Son 7 gün elle düzeltme<b>0</b></div></div>` +
+    `<div class="kbd">Etiket yöntemi: ${Object.entries(m.methods).map(([k, v]) => `${esc(k)}: ${v}`).join(", ")}</div>` +
+    `<h2>Son turlar</h2>` + table([{label: "Tur", key: "id", n: true}, {label: "Başladı", render: x => esc(shortDate(x.started))},
+      {label: "Süre (sn)", key: "seconds", n: true}, {label: "Durum", key: "status"}, {label: "Tetik", key: "trigger"},
+      {label: "Kaynak", render: x => `${x.failed}/${x.total} hatalı`}, {label: "Taranan", key: "fetched", n: true}, {label: "Yeni", key: "new", n: true},
+      {label: "Güncel", key: "updated", n: true}, {label: "Kaldırılan", key: "closed", n: true}, {label: "Hata", key: "errors", n: true}], s.runs);
+  $("page").innerHTML = html;
+}
+
+function profilePage() {
+  const fields = PROFILE_FIELDS.map(([k, label]) => `<div><label>${label}</label><input type="text" value="${esc(DEMO[k])}" readonly></div>`).join("");
+  $("page").innerHTML = head("Profil", "Başvurularda kullanılır · demo: uydurma örnek kişi, gerçek bir kişiye ait değildir") +
+    `<div class="two"><div><div class="form2">${fields}` +
+    `<div class="wide"><label>Deneyim özeti</label><textarea rows="4" readonly>${esc(DEMO.experience)}</textarea></div>` +
+    `<div class="wide"><label>Eğitim özeti</label><textarea rows="2" readonly>${esc(DEMO.education)}</textarea></div>` +
+    `<div class="wide"><label>Kısa tanıtım</label><textarea rows="3" readonly>${esc(DEMO.intro)}</textarea></div>` +
+    `<div class="wide"><label>Maaş beklentisi</label><input type="text" value="${esc(DEMO.salary)}" readonly></div></div>` +
+    `<div class="btnrow"><button class="btn p" data-demo="Demo: profil kaydedilmez">Kaydet</button></div></div>` +
+    `<div><div class="side"><div class="side-t">Profil doluluğu</div><div class="meter"><i style="width:100%"></i></div><div class="side-s">14 / 14 alan</div>` +
+    `<div class="side-h">Bildiğim teknolojiler</div><div class="tech">${DEMO.known.map(t => `<span class="t hit">${esc(t)}</span>`).join("")}</div>` +
+    `<div class="side-s">Bugün ve Tüm ilanlar sayfasındaki ✓ işaretleri ve "Bildiklerim önce" sıralaması bu listeden gelir.</div>` +
+    `<div class="side-h">CV</div><div class="file">${icon("description")}CV (TR): <b>${esc(DEMO.cv)}</b> · örnek</div>` +
+    `<div class="file">${icon("description")}CV (EN): <b>${esc(DEMO.cv_en)}</b> · örnek</div></div></div></div>`;
+}
+
+Promise.all([fetch("listings.json", {cache: "no-cache"}).then(r => r.json()), fetch("panel.json", {cache: "no-cache"}).then(r => r.json())])
+  .then(([data, panel]) => {
+    LISTINGS = data.listings;
+    PANEL = panel;
+    GENERATED = data.generated_at;
+    LISTINGS.forEach(j => { j._text = fold(`${j.title} ${j.company} ${j.tech.join(" ")}`); });
+    const g = toDate(GENERATED);
+    $("updated").textContent = `Son tarama ${g.getDate()} ${MONTHS[g.getMonth()].slice(0, 3)} ${String(g.getHours()).padStart(2, "0")}:${String(g.getMinutes()).padStart(2, "0")}`;
+    $("open-count").textContent = `${LISTINGS.length} açık`;
+    const fill = (id, values, label) => {
+      const counts = {};
+      values.forEach(v => { if (v) counts[v] = (counts[v] || 0) + 1; });
+      const keys = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b, "tr"));
+      $(id).innerHTML = `<option value="">${label}</option>` + keys.map(k => `<option value="${esc(k)}">${esc(k)} (${counts[k]})</option>`).join("");
+    };
+    fill("city", LISTINGS.map(j => j.city), "Tüm şehirler");
+    fill("sector", LISTINGS.map(j => j.sector), "Tüm sektörler");
+    fill("category", LISTINGS.map(j => j.category), "Tümü");
+    fill("seniority", LISTINGS.map(j => j.seniority), "Tümü");
+    fill("tech", LISTINGS.flatMap(j => j.tech), "Tümü");
+    route();
+  })
+  .catch(() => {
+    $("page").innerHTML = `<div class="empty">İlanlar yüklenemedi.</div>`;
+  });
+
+window.addEventListener("hashchange", () => { shown = PAGE_SIZE; route(); scrollTo(0, 0); });
+["q"].forEach(id => $(id).addEventListener("input", () => { shown = PAGE_SIZE; route(); }));
+["fullstack", "fit", "ai", "city", "sector", "category", "seniority", "tech"].forEach(id => $(id).addEventListener("change", () => { shown = PAGE_SIZE; route(); }));
 $("days").addEventListener("click", e => {
   const button = e.target.closest("button");
   if (!button) return;
   days = days === Number(button.dataset.days) ? null : Number(button.dataset.days);
   document.querySelectorAll("#days button").forEach(b => b.classList.toggle("on", Number(b.dataset.days) === days));
-  update();
+  shown = PAGE_SIZE;
+  route();
 });
 $("reset").addEventListener("click", () => {
   ["q", "city", "sector", "category", "seniority", "tech"].forEach(id => { $(id).value = ""; });
-  ["fullstack", "ai"].forEach(id => { $(id).checked = false; });
+  ["fullstack", "fit", "ai"].forEach(id => { $(id).checked = false; });
   days = null;
   document.querySelectorAll("#days button").forEach(b => b.classList.remove("on"));
-  update();
+  route();
 });
-$("more").addEventListener("click", () => {
-  shown += PAGE_SIZE;
-  render();
+$("menu-toggle").addEventListener("click", () => {
+  const open = $("collapsible").classList.toggle("open");
+  $("menu-toggle").setAttribute("aria-expanded", open);
 });
-$("ftoggle").addEventListener("click", () => {
-  const open = $("filters").classList.toggle("open");
-  $("ftoggle").setAttribute("aria-expanded", open);
+document.addEventListener("click", e => {
+  const demo = e.target.closest("[data-demo]");
+  if (demo) {
+    e.preventDefault();
+    toast(demo.dataset.demo);
+  }
+  if (e.target.closest(".nav a") && window.innerWidth <= 860) $("collapsible").classList.remove("open");
+});
+document.addEventListener("keydown", e => {
+  if (!location.hash.startsWith("#gozden-gecir") || e.target.matches("input, textarea, select")) return;
+  const key = e.key.toLowerCase();
+  if (key === "j" && $("next")) $("next").click();
+  if (key === "k" && $("prev")) $("prev").click();
+  if (["y", "n", "c"].includes(key)) toast("Demo: etiket kaydedilmez");
 });
 </script>
 </body>

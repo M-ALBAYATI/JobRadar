@@ -1,6 +1,6 @@
 # JobRadar
 
-**Canlı demo:** [güncel ilanlar](https://m-albayati.github.io/JobRadar/ilanlar/) · [proje tanıtımı](https://m-albayati.github.io/JobRadar/)
+**Canlı demo:** [panelin bütün sayfaları ve güncel ilanlar](https://m-albayati.github.io/JobRadar/ilanlar/) (örnek kişiyle, başvuru göndermez) · [proje tanıtımı](https://m-albayati.github.io/JobRadar/)
 
 Türkiye'deki banka, sigorta/emeklilik/reasürans şirketleri, teknoloji iştirakleri ve yazılımda önde gelen sektörlerin (savunma, fintech, e-ticaret, telekom / global teknoloji, oyun) **yazılımla ilgili** iş ilanlarını toplayıp tek panelde "yeni / güncellendi / kaldırıldı" olarak gösteren kişisel araç. Ayrıntılı plan: `docs/PLAN.md`. Yeni kaynak eklemek: `docs/yeni-kaynak-ekleme.md`.
 
@@ -46,7 +46,7 @@ powershell -ExecutionPolicy Bypass -File scripts\install_tasks.ps1   # Görev Za
 | `uv run jobwatch apply-status <ilan no> filled\|submitted [--note ...]` | Başvuru paketinin durumunu yazar (`/basvur` skill'i kullanır); `submitted` ilanı "Başvurdum" yapar |
 | `uv run jobwatch health [--notify]` | Son 26 saatte başarılı tur yoksa çıkış kodu 1 (`--notify` ile e-posta + Telegram) |
 | `uv run jobwatch backup` | `VACUUM INTO backups/jobwatch-YYYYMMDD.db` (14 kopya) |
-| `uv run jobwatch export-site` | Herkese açık canlı ilan sitesini `docs/ilanlar/` klasörüne yazar; yalnız şirket kariyer sitesi ve başvuru platformu ilanları, açıklama ve kişisel veri olmadan (ilan siteleri `.env`'de `SITE_INCLUDE_BOARDS=true` ile açılır) |
+| `uv run jobwatch export-site` | Herkese açık canlı demoyu `docs/ilanlar/` klasörüne yazar (`listings.json` + `panel.json`); yalnız şirket kariyer sitesi ve başvuru platformu ilanları, açıklama ve kişisel veri olmadan, kişisel sayfalar uydurma örnek kişiyle (ilan siteleri `.env`'de `SITE_INCLUDE_BOARDS=true` ile açılır) |
 | `uv run jobwatch publish-site` | `export-site` + yalnız `docs/ilanlar/` için `Site - İlanlar güncellendi` commit'i ve push; gönderilmemiş başka commit varsa push etmez |
 | `uv run pytest` | Testler (ağsız, kaydedilmiş gerçek sayfalarla) |
 | `panel.cmd` (çift tıkla) | Panel (localhost:8501). `uv run streamlit` şirket politikası exe engellediği için çalışmaz; panel `python -m streamlit` ile açılır |

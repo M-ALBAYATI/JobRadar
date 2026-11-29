@@ -1,0 +1,3995 @@
+{
+ "generated_at": "2026-11-29T23:29",
+ "categories": {
+  "developer_general": "Yazılım geliştirici",
+  "backend": "Backend",
+  "frontend": "Frontend",
+  "fullstack": "Full stack",
+  "mobile": "Mobil",
+  "devops_sre": "DevOps / SRE",
+  "cloud": "Bulut",
+  "data_engineer": "Veri mühendisi",
+  "data_science_ml": "Veri bilimi / AI",
+  "qa": "Test / QA",
+  "architect_techlead": "Mimar / Teknik lider",
+  "security": "Güvenlik",
+  "dba": "Veritabanı",
+  "sysadmin_network": "Sistem / Ağ",
+  "product_technical": "Ürün",
+  "agile": "Agile",
+  "ba_it": "İş analisti",
+  "erp_bi_rpa": "ERP / BI",
+  "management": "Yönetim",
+  "young_talent": "Genç yetenek",
+  "other": "Diğer"
+ },
+ "seniorities": {
+  "intern": "Stajyer",
+  "junior": "Junior",
+  "mid": "Mid",
+  "senior": "Senior",
+  "lead": "Lead",
+  "management": "Yönetici",
+  "unknown": "Belirsiz"
+ },
+ "exams": {
+  "updated": "28 Kasım 2026",
+  "note": "Sınavla kadroya / sözleşmeli kadroya alım yapan kurumların 2026 BT ilanları. Web taramasıyla (haber ve ilan siteleri, kurum duyuruları) elle derlendi; tarihleri resmi ilan metninden teyit edin.",
+  "open": 0,
+  "running": 4,
+  "past": 4,
+  "cards": [
+   "<div class='jw-top'><span class='jw-co'>TCMB (Merkez Bankası)</span><span class='jw-sec'>Düzenleyici kurum</span><span class='jw-pill new'>Sınav süreci sürüyor</span></div><div class='jw-exam-title'>Bilişim Uzman Yardımcısı</div><div class='jw-meta'><span>Kadrolu · yeni başlayan · 9 kişi · İstanbul</span></div><div class='jw-meta'><span><span class='jw-i'>event</span>Başvuru: 15 Ekim 2026 – 16 Kasım 2026</span></div><div class='jw-stages'><div class='jw-stage next'>Genel yetenek sınavı (test) <span>· 5 Aralık 2026 · 6 gün sonra</span></div><div class='jw-stage '>Yazılı meslek sınavı (klasik) <span>· 6 Aralık 2026</span></div><div class='jw-stage '>Çevrim içi kişilik envanteri <span>· 11 Aralık 2026 – 13 Aralık 2026</span></div><div class='jw-stage '>Komisyon mülakatı <span>· 15 Aralık 2026 – 25 Aralık 2026</span></div></div><div class='jw-exam-note'>1 Ocak 1991 ve sonrası doğum; bilgisayar, yazılım, elektrik-elektronik, endüstri, matematik, siber güvenlik ya da yapay zekâ mühendisliği mezunu; İngilizce belgesi (YDS ≥ 70 ya da TOEFL iBT ≥ 84, tek kaynak). Yazılı ortalaması 50 ve üzeri ilk 36 aday mülakata çağrılır.</div><div class='jw-exam-src'>Haber ve ilan sitelerinde tutarlı; resmi ilan metni açılmadı · <a href='https://insankaynaklari.tcmb.gov.tr/' target='_blank'>TCMB İnsan Kaynakları</a> · <a href='https://ilan.memurlar.net/ilan/86490/merkez-bankasi-9-bilisim-uzman-yardimcisi-alacak.html' target='_blank'>Memurlar.Net</a> · <a href='https://bankadunyasi.com/tcmb-bilisim-uzman-yardimcisi-alimi-2026/' target='_blank'>Banka Dünyası</a></div>",
+   "<div class='jw-top'><span class='jw-co'>BDDK</span><span class='jw-sec'>Düzenleyici kurum</span><span class='jw-pill new'>Sınav süreci sürüyor</span></div><div class='jw-exam-title'>Bankacılık Uzman Yardımcısı (Bilişim-1/2/3/4)</div><div class='jw-meta'><span>Kadrolu · yeni başlayan · KPSS · 60 kişi · Ankara / İstanbul</span></div><div class='jw-meta'><span><span class='jw-i'>event</span>Başvuru: 12 Ekim 2026 – 19 Ekim 2026</span></div><div class='jw-stages'><div class='jw-stage past'>Yazılı sınav <span>· 7 Kasım 2026</span></div><div class='jw-stage next'>Sözlü sınav <span>· tarih açıklanmadı</span></div></div><div class='jw-exam-note'>Toplam 135 kadronun 60&#x27;ı bilişim (20 / 20 / 8 / 12). Bilişim kadrolarında KPSS taban puanı 75. Sözlü aşamanın tarihi kaynaklarda yok.</div><div class='jw-exam-src'>Haber sitelerinden; sözlü sınav tarihi bilinmiyor · <a href='https://www.bddk.org.tr/Duyuru/Liste/41' target='_blank'>BDDK İnsan Kaynakları Duyuruları</a> · <a href='https://kamuilan.envai.tr/ilan/6aafdeabccf86afb25247699-5' target='_blank'>Bilişim-3 alanı ilanı</a> · <a href='https://devlethane.com/personel-alimi/bddk-135-personel-alimi-yapacak-kpss-75-ve-80-puanla-uzman-yardimcisi-basvurulari-basliyor/11994' target='_blank'>Devlet Hane</a></div>",
+   "<div class='jw-top'><span class='jw-co'>BDDK</span><span class='jw-sec'>Düzenleyici kurum</span><span class='jw-pill new'>Sınav süreci sürüyor</span></div><div class='jw-exam-title'>Sözleşmeli Bilişim Personeli (Kıdemli Yazılım Geliştirme Uzmanı dahil)</div><div class='jw-meta'><span>Sözleşmeli · deneyimli · 15 kişi · Ankara / İstanbul</span></div><div class='jw-meta'><span><span class='jw-i'>event</span>Başvuru: 19 Ekim 2026 – 2 Kasım 2026</span></div><div class='jw-stages'><div class='jw-stage next'>Sözlü sınav <span>· tarih açıklanmadı</span></div></div><div class='jw-exam-note'>6 pozisyonda 15 kişi; Kıdemli Yazılım Geliştirme Uzmanı 4 kişi, en az 5 yıl tecrübe. Başvuru e-Devlet / Kariyer Kapısı. Sözlü sınavda en az 70 puan.</div><div class='jw-exam-src'>Banka Dünyası ve A Haber; sözlü sınav tarihi bilinmiyor · <a href='https://bankadunyasi.com/bddk-sozlesmeli-bilisim-personeli-alimi-2026/' target='_blank'>Banka Dünyası</a> · <a href='https://www.ahaber.com.tr/memurlar/2026/10/08/bddk-15-bilisim-personeli-alimi-basvuru-ve-sartlar' target='_blank'>A Haber</a></div>",
+   "<div class='jw-top'><span class='jw-co'>VakıfBank</span><span class='jw-sec'>Kamu bankası</span><span class='jw-pill new'>Sınav süreci sürüyor</span></div><div class='jw-exam-title'>BT Müfettiş Yardımcısı · BT Kontrolör Yardımcısı</div><div class='jw-meta'><span>Kadrolu · yeni başlayan</span></div><div class='jw-meta'><span><span class='jw-i'>event</span>Başvuru: 16 Ekim 2026 – 3 Kasım 2026</span></div><div class='jw-stages'><div class='jw-stage past'>Yazılı sınav <span>· 15 Kasım 2026</span></div><div class='jw-stage next'>Sonuç ve mülakat <span>· tarih açıklanmadı</span></div></div><div class='jw-exam-note'>1 Ocak 1996 ve sonrası doğum (tek kaynak); sınav ücreti 1.000 TL. Sonuç ve mülakat tarihi kaynaklarda yok.</div><div class='jw-exam-src'>Haber sitelerinden; kadro sayısı bulunamadı · <a href='https://www.milligazete.com.tr/vakifbank-kpss-sartsiz-personel-alimi-nasil-yapilir-kimler-basvurabilir-yas-siniri-kac-son-tarih-ne-zaman' target='_blank'>Milli Gazete</a></div>",
+   "<div class='jw-top'><span class='jw-co'>Ziraat Bankası</span><span class='jw-sec'>Kamu bankası</span><span class='jw-pill sen'>Takvim geçti</span></div><div class='jw-exam-title'>Uluslararası Bankacılık Okulu Uzman Yardımcısı</div><div class='jw-meta'><span>Kadrolu · yeni başlayan</span></div><div class='jw-meta'><span><span class='jw-i'>event</span>Başvuru: tarih bulunamadı</span><span class='jw-pill sen'>BT'ye özel değil</span></div><div class='jw-stages'><div class='jw-stage past'>Yazılı sınav (İstanbul Üniversitesi) <span>· 24 Ekim 2026</span></div></div><div class='jw-exam-note'>Sınav grupları arasında yazılım mühendisliği, bilgisayar ağları ve işletim sistemleri, bilgi güvenliği temelleri var. İlanın Ziraat Bankası&#x27;na mı Ziraat Katılım&#x27;a mı ait olduğu kesin değil.</div><div class='jw-exam-src'>Ziraat Bankası sitesindeki 23.09.2026 tarihli PDF; açılmadı · <a href='https://www.ziraatbank.com.tr/tr/Bankamiz-ZB/insan-kaynaklari/Documents/zb-uzman-yard%C4%B1mcisi-23092026.pdf' target='_blank'>İlan PDF&#x27;i</a></div>",
+   "<div class='jw-top'><span class='jw-co'>Halkbank</span><span class='jw-sec'>Kamu bankası</span><span class='jw-pill sen'>Takvim geçti</span></div><div class='jw-exam-title'>Müfettiş / İç Kontrolör / Uzman Yardımcısı</div><div class='jw-meta'><span>Kadrolu · yeni başlayan · 320 kişi</span></div><div class='jw-meta'><span><span class='jw-i'>event</span>Başvuru: 24 Mart 2026 – 12 Nisan 2026</span><span class='jw-pill sen'>BT'ye özel değil</span></div><div class='jw-stages'><div class='jw-stage past'>Yazılı sınav <span>· 26 Nisan 2026</span></div></div><div class='jw-exam-note'>Toplam 700 kişilik alımda 45 müfettiş, 25 iç kontrolör ve 250 uzman yardımcısı var (kalanı servis görevlisi). 2026&#x27;da BT&#x27;ye özel kadro olup olmadığı doğrulanmadı (2024&#x27;te BT müfettiş ve iç kontrolör yardımcısı vardı).</div><div class='jw-exam-src'>Haber sitelerinden; Halkbank resmi PDF&#x27;i açılmadı · <a href='https://www.halkbank.com.tr/content/dam/corporate-website/tr/dokumanlar/bankamiz/duyurular/mufettis-yardimcisi-ic-kontrolor-yardimcisi-uzman-yardimcisi-2026.pdf' target='_blank'>Halkbank ilan PDF&#x27;i</a> · <a href='https://ilan.memurlar.net/ilan/84351/halk-bankasi-45-mufettis-yardimcisi-25-ic-kontrolor-yardimcisi-250-uzman-yardimcisi-ve-380-servis-gorevlisi-alacak.html' target='_blank'>Memurlar.Net</a></div>",
+   "<div class='jw-top'><span class='jw-co'>SPK</span><span class='jw-sec'>Düzenleyici kurum</span><span class='jw-pill sen'>Takvim geçti</span></div><div class='jw-exam-title'>Sözleşmeli Bilişim Personeli (yazılım geliştirme uzmanları)</div><div class='jw-meta'><span>Sözleşmeli · deneyimli · 9 kişi · Ankara / İstanbul</span></div><div class='jw-meta'><span><span class='jw-i'>event</span>Başvuru: tarih bulunamadı</span></div><div class='jw-stages'><div class='jw-stage past'>Sonuç duyurusu <span>· 20 Temmuz 2026</span></div></div><div class='jw-exam-note'>Sözlü sınav sıralamasıyla alım; kişi sayısı kaynaklara göre 8 ya da 9. Başvuru tarihleri doğrulanmadı.</div><div class='jw-exam-src'>SPK sitesindeki ilan ve 20.07.2026 sonuç duyurusu · <a href='https://spk.gov.tr/duyurular/basin-duyurulari/2026/sermaye-piyasasi-kurulu-sozlesmeli-bilisim-personeli-alim-ilani' target='_blank'>SPK ilanı</a> · <a href='https://spk.gov.tr/duyurular/basin-duyurulari/2026/sozlesmeli-bilisim-personeli-alimi-sinavi-sonuc-duyurusu_20072026' target='_blank'>Sonuç duyurusu</a></div>",
+   "<div class='jw-top'><span class='jw-co'>Borsa İstanbul (Takasbank ve MKK dahil grup)</span><span class='jw-sec'>Sermaye piyasası</span><span class='jw-pill sen'>Takvim geçti</span></div><div class='jw-exam-title'>BT BİST Yetenek 2026 İşe Alım Sınavı (BT birimleri)</div><div class='jw-meta'><span>Öğrenci / yeni mezun programı · İstanbul</span></div><div class='jw-meta'><span><span class='jw-i'>event</span>Başvuru: son gün 7 Haziran 2026</span></div><div class='jw-stages'><div class='jw-stage past'>Genel yetenek ve İngilizce sınavı, mülakat, 2 haftalık teknik kamp ve teknik sınav <span>· tarih açıklanmadı</span></div></div><div class='jw-exam-note'>1 Ocak 2001 ve sonrası doğum; bilgisayar, yazılım, yapay zekâ, siber güvenlik mühendisliği öğrencisi; haftada en az 2 gün yarı zamanlı çalışma.</div><div class='jw-exam-src'>Kariyer.net ilanı ve üniversite kariyer merkezleri · <a href='https://www.kariyer.net/is-ilani/borsa-istanbul-a-s-bt-bist-yetenek-2026-ise-alim-sinavi-bt-birimle-4441034' target='_blank'>Kariyer.net ilanı</a> · <a href='https://kariyermerkezi.bogazici.edu.tr/tr/is-ve-staj-ilanlari/bt-bist-yetenek-2026-ise-alim-sinavi-ilani-bt-birimleri' target='_blank'>Boğaziçi Kariyer Merkezi</a></div>"
+  ]
+ },
+ "companies": {
+  "table": [
+   {
+    "name": "ING Türkiye",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=ING%20T%C3%BCrkiye",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20ING%20T%C3%BCrkiye%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 24,
+    "software": 24,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     24
+    ],
+    "lifetime": null,
+    "own_source": true
+   },
+   {
+    "name": "Dream Games",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Dream%20Games",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Dream%20Games%20maa%C5%9F",
+    "sector": "Oyun",
+    "active": 17,
+    "software": 10,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     17
+    ],
+    "lifetime": null,
+    "own_source": true
+   },
+   {
+    "name": "Midas",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Midas",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Midas%20maa%C5%9F",
+    "sector": "Fintech",
+    "active": 17,
+    "software": 10,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     17
+    ],
+    "lifetime": null,
+    "own_source": true
+   },
+   {
+    "name": "EPAM Systems",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=EPAM%20Systems",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20EPAM%20Systems%20maa%C5%9F",
+    "sector": "Telekom / global",
+    "active": 9,
+    "software": 9,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     9
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Aselsan",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Aselsan",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Aselsan%20maa%C5%9F",
+    "sector": "Savunma",
+    "active": 8,
+    "software": 8,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     8
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Peak (Peak Games)",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Peak",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Peak%20maa%C5%9F",
+    "sector": "Oyun",
+    "active": 6,
+    "software": 6,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     6
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "STM",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=STM",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20STM%20maa%C5%9F",
+    "sector": "Savunma",
+    "active": 6,
+    "software": 6,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     6
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Trendyol",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Trendyol",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Trendyol%20maa%C5%9F",
+    "sector": "E-ticaret",
+    "active": 6,
+    "software": 6,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     6
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "IBTech (QNB)",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=IBTech",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20IBTech%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 5,
+    "software": 5,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5
+    ],
+    "lifetime": null,
+    "own_source": true
+   },
+   {
+    "name": "Intertech (DenizBank)",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Intertech",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Intertech%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 5,
+    "software": 5,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Amazon (Türkiye)",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Amazon",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Amazon%20maa%C5%9F",
+    "sector": "E-ticaret",
+    "active": 4,
+    "software": 4,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Turkcell",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Turkcell",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Turkcell%20maa%C5%9F",
+    "sector": "Telekom / global",
+    "active": 4,
+    "software": 4,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Yapı Kredi",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Yap%C4%B1%20Kredi",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Yap%C4%B1%20Kredi%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 4,
+    "software": 4,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Akbank",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Akbank",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Akbank%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 3,
+    "software": 3,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Garanti BBVA Teknoloji",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Garanti%20BBVA%20Teknoloji",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Garanti%20BBVA%20Teknoloji%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 3,
+    "software": 3,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3
+    ],
+    "lifetime": null,
+    "own_source": true
+   },
+   {
+    "name": "Hepsiburada",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Hepsiburada",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Hepsiburada%20maa%C5%9F",
+    "sector": "E-ticaret",
+    "active": 3,
+    "software": 3,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Sompo Teknoloji",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Sompo%20Teknoloji",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Sompo%20Teknoloji%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 3,
+    "software": 3,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Türkiye Finans",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=T%C3%BCrkiye%20Finans",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20T%C3%BCrkiye%20Finans%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 3,
+    "software": 3,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Architecht (Kuveyt Türk)",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Architecht",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Architecht%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 3,
+    "software": 2,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3
+    ],
+    "lifetime": null,
+    "own_source": true
+   },
+   {
+    "name": "AgeSA",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=AgeSA",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20AgeSA%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 2,
+    "software": 2,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Turkish Aerospace (TUSAŞ)",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Turkish%20Aerospace",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Turkish%20Aerospace%20maa%C5%9F",
+    "sector": "Savunma",
+    "active": 2,
+    "software": 2,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Yapı Kredi Teknoloji",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Yap%C4%B1%20Kredi%20Teknoloji",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Yap%C4%B1%20Kredi%20Teknoloji%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 2,
+    "software": 2,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Garanti BBVA",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Garanti%20BBVA",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Garanti%20BBVA%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 7,
+    "software": 1,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     7
+    ],
+    "lifetime": null,
+    "own_source": true
+   },
+   {
+    "name": "Citi Türkiye",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Citi%20T%C3%BCrkiye",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Citi%20T%C3%BCrkiye%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 2,
+    "software": 1,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2
+    ],
+    "lifetime": null,
+    "own_source": true
+   },
+   {
+    "name": "Anadolubank",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Anadolubank",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Anadolubank%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 1,
+    "software": 1,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Doğa Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Do%C4%9Fa%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Do%C4%9Fa%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 1,
+    "software": 1,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Getir",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Getir",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Getir%20maa%C5%9F",
+    "sector": "E-ticaret",
+    "active": 1,
+    "software": 1,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Koru Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Koru%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Koru%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 1,
+    "software": 1,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Sompo Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Sompo%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Sompo%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 1,
+    "software": 1,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Kuveyt Türk",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Kuveyt%20T%C3%BCrk",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Kuveyt%20T%C3%BCrk%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 22,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     22
+    ],
+    "lifetime": null,
+    "own_source": true
+   },
+   {
+    "name": "AXA Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=AXA%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20AXA%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 21,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     21
+    ],
+    "lifetime": null,
+    "own_source": true
+   },
+   {
+    "name": "Roketsan",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Roketsan",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Roketsan%20maa%C5%9F",
+    "sector": "Savunma",
+    "active": 19,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     19
+    ],
+    "lifetime": null,
+    "own_source": true
+   },
+   {
+    "name": "Allianz Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Allianz%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Allianz%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 7,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     7
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Allianz Yaşam ve Emeklilik",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Allianz%20Ya%C5%9Fam%20ve%20Emeklilik",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Allianz%20Ya%C5%9Fam%20ve%20Emeklilik%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 5,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Türkiye İş Bankası",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=T%C3%BCrkiye%20%C4%B0%C5%9F%20Bankas%C4%B1",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20T%C3%BCrkiye%20%C4%B0%C5%9F%20Bankas%C4%B1%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 2,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2
+    ],
+    "lifetime": null,
+    "own_source": true
+   },
+   {
+    "name": "Albaraka Türk",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Albaraka%20T%C3%BCrk",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Albaraka%20T%C3%BCrk%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 1,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "lifetime": null,
+    "own_source": true
+   },
+   {
+    "name": "Bupa Acıbadem Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Bupa%20Ac%C4%B1badem%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Bupa%20Ac%C4%B1badem%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 1,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "lifetime": null,
+    "own_source": true
+   },
+   {
+    "name": "Emlak Katılım",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Emlak%20Kat%C4%B1l%C4%B1m",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Emlak%20Kat%C4%B1l%C4%B1m%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 1,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "lifetime": null,
+    "own_source": true
+   },
+   {
+    "name": "Garanti BBVA Emeklilik",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Garanti%20BBVA%20Emeklilik",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Garanti%20BBVA%20Emeklilik%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 1,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "lifetime": null,
+    "own_source": true
+   },
+   {
+    "name": "iyzico",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=iyzico",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20iyzico%20maa%C5%9F",
+    "sector": "Fintech",
+    "active": 1,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "lifetime": null,
+    "own_source": true
+   },
+   {
+    "name": "AXA Hayat ve Emeklilik",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=AXA%20Hayat%20ve%20Emeklilik",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20AXA%20Hayat%20ve%20Emeklilik%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Aksigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Aksigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Aksigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Anadolu Hayat Emeklilik",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Anadolu%20Hayat%20Emeklilik",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Anadolu%20Hayat%20Emeklilik%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Anadolu Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Anadolu%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Anadolu%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Ankara Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Ankara%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Ankara%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "BNP Paribas Cardif",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=BNP%20Paribas%20Cardif",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20BNP%20Paribas%20Cardif%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Baykar",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Baykar",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Baykar%20maa%C5%9F",
+    "sector": "Savunma",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Bereket Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Bereket%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Bereket%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Burgan Bank",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Burgan%20Bank",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Burgan%20Bank%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Colendi",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Colendi",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Colendi%20maa%C5%9F",
+    "sector": "Fintech",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "DenizBank",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=DenizBank",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20DenizBank%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Dünya Katılım",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=D%C3%BCnya%20Kat%C4%B1l%C4%B1m",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20D%C3%BCnya%20Kat%C4%B1l%C4%B1m%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Enpara",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Enpara",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Enpara%20maa%C5%9F",
+    "sector": "Fintech",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Ethica Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Ethica%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Ethica%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Eureko Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Eureko%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Eureko%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Fibabanka",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Fibabanka",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Fibabanka%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Getir Finans",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Getir%20Finans",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Getir%20Finans%20maa%C5%9F",
+    "sector": "Fintech",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Groupama Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Groupama%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Groupama%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "HDI Fiba Emeklilik",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=HDI%20Fiba%20Emeklilik",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20HDI%20Fiba%20Emeklilik%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "HDI Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=HDI%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20HDI%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "HSBC Türkiye",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=HSBC%20T%C3%BCrkiye",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20HSBC%20T%C3%BCrkiye%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Halkbank",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Halkbank",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Halkbank%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Havelsan",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Havelsan",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Havelsan%20maa%C5%9F",
+    "sector": "Savunma",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Hayat Finans",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Hayat%20Finans",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Hayat%20Finans%20maa%C5%9F",
+    "sector": "Fintech",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Huawei (Türkiye Ar-Ge)",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Huawei",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Huawei%20maa%C5%9F",
+    "sector": "Telekom / global",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "ICBC Turkey",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=ICBC%20Turkey",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20ICBC%20Turkey%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Katılım Emeklilik",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Kat%C4%B1l%C4%B1m%20Emeklilik",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Kat%C4%B1l%C4%B1m%20Emeklilik%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Koalay.com",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Koalay.com",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Koalay.com%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Magdeburger Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Magdeburger%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Magdeburger%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Mapfre Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Mapfre%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Mapfre%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "MetLife Emeklilik ve Hayat",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=MetLife%20Emeklilik%20ve%20Hayat",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20MetLife%20Emeklilik%20ve%20Hayat%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Microsoft (Türkiye)",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Microsoft",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Microsoft%20maa%C5%9F",
+    "sector": "Telekom / global",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Milli Reasürans",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Milli%20Reas%C3%BCrans",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Milli%20Reas%C3%BCrans%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Neova Katılım Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Neova%20Kat%C4%B1l%C4%B1m%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Neova%20Kat%C4%B1l%C4%B1m%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Odeabank",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Odeabank",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Odeabank%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Orient Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Orient%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Orient%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Papara",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Papara",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Papara%20maa%C5%9F",
+    "sector": "Fintech",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Param",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Param",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Param%20maa%C5%9F",
+    "sector": "Fintech",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "QNB",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=QNB",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20QNB%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "QNB Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=QNB%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20QNB%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Quick Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Quick%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Quick%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Ray Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Ray%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Ray%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Sigortam.net",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Sigortam.net",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Sigortam.net%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Softtech (İş Bankası)",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Softtech",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Softtech%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Spyke",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Spyke",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Spyke%20maa%C5%9F",
+    "sector": "Oyun",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "TEB",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=TEB",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20TEB%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Tamamlıyo",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Tamaml%C4%B1yo",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Tamaml%C4%B1yo%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Türk Nippon Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=T%C3%BCrk%20Nippon%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20T%C3%BCrk%20Nippon%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Türk Reasürans",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=T%C3%BCrk%20Reas%C3%BCrans",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20T%C3%BCrk%20Reas%C3%BCrans%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Türkiye Hayat Emeklilik",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=T%C3%BCrkiye%20Hayat%20Emeklilik",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20T%C3%BCrkiye%20Hayat%20Emeklilik%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Türkiye Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=T%C3%BCrkiye%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20T%C3%BCrkiye%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Udemy",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Udemy",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Udemy%20maa%C5%9F",
+    "sector": "Telekom / global",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Unico Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Unico%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Unico%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Vakıf Katılım",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Vak%C4%B1f%20Kat%C4%B1l%C4%B1m",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Vak%C4%B1f%20Kat%C4%B1l%C4%B1m%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": true
+   },
+   {
+    "name": "VakıfBank",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Vak%C4%B1fBank",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Vak%C4%B1fBank%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Yemeksepeti",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Yemeksepeti",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Yemeksepeti%20maa%C5%9F",
+    "sector": "E-ticaret",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Ziraat Bankası",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Ziraat%20Bankas%C4%B1",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Ziraat%20Bankas%C4%B1%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Ziraat Katılım",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Ziraat%20Kat%C4%B1l%C4%B1m",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Ziraat%20Kat%C4%B1l%C4%B1m%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Ziraat Teknoloji",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Ziraat%20Teknoloji",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Ziraat%20Teknoloji%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": true
+   },
+   {
+    "name": "Zurich Sigorta",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=Zurich%20Sigorta",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20Zurich%20Sigorta%20maa%C5%9F",
+    "sector": "Sigorta",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   },
+   {
+    "name": "Şekerbank",
+    "glassdoor": "https://www.glassdoor.com/Search/results.htm?keyword=%C5%9Eekerbank",
+    "istemulakat": "https://www.google.com/search?q=site%3Aistemulakat.com%20%C5%9Eekerbank%20maa%C5%9F",
+    "sector": "Banka",
+    "active": 0,
+    "software": 0,
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lifetime": null,
+    "own_source": false
+   }
+  ],
+  "watch": [
+   {
+    "name": "Anadolu Hayat Emeklilik",
+    "url": "https://anadoluhayat.com.tr"
+   },
+   {
+    "name": "Enpara",
+    "url": "https://yenibiris.com/is-ilanlari?q=enpara"
+   },
+   {
+    "name": "Fibabanka",
+    "url": "https://linkedin.com/company/fibabanka/jobs"
+   },
+   {
+    "name": "Hayat Finans",
+    "url": "https://tr.linkedin.com/company/hayatfinanstr/jobs"
+   },
+   {
+    "name": "Intertech (DenizBank)",
+    "url": "https://linkedin.com/company/intertechteyasam/jobs"
+   },
+   {
+    "name": "Milli Reasürans",
+    "url": "https://millire.com"
+   },
+   {
+    "name": "Odeabank",
+    "url": null
+   },
+   {
+    "name": "Sompo Teknoloji",
+    "url": null
+   },
+   {
+    "name": "Türkiye Finans",
+    "url": "https://linkedin.com/company/turkiyefinans/jobs"
+   }
+  ]
+ },
+ "sources": {
+  "table": [
+   {
+    "key": "garanti_embedded_json:garanti-bbva",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T03:02",
+    "last_count": 7,
+    "median": 7.0,
+    "rate": 1.0,
+    "trend": [
+     7.0
+    ],
+    "kind": "EmbeddedJson"
+   },
+   {
+    "key": "garanti_embedded_json:garanti-bbva-emeklilik",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T03:02",
+    "last_count": 1,
+    "median": 1.0,
+    "rate": 1.0,
+    "trend": [
+     1.0
+    ],
+    "kind": "EmbeddedJson"
+   },
+   {
+    "key": "garanti_embedded_json:garanti-bbva-teknoloji",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T03:02",
+    "last_count": 3,
+    "median": 3.0,
+    "rate": 1.0,
+    "trend": [
+     3.0
+    ],
+    "kind": "EmbeddedJson"
+   },
+   {
+    "key": "hrpeak:albaraka-turk",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T03:02",
+    "last_count": 1,
+    "median": 1.0,
+    "rate": 1.0,
+    "trend": [
+     1.0
+    ],
+    "kind": "ServerHtml"
+   },
+   {
+    "key": "hrpeak:architecht",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T03:02",
+    "last_count": 3,
+    "median": 3.0,
+    "rate": 1.0,
+    "trend": [
+     3.0
+    ],
+    "kind": "ServerHtml"
+   },
+   {
+    "key": "hrpeak:emlak-katilim",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T03:02",
+    "last_count": 1,
+    "median": 1.0,
+    "rate": 1.0,
+    "trend": [
+     1.0
+    ],
+    "kind": "ServerHtml"
+   },
+   {
+    "key": "hrpeak:vakif-katilim",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T03:02",
+    "last_count": 0,
+    "median": 0.0,
+    "rate": 1.0,
+    "trend": [
+     0
+    ],
+    "kind": "ServerHtml"
+   },
+   {
+    "key": "hrpeak:ziraat-teknoloji",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T03:02",
+    "last_count": 0,
+    "median": 0.0,
+    "rate": 1.0,
+    "trend": [
+     0
+    ],
+    "kind": "ServerHtml"
+   },
+   {
+    "key": "ibtech:ibtech",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T03:02",
+    "last_count": 5,
+    "median": 5.0,
+    "rate": 1.0,
+    "trend": [
+     5.0
+    ],
+    "kind": "JsonApi"
+   },
+   {
+    "key": "icims:axa-sigorta",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T03:02",
+    "last_count": 21,
+    "median": 21.0,
+    "rate": 1.0,
+    "trend": [
+     21.0
+    ],
+    "kind": "JsonApi"
+   },
+   {
+    "key": "katilbize:kuveyt-turk",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T03:05",
+    "last_count": 22,
+    "median": 22.0,
+    "rate": 1.0,
+    "trend": [
+     22.0
+    ],
+    "kind": "ServerHtml"
+   },
+   {
+    "key": "oracle_hcm:bupa-acibadem-sigorta:CX_2001",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T03:05",
+    "last_count": 1,
+    "median": 1.0,
+    "rate": 1.0,
+    "trend": [
+     1.0
+    ],
+    "kind": "JsonApi"
+   },
+   {
+    "key": "workday:citi:2",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T03:05",
+    "last_count": 2,
+    "median": 2.0,
+    "rate": 1.0,
+    "trend": [
+     2.0
+    ],
+    "kind": "JsonApi"
+   },
+   {
+    "key": "workday:ing:ICSGBLCOR",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T03:05",
+    "last_count": 24,
+    "median": 24.0,
+    "rate": 1.0,
+    "trend": [
+     24.0
+    ],
+    "kind": "JsonApi"
+   },
+   {
+    "key": "hrpeak:roketsan",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T05:41",
+    "last_count": 19,
+    "median": 19.0,
+    "rate": 1.0,
+    "trend": [
+     19.0
+    ],
+    "kind": "ServerHtml"
+   },
+   {
+    "key": "lever:dream-games",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T05:41",
+    "last_count": 17,
+    "median": 17.0,
+    "rate": 1.0,
+    "trend": [
+     17.0
+    ],
+    "kind": "JsonApi"
+   },
+   {
+    "key": "lever:iyzico",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T05:41",
+    "last_count": 1,
+    "median": 1.0,
+    "rate": 1.0,
+    "trend": [
+     1.0
+    ],
+    "kind": "JsonApi"
+   },
+   {
+    "key": "lever:midas",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T05:41",
+    "last_count": 17,
+    "median": 17.0,
+    "rate": 1.0,
+    "trend": [
+     17.0
+    ],
+    "kind": "JsonApi"
+   },
+   {
+    "key": "phenom:allianz-turkiye",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T04:51",
+    "last_count": 15,
+    "median": 15.0,
+    "rate": 1.0,
+    "trend": [
+     15.0
+    ],
+    "kind": "JsonApi"
+   },
+   {
+    "key": "server_html:turkiye-is-bankasi",
+    "active": true,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "2026-11-28T03:05",
+    "last_count": 2,
+    "median": 2.0,
+    "rate": 1.0,
+    "trend": [
+     2.0
+    ],
+    "kind": "ServerHtml"
+   },
+   {
+    "key": "icims:axa-hayat-ve-emeklilik",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "JsonApi"
+   },
+   {
+    "key": "akbank:akbank",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "JsonApi"
+   },
+   {
+    "key": "hrpeak:dunya-katilim",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "ServerHtml"
+   },
+   {
+    "key": "playwright_softtech:softtech",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "Playwright"
+   },
+   {
+    "key": "sf_sitemap:allianz-sigorta",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "SfSitemap"
+   },
+   {
+    "key": "sf_sitemap:allianz-yasam-ve-emeklilik",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "SfSitemap"
+   },
+   {
+    "key": "jsonld:bupa-acibadem-sigorta:candidate-experience",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "JsonLd"
+   },
+   {
+    "key": "jsonld:ing-turkiye:radancy",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "JsonLd"
+   },
+   {
+    "key": "jsonld:metlife-emeklilik-ve-hayat",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "JsonLd"
+   },
+   {
+    "key": "jsonld:qnb",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "JsonLd"
+   },
+   {
+    "key": "pagehash:bddk",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "PageHash"
+   },
+   {
+    "key": "pagehash:halkbank",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "PageHash"
+   },
+   {
+    "key": "pagehash:vakifbank",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "PageHash"
+   },
+   {
+    "key": "pagehash:ziraat-bankasi",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "PageHash"
+   },
+   {
+    "key": "pagehash:ziraat-katilim",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "PageHash"
+   },
+   {
+    "key": "playwright_colendi:colendi",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "Playwright"
+   },
+   {
+    "key": "rss:hsbc-turkiye",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "Rss"
+   },
+   {
+    "key": "server_html:bnp-paribas-cardif",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "ServerHtml"
+   },
+   {
+    "key": "server_html:katilim-emeklilik",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "ServerHtml"
+   },
+   {
+    "key": "server_html:teb",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "ServerHtml"
+   },
+   {
+    "key": "server_html:yapi-kredi-teknoloji",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "ServerHtml"
+   },
+   {
+    "key": "sf_sitemap:mapfre-sigorta",
+    "active": false,
+    "circuit": "closed",
+    "failures": 0,
+    "last_success": "",
+    "last_count": null,
+    "median": null,
+    "rate": null,
+    "trend": [],
+    "kind": "SfSitemap"
+   }
+  ],
+  "last_ok": {
+   "id": 17,
+   "finished": "2026-11-28T05:42",
+   "new": 19,
+   "updated": 0,
+   "closed": 0,
+   "errors": 0
+  },
+  "runs": [
+   {
+    "id": 17,
+    "started": "2026-11-28T05:41",
+    "seconds": 66,
+    "status": "ok",
+    "trigger": "cli",
+    "failed": 0,
+    "total": 1,
+    "fetched": 19,
+    "new": 19,
+    "updated": 0,
+    "closed": 0,
+    "errors": 0
+   },
+   {
+    "id": 16,
+    "started": "2026-11-28T05:41",
+    "seconds": 3,
+    "status": "ok",
+    "trigger": "cli",
+    "failed": 0,
+    "total": 1,
+    "fetched": 1,
+    "new": 1,
+    "updated": 0,
+    "closed": 0,
+    "errors": 0
+   },
+   {
+    "id": 15,
+    "started": "2026-11-28T05:41",
+    "seconds": 4,
+    "status": "ok",
+    "trigger": "cli",
+    "failed": 0,
+    "total": 1,
+    "fetched": 17,
+    "new": 16,
+    "updated": 0,
+    "closed": 0,
+    "errors": 0
+   },
+   {
+    "id": 14,
+    "started": "2026-11-28T05:41",
+    "seconds": 3,
+    "status": "ok",
+    "trigger": "cli",
+    "failed": 0,
+    "total": 1,
+    "fetched": 17,
+    "new": 10,
+    "updated": 0,
+    "closed": 0,
+    "errors": 0
+   },
+   {
+    "id": 13,
+    "started": "2026-11-28T05:29",
+    "seconds": 622,
+    "status": "ok",
+    "trigger": "cli",
+    "failed": 0,
+    "total": 1,
+    "fetched": 58,
+    "new": 58,
+    "updated": 0,
+    "closed": 0,
+    "errors": 0
+   },
+   {
+    "id": 12,
+    "started": "2026-11-28T04:51",
+    "seconds": 34,
+    "status": "ok",
+    "trigger": "cli",
+    "failed": 0,
+    "total": 1,
+    "fetched": 15,
+    "new": 15,
+    "updated": 0,
+    "closed": 0,
+    "errors": 0
+   },
+   {
+    "id": 11,
+    "started": "2026-11-28T04:48",
+    "seconds": 149,
+    "status": "ok",
+    "trigger": "cli",
+    "failed": 0,
+    "total": 1,
+    "fetched": 18,
+    "new": 0,
+    "updated": 2,
+    "closed": 0,
+    "errors": 0
+   },
+   {
+    "id": 10,
+    "started": "2026-11-28T04:41",
+    "seconds": 63,
+    "status": "ok",
+    "trigger": "cli",
+    "failed": 0,
+    "total": 1,
+    "fetched": 18,
+    "new": 0,
+    "updated": 1,
+    "closed": 0,
+    "errors": 0
+   },
+   {
+    "id": 9,
+    "started": "2026-11-28T03:15",
+    "seconds": 14,
+    "status": "ok",
+    "trigger": "cli",
+    "failed": 0,
+    "total": 1,
+    "fetched": 0,
+    "new": 0,
+    "updated": 0,
+    "closed": 0,
+    "errors": 0
+   },
+   {
+    "id": 8,
+    "started": "2026-11-28T03:02",
+    "seconds": 312,
+    "status": "ok",
+    "trigger": "cli",
+    "failed": 1,
+    "total": 18,
+    "fetched": 121,
+    "new": 1,
+    "updated": 3,
+    "closed": 0,
+    "errors": 1
+   }
+  ],
+  "model": {
+   "open": 240,
+   "software": 135,
+   "unsure": 7,
+   "methods": {
+    "rule": 240
+   }
+  }
+ },
+ "reports": {
+  "days": 90,
+  "companies": [
+   {
+    "Şirket": "ING Türkiye",
+    "Aktif": 24,
+    "Dönemde yeni": 24,
+    "Dönemde kapanan": 0,
+    "Yazılım": 20,
+    "BT-yakın": 4,
+    "Medyan ömür (gün)": null
+   },
+   {
+    "Şirket": "Dream Games",
+    "Aktif": 10,
+    "Dönemde yeni": 10,
+    "Dönemde kapanan": 0,
+    "Yazılım": 7,
+    "BT-yakın": 3,
+    "Medyan ömür (gün)": null
+   },
+   {
+    "Şirket": "Midas",
+    "Aktif": 10,
+    "Dönemde yeni": 10,
+    "Dönemde kapanan": 0,
+    "Yazılım": 8,
+    "BT-yakın": 2,
+    "Medyan ömür (gün)": null
+   },
+   {
+    "Şirket": "IBTech (QNB)",
+    "Aktif": 5,
+    "Dönemde yeni": 5,
+    "Dönemde kapanan": 0,
+    "Yazılım": 4,
+    "BT-yakın": 1,
+    "Medyan ömür (gün)": null
+   },
+   {
+    "Şirket": "Garanti BBVA Teknoloji",
+    "Aktif": 3,
+    "Dönemde yeni": 3,
+    "Dönemde kapanan": 0,
+    "Yazılım": 2,
+    "BT-yakın": 1,
+    "Medyan ömür (gün)": null
+   },
+   {
+    "Şirket": "Architecht (Kuveyt Türk)",
+    "Aktif": 2,
+    "Dönemde yeni": 2,
+    "Dönemde kapanan": 0,
+    "Yazılım": 1,
+    "BT-yakın": 1,
+    "Medyan ömür (gün)": null
+   },
+   {
+    "Şirket": "AWP Servis Hizmetleri A.S.",
+    "Aktif": 1,
+    "Dönemde yeni": 1,
+    "Dönemde kapanan": 0,
+    "Yazılım": 0,
+    "BT-yakın": 1,
+    "Medyan ömür (gün)": null
+   },
+   {
+    "Şirket": "Citi Türkiye",
+    "Aktif": 1,
+    "Dönemde yeni": 1,
+    "Dönemde kapanan": 0,
+    "Yazılım": 0,
+    "BT-yakın": 1,
+    "Medyan ömür (gün)": null
+   },
+   {
+    "Şirket": "Garanti BBVA",
+    "Aktif": 1,
+    "Dönemde yeni": 1,
+    "Dönemde kapanan": 0,
+    "Yazılım": 1,
+    "BT-yakın": 0,
+    "Medyan ömür (gün)": null
+   }
+  ],
+  "tech": [
+   {
+    "Teknoloji": "Python",
+    "Bu dönem": 17,
+    "Önceki dönem": 0,
+    "Fark": 17
+   },
+   {
+    "Teknoloji": "SQL",
+    "Bu dönem": 14,
+    "Önceki dönem": 0,
+    "Fark": 14
+   },
+   {
+    "Teknoloji": "CI/CD",
+    "Bu dönem": 12,
+    "Önceki dönem": 0,
+    "Fark": 12
+   },
+   {
+    "Teknoloji": "Kubernetes",
+    "Bu dönem": 10,
+    "Önceki dönem": 0,
+    "Fark": 10
+   },
+   {
+    "Teknoloji": "REST API",
+    "Bu dönem": 10,
+    "Önceki dönem": 0,
+    "Fark": 10
+   },
+   {
+    "Teknoloji": "Microservices",
+    "Bu dönem": 9,
+    "Önceki dönem": 0,
+    "Fark": 9
+   },
+   {
+    "Teknoloji": "Azure",
+    "Bu dönem": 8,
+    "Önceki dönem": 0,
+    "Fark": 8
+   },
+   {
+    "Teknoloji": "Java",
+    "Bu dönem": 8,
+    "Önceki dönem": 0,
+    "Fark": 8
+   },
+   {
+    "Teknoloji": "LLM",
+    "Bu dönem": 8,
+    "Önceki dönem": 0,
+    "Fark": 8
+   },
+   {
+    "Teknoloji": "ML",
+    "Bu dönem": 8,
+    "Önceki dönem": 0,
+    "Fark": 8
+   },
+   {
+    "Teknoloji": "Docker",
+    "Bu dönem": 7,
+    "Önceki dönem": 0,
+    "Fark": 7
+   },
+   {
+    "Teknoloji": "Git",
+    "Bu dönem": 7,
+    "Önceki dönem": 0,
+    "Fark": 7
+   },
+   {
+    "Teknoloji": "Kafka",
+    "Bu dönem": 5,
+    "Önceki dönem": 0,
+    "Fark": 5
+   },
+   {
+    "Teknoloji": "Clean Architecture",
+    "Bu dönem": 3,
+    "Önceki dönem": 0,
+    "Fark": 3
+   },
+   {
+    "Teknoloji": "Go",
+    "Bu dönem": 3,
+    "Önceki dönem": 0,
+    "Fark": 3
+   },
+   {
+    "Teknoloji": "Oracle",
+    "Bu dönem": 3,
+    "Önceki dönem": 0,
+    "Fark": 3
+   },
+   {
+    "Teknoloji": "Terraform",
+    "Bu dönem": 3,
+    "Önceki dönem": 0,
+    "Fark": 3
+   },
+   {
+    "Teknoloji": "Elasticsearch",
+    "Bu dönem": 2,
+    "Önceki dönem": 0,
+    "Fark": 2
+   },
+   {
+    "Teknoloji": "GCP",
+    "Bu dönem": 2,
+    "Önceki dönem": 0,
+    "Fark": 2
+   },
+   {
+    "Teknoloji": "Kotlin",
+    "Bu dönem": 2,
+    "Önceki dönem": 0,
+    "Fark": 2
+   },
+   {
+    "Teknoloji": "Power BI",
+    "Bu dönem": 2,
+    "Önceki dönem": 0,
+    "Fark": 2
+   },
+   {
+    "Teknoloji": "SAP",
+    "Bu dönem": 2,
+    "Önceki dönem": 0,
+    "Fark": 2
+   },
+   {
+    "Teknoloji": "Selenium",
+    "Bu dönem": 2,
+    "Önceki dönem": 0,
+    "Fark": 2
+   },
+   {
+    "Teknoloji": ".NET",
+    "Bu dönem": 1,
+    "Önceki dönem": 0,
+    "Fark": 1
+   },
+   {
+    "Teknoloji": "AWS",
+    "Bu dönem": 1,
+    "Önceki dönem": 0,
+    "Fark": 1
+   }
+  ],
+  "lifetime": [
+   {
+    "Kategori": "data_science_ml",
+    "Kapanan ilan": 0,
+    "Medyan ömür (gün)": null,
+    "En uzun ömür (gün)": null,
+    "Açık ilan": 11,
+    "Açık ilanların medyan yaşı (gün)": 66
+   },
+   {
+    "Kategori": "developer_general",
+    "Kapanan ilan": 0,
+    "Medyan ömür (gün)": null,
+    "En uzun ömür (gün)": null,
+    "Açık ilan": 7,
+    "Açık ilanların medyan yaşı (gün)": 20
+   },
+   {
+    "Kategori": "sysadmin_network",
+    "Kapanan ilan": 0,
+    "Medyan ömür (gün)": null,
+    "En uzun ömür (gün)": null,
+    "Açık ilan": 5,
+    "Açık ilanların medyan yaşı (gün)": 17
+   },
+   {
+    "Kategori": "ba_it",
+    "Kapanan ilan": 0,
+    "Medyan ömür (gün)": null,
+    "En uzun ömür (gün)": null,
+    "Açık ilan": 5,
+    "Açık ilanların medyan yaşı (gün)": 40
+   },
+   {
+    "Kategori": "backend",
+    "Kapanan ilan": 0,
+    "Medyan ömür (gün)": null,
+    "En uzun ömür (gün)": null,
+    "Açık ilan": 5,
+    "Açık ilanların medyan yaşı (gün)": 4
+   },
+   {
+    "Kategori": "devops_sre",
+    "Kapanan ilan": 0,
+    "Medyan ömür (gün)": null,
+    "En uzun ömür (gün)": null,
+    "Açık ilan": 5,
+    "Açık ilanların medyan yaşı (gün)": 76
+   },
+   {
+    "Kategori": "architect_techlead",
+    "Kapanan ilan": 0,
+    "Medyan ömür (gün)": null,
+    "En uzun ömür (gün)": null,
+    "Açık ilan": 3,
+    "Açık ilanların medyan yaşı (gün)": 5
+   },
+   {
+    "Kategori": "security",
+    "Kapanan ilan": 0,
+    "Medyan ömür (gün)": null,
+    "En uzun ömür (gün)": null,
+    "Açık ilan": 3,
+    "Açık ilanların medyan yaşı (gün)": 66
+   },
+   {
+    "Kategori": "young_talent",
+    "Kapanan ilan": 0,
+    "Medyan ömür (gün)": null,
+    "En uzun ömür (gün)": null,
+    "Açık ilan": 3,
+    "Açık ilanların medyan yaşı (gün)": 27
+   },
+   {
+    "Kategori": "product_technical",
+    "Kapanan ilan": 0,
+    "Medyan ömür (gün)": null,
+    "En uzun ömür (gün)": null,
+    "Açık ilan": 3,
+    "Açık ilanların medyan yaşı (gün)": 1721
+   },
+   {
+    "Kategori": "qa",
+    "Kapanan ilan": 0,
+    "Medyan ömür (gün)": null,
+    "En uzun ömür (gün)": null,
+    "Açık ilan": 2,
+    "Açık ilanların medyan yaşı (gün)": 213.5
+   },
+   {
+    "Kategori": "dba",
+    "Kapanan ilan": 0,
+    "Medyan ömür (gün)": null,
+    "En uzun ömür (gün)": null,
+    "Açık ilan": 1,
+    "Açık ilanların medyan yaşı (gün)": 412
+   },
+   {
+    "Kategori": "erp_bi_rpa",
+    "Kapanan ilan": 0,
+    "Medyan ömür (gün)": null,
+    "En uzun ömür (gün)": null,
+    "Açık ilan": 1,
+    "Açık ilanların medyan yaşı (gün)": 313
+   },
+   {
+    "Kategori": "agile",
+    "Kapanan ilan": 0,
+    "Medyan ömür (gün)": null,
+    "En uzun ömür (gün)": null,
+    "Açık ilan": 1,
+    "Açık ilanların medyan yaşı (gün)": 4
+   },
+   {
+    "Kategori": "management",
+    "Kapanan ilan": 0,
+    "Medyan ömür (gün)": null,
+    "En uzun ömür (gün)": null,
+    "Açık ilan": 1,
+    "Açık ilanların medyan yaşı (gün)": 37
+   },
+   {
+    "Kategori": "frontend",
+    "Kapanan ilan": 0,
+    "Medyan ömür (gün)": null,
+    "En uzun ömür (gün)": null,
+    "Açık ilan": 1,
+    "Açık ilanların medyan yaşı (gün)": 307
+   }
+  ],
+  "distribution": [
+   {
+    "Kategori": "developer_general",
+    "Kıdem": "mid",
+    "İlan": 5
+   },
+   {
+    "Kategori": "data_science_ml",
+    "Kıdem": "senior",
+    "İlan": 4
+   },
+   {
+    "Kategori": "devops_sre",
+    "Kıdem": "mid",
+    "İlan": 4
+   },
+   {
+    "Kategori": "architect_techlead",
+    "Kıdem": "lead",
+    "İlan": 3
+   },
+   {
+    "Kategori": "ba_it",
+    "Kıdem": "mid",
+    "İlan": 3
+   },
+   {
+    "Kategori": "backend",
+    "Kıdem": "mid",
+    "İlan": 3
+   },
+   {
+    "Kategori": "data_science_ml",
+    "Kıdem": "mid",
+    "İlan": 3
+   },
+   {
+    "Kategori": "sysadmin_network",
+    "Kıdem": "mid",
+    "İlan": 3
+   },
+   {
+    "Kategori": "ba_it",
+    "Kıdem": "unknown",
+    "İlan": 2
+   },
+   {
+    "Kategori": "data_science_ml",
+    "Kıdem": "lead",
+    "İlan": 2
+   },
+   {
+    "Kategori": "developer_general",
+    "Kıdem": "senior",
+    "İlan": 2
+   },
+   {
+    "Kategori": "product_technical",
+    "Kıdem": "junior",
+    "İlan": 2
+   },
+   {
+    "Kategori": "qa",
+    "Kıdem": "senior",
+    "İlan": 2
+   },
+   {
+    "Kategori": "security",
+    "Kıdem": "mid",
+    "İlan": 2
+   },
+   {
+    "Kategori": "young_talent",
+    "Kıdem": "junior",
+    "İlan": 2
+   },
+   {
+    "Kategori": "agile",
+    "Kıdem": "unknown",
+    "İlan": 1
+   },
+   {
+    "Kategori": "backend",
+    "Kıdem": "lead",
+    "İlan": 1
+   },
+   {
+    "Kategori": "backend",
+    "Kıdem": "management",
+    "İlan": 1
+   },
+   {
+    "Kategori": "data_science_ml",
+    "Kıdem": "intern",
+    "İlan": 1
+   },
+   {
+    "Kategori": "data_science_ml",
+    "Kıdem": "unknown",
+    "İlan": 1
+   },
+   {
+    "Kategori": "dba",
+    "Kıdem": "management",
+    "İlan": 1
+   },
+   {
+    "Kategori": "devops_sre",
+    "Kıdem": "senior",
+    "İlan": 1
+   },
+   {
+    "Kategori": "erp_bi_rpa",
+    "Kıdem": "senior",
+    "İlan": 1
+   },
+   {
+    "Kategori": "frontend",
+    "Kıdem": "mid",
+    "İlan": 1
+   },
+   {
+    "Kategori": "management",
+    "Kıdem": "management",
+    "İlan": 1
+   },
+   {
+    "Kategori": "product_technical",
+    "Kıdem": "mid",
+    "İlan": 1
+   },
+   {
+    "Kategori": "security",
+    "Kıdem": "unknown",
+    "İlan": 1
+   },
+   {
+    "Kategori": "sysadmin_network",
+    "Kıdem": "management",
+    "İlan": 1
+   },
+   {
+    "Kategori": "sysadmin_network",
+    "Kıdem": "senior",
+    "İlan": 1
+   },
+   {
+    "Kategori": "young_talent",
+    "Kıdem": "intern",
+    "İlan": 1
+   }
+  ]
+ },
+ "review": [
+  {
+   "id": 210,
+   "title": "New Grad - Product",
+   "company": "Midas",
+   "city": "İstanbul",
+   "url": "https://jobs.lever.co/getmidas/bf57eb95-8942-47c7-aeb6-8ef2664a4308",
+   "ring": "BT-yakın",
+   "category": "product_technical",
+   "seniority": "junior",
+   "confidence": 0.55,
+   "method": "rule",
+   "keywords": [
+    "desc:roadmap",
+    "desc:user experience"
+   ]
+  },
+  {
+   "id": 212,
+   "title": "Product Specialist",
+   "company": "Midas",
+   "city": "İstanbul",
+   "url": "https://jobs.lever.co/getmidas/0cc957ea-ceef-4609-88b1-024e301279fc",
+   "ring": "Yazılım",
+   "category": "data_science_ml",
+   "seniority": "mid",
+   "confidence": 0.55,
+   "method": "rule",
+   "keywords": [
+    "desc:python",
+    "desc:data analysis"
+   ]
+  },
+  {
+   "id": 214,
+   "title": "Senior Blockchain Engineer",
+   "company": "Midas",
+   "city": "Turkey",
+   "url": "https://jobs.lever.co/getmidas/0f746779-a756-49b0-94f4-d1c5232ee94c",
+   "ring": "Yazılım",
+   "category": "devops_sre",
+   "seniority": "senior",
+   "confidence": 0.55,
+   "method": "rule",
+   "keywords": [
+    "desc:observability",
+    "desc:pipeline"
+   ]
+  },
+  {
+   "id": 200,
+   "title": "Product Specialist (New Grad)",
+   "company": "Dream Games",
+   "city": "Istanbul",
+   "url": "https://jobs.lever.co/dreamgames/dc798d6d-34a8-4784-aea7-e4c3c69d20bd",
+   "ring": "BT-yakın",
+   "category": "product_technical",
+   "seniority": "junior",
+   "confidence": 0.55,
+   "method": "rule",
+   "keywords": [
+    "desc:roadmap",
+    "desc:a b test"
+   ]
+  },
+  {
+   "id": 199,
+   "title": "Product Specialist",
+   "company": "Dream Games",
+   "city": "Istanbul",
+   "url": "https://jobs.lever.co/dreamgames/42816904-a6cf-4cde-a5bd-89e755cf95f2",
+   "ring": "BT-yakın",
+   "category": "product_technical",
+   "seniority": "mid",
+   "confidence": 0.55,
+   "method": "rule",
+   "keywords": [
+    "desc:roadmap",
+    "desc:a b test"
+   ]
+  },
+  {
+   "id": 131,
+   "title": "Protection & Resilience and OHS Local Officer - Turkey",
+   "company": "AWP Servis Hizmetleri A.S.",
+   "city": "Altunizade",
+   "url": "https://careers.allianz.com/global/en/job/102134",
+   "ring": "BT-yakın",
+   "category": "agile",
+   "seniority": "unknown",
+   "confidence": 0.55,
+   "method": "rule",
+   "keywords": [
+    "desc:safe",
+    "desc:stakeholder"
+   ]
+  },
+  {
+   "id": 68,
+   "title": "Operasyon Destek Yetkilisi - Engel Raporlu (Arc25-2 ENG)",
+   "company": "Architecht (Kuveyt Türk)",
+   "city": "Pendik / İstanbul",
+   "url": "https://join.architecht.com/emsmagxbwnkty2zv52gnygw5x3.job",
+   "ring": "Yazılım",
+   "category": "erp_bi_rpa",
+   "seniority": "senior",
+   "confidence": 0.55,
+   "method": "rule",
+   "keywords": [
+    "desc:power automate",
+    "desc:sharepoint"
+   ]
+  },
+  {
+   "id": 62,
+   "title": "Internal Controller - 1. Seviye Operasyonel Risk ve Kontrol",
+   "company": "Garanti BBVA Teknoloji",
+   "city": "",
+   "url": "https://kariyer.garantibbva.com.tr/ilan/R00000007596/0000007513/internal-controller---1-seviye-operasyonel-risk-ve-kontrol",
+   "ring": "Yazılım",
+   "category": "data_science_ml",
+   "seniority": "intern",
+   "confidence": 0.55,
+   "method": "rule",
+   "keywords": [
+    "desc:python",
+    "desc:veri analizi",
+    "neg_title:internal control",
+    "hint"
+   ]
+  },
+  {
+   "id": 32,
+   "title": "Blockchain Compliance Specialist",
+   "company": "ING Türkiye",
+   "city": "Istanbul (VADI ISTANBUL PARK)",
+   "url": "https://ing.wd3.myworkdayjobs.com/ICSGBLCOR/job/Istanbul-VADI-ISTANBUL-PARK/Digital-Assets-Compliance-Engineer_REQ-10120013",
+   "ring": "BT-yakın",
+   "category": "sysadmin_network",
+   "seniority": "mid",
+   "confidence": 0.55,
+   "method": "rule",
+   "keywords": [
+    "desc:network",
+    "desc:monitoring",
+    "neg_title:compliance",
+    "hint"
+   ]
+  }
+ ]
+}
