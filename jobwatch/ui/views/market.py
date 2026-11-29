@@ -62,18 +62,18 @@ def page_market() -> None:
             st.dataframe(
                 [{"Teknoloji": t.tag, "İlan": t.count, "Oran": f"%{t.pct:g}",
                   "Önceki dönem": f"{t.prev_count} (%{t.prev_pct:g})"} for t in s.tags],
-                hide_index=True, use_container_width=True)
+                hide_index=True, width="stretch")
         else:
             st.caption("Etiket bulunamadı.")
         st.subheader("Kıdem")
         st.dataframe([{"Kıdem": SENIORITY_LABEL.get(k, k), "İlan": n, "Oran": _pct(n, s.count)}
-                      for k, n in s.seniority], hide_index=True, use_container_width=True)
+                      for k, n in s.seniority], hide_index=True, width="stretch")
     with right:
         st.subheader("En sık başlıklar")
-        st.dataframe([{"Başlık": t, "İlan": n} for t, n in s.titles], hide_index=True, use_container_width=True)
+        st.dataframe([{"Başlık": t, "İlan": n} for t, n in s.titles], hide_index=True, width="stretch")
         st.subheader("Şehir")
         st.dataframe([{"Şehir": c.title(), "İlan": n, "Oran": _pct(n, s.count)} for c, n in s.cities],
-                     hide_index=True, use_container_width=True)
+                     hide_index=True, width="stretch")
         st.subheader("Çalışma şekli")
         st.dataframe([{"Şekil": WORKPLACE_LABEL[k], "İlan": n, "Oran": _pct(n, s.count)}
-                      for k, n in s.workplace.items()], hide_index=True, use_container_width=True)
+                      for k, n in s.workplace.items()], hide_index=True, width="stretch")
