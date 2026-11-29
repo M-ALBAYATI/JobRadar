@@ -11,6 +11,7 @@ from jobwatch.ui.views.companies import page_companies
 from jobwatch.ui.views.detail import page_detail
 from jobwatch.ui.views.exams import page_exams
 from jobwatch.ui.views.listings import init_filters, page_all, page_today
+from jobwatch.ui.views.market import page_market
 from jobwatch.ui.views.profile import page_profile
 from jobwatch.ui.views.reports import page_reports
 from jobwatch.ui.views.review import page_review
@@ -39,6 +40,7 @@ st.navigation(
             st.Page(page_review, title="Gözden geçir", url_path="gozden-gecir", icon=":material/rule:"),
             st.Page(page_companies, title="Şirketler", url_path="sirketler", icon=":material/apartment:"),
             st.Page(page_saved, title="Kaydedilmiş aramalar", url_path="aramalar", icon=":material/bookmark:"),
+            st.Page(page_market, title="Piyasa analizi", url_path="piyasa-analizi", icon=":material/query_stats:"),
         ],
         "Sistem": [
             st.Page(page_reports, title="Raporlar", url_path="raporlar", icon=":material/insights:"),
