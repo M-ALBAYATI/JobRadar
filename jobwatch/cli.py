@@ -305,6 +305,40 @@ def report(
         send_summary(subject, html)
 
 
+@app.command("export-site")
+def export_site() -> None:
+    """Herkese açık canlı ilan sitesini docs/ilanlar/ klasörüne yazar (index.html + listings.json)."""
+    from jobwatch.db.engine import get_engine
+    from jobwatch.live_site import SITE_DIR
+    from jobwatch.live_site import export_site as write_site
+
+    with Session(get_engine()) as session:
+        count = write_site(session, SITE_DIR, get_settings().site_include_boards)
+    typer.echo(f"{count} ilan yazıldı: {SITE_DIR}")
+
+
+@app.command("publish-site")
+def publish_site() -> None:
+    """export-site'ı çalıştırır, yalnız docs/ilanlar/ klasörünü commit'leyip push eder."""
+    import subprocess
+
+    export_site()
+    ahead = subprocess.run(["git", "rev-list", "--count", "@{u}..HEAD"], cwd=PROJECT_ROOT, check=True,
+                           capture_output=True, text=True).stdout.strip()
+    subprocess.run(["git", "add", "docs/ilanlar"], cwd=PROJECT_ROOT, check=True)
+    diff = subprocess.run(["git", "diff", "--cached", "--quiet", "--", "docs/ilanlar"], cwd=PROJECT_ROOT, check=False)
+    if diff.returncode == 0:
+        typer.echo("İlanlarda değişiklik yok")
+        return
+    subprocess.run(["git", "commit", "-m", "Site - İlanlar güncellendi", "--", "docs/ilanlar"], cwd=PROJECT_ROOT,
+                   check=True)
+    # Push dalın tamamını gönderir; henüz gönderilmemiş başka commit'ler varsa onlar da istemeden yayımlanmasın.
+    if ahead != "0":
+        typer.echo(f"Push edilmedi: master'da gönderilmemiş {ahead} başka commit var")
+        raise typer.Exit(1)
+    subprocess.run(["git", "push"], cwd=PROJECT_ROOT, check=True)
+
+
 @app.command()
 def backup() -> None:
     """VACUUM INTO backups/jobwatch-YYYYMMDD.db (en fazla 14 kopya)."""

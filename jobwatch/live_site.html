@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobRadar — Canlı ilanlar</title>
+<link rel="icon" type="image/svg+xml" href="../jobradar-icon.svg">
+<meta name="description" content="JobRadar canlı ilanlar: Türkiye'deki banka, sigorta ve teknoloji şirketlerinin kendi kariyer sitelerinde yayımladığı güncel yazılım ilanları.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=block">
+<style>
+:root{--bg:#0F1220;--side:#141826;--card:#171B29;--field:#1C2131;--line:#252A3A;--line2:#2E3446;--mute:#8B90A0;--sub:#A6ABBA;
+  --text:#EDEEF3;--accent:#D946EF;--accent2:#F0ABFC;--blue:#60A5FA;--amber:#F59E0B}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--accent2)}
+.i{font-family:'Material Symbols Rounded';font-size:16px;line-height:1;vertical-align:-3px;margin-right:4px;color:var(--mute);
+  font-weight:400;font-style:normal;letter-spacing:normal;text-transform:none;white-space:nowrap;display:inline-block}
+.app{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);border-right:1px solid #1F2433;padding:18px 16px 28px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.logo{display:block;padding:2px 2px 14px;margin-bottom:14px;border-bottom:2px solid var(--accent)}
+.logo img{height:32px;display:block}
+.live{display:flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #262C3D;border-radius:10px;font-size:12px;
+  color:var(--sub);white-space:nowrap}
+.live b{margin-left:auto;color:var(--text);font-weight:600}
+.dot{flex:none;width:7px;height:7px;border-radius:50%;background:#22C55E;animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.45)}70%{box-shadow:0 0 0 6px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.search{position:relative;margin-top:12px}
+.search .i{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:18px}
+input[type=search],select{width:100%;height:38px;border:1px solid #2E3446;border-radius:10px;background:var(--field);color:var(--text);
+  font:inherit;padding:0 10px;outline:none;transition:border-color .15s,box-shadow .15s}
+input[type=search]{padding-left:34px}
+input[type=search]:hover,select:hover,input[type=search]:focus,select:focus{border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(217,70,239,.14),0 0 14px rgba(217,70,239,.25)}
+.fhead{display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px;min-height:22px}
+.fhead>span{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);padding-left:2px}
+.reset{border:0;background:none;color:#F87171;font:inherit;font-size:13px;cursor:pointer;padding:0;display:none}
+.reset.on{display:inline-flex;align-items:center}
+.reset .i{color:#F87171;font-size:15px}
+.check{display:flex;align-items:center;gap:9px;margin:6px 0;font-size:14px;cursor:pointer;user-select:none}
+.check input{width:17px;height:17px;accent-color:var(--accent);margin:0}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 4px}
+.days button{height:32px;border:1px solid #2E3446;border-radius:999px;background:transparent;color:var(--sub);font:inherit;font-size:13px;
+  cursor:pointer;transition:border-color .15s,box-shadow .15s,color .15s,background .15s}
+.days button:last-child{grid-column:1/-1}
+.days button:hover{border-color:var(--accent);color:#F5D0FE;box-shadow:0 0 0 1px rgba(217,70,239,.35),0 0 16px rgba(217,70,239,.45)}
+.days button.on{background:rgba(217,70,239,.16);border-color:rgba(217,70,239,.6);color:#fff;box-shadow:0 0 14px rgba(217,70,239,.45)}
+.field{margin-top:12px}
+.field label{display:block;font-size:13px;color:#E4E6EE;margin:0 0 5px 2px;font-weight:500}
+.links{margin-top:22px;padding-top:14px;border-top:1px solid #232838;display:grid;gap:4px}
+.links a{display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:9px;color:#E8EAF0;text-decoration:none;font-weight:500}
+.links a .i{font-size:19px;color:#B8BECC}
+.links a:hover{background:#1E2333;box-shadow:inset 0 0 0 1px rgba(217,70,239,.35)}
+.links a:hover .i{color:var(--accent2)}
+main{padding:26px 32px 48px;max-width:1500px;width:100%}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.h1{position:relative;padding-left:14px;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:0 4px 0 0}
+.h1::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:4px;border-radius:4px;background:var(--accent)}
+.k{border:1px solid #2A3042;border-radius:999px;padding:2px 11px;font-size:13px;color:var(--sub);white-space:nowrap;
+  transition:border-color .15s,box-shadow .15s}
+.k b{font-size:14px;margin-right:4px;color:var(--text);font-weight:600}
+.k.a b{color:var(--amber)}.k.b b{color:var(--blue)}.k.ai b{color:#67E8F9}.k.g b{color:var(--accent)}
+.k:hover{border-color:rgba(217,70,239,.7);box-shadow:0 0 14px rgba(217,70,239,.35)}
+.lead{color:var(--mute);margin:8px 0 18px;max-width:900px}
+.list{display:grid;gap:8px}
+.card{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) auto;gap:6px 18px;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px 14px 74px;
+  animation:in .3s ease backwards;transition:transform .2s ease}
+.card::after{content:"";position:absolute;inset:-1px;border-radius:14px;pointer-events:none;opacity:0;transition:opacity .2s ease;
+  box-shadow:0 0 0 1px rgba(217,70,239,.8),0 0 12px rgba(217,70,239,.35)}
+.card:hover{transform:translateY(-2px)}
+.card:hover::after{opacity:1}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+.top{display:flex;align-items:center;gap:10px;row-gap:4px;flex-wrap:wrap;min-height:22px;margin-bottom:3px}
+.logo-co{position:absolute;left:18px;top:16px;width:40px;height:40px;border-radius:11px;background:#232838;color:var(--sub);
+  font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
+.logo-co img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:11px}
+.co{font-size:13.5px;font-weight:600;color:var(--text)}
+.sec{font-size:12px;font-weight:500;color:#6E7385}
+.pill{font-size:11.5px;line-height:18px;padding:1px 8px;border-radius:6px;font-weight:500;white-space:nowrap}
+.pill.new{background:rgba(245,158,11,.12);color:#FBBF24;margin-left:4px}
+.pill.ai{background:rgba(34,211,238,.14);color:#67E8F9;box-shadow:0 0 10px rgba(34,211,238,.22)}
+.pill.cat{background:rgba(96,165,250,.10);color:#93C5FD}
+.pill.sen{background:rgba(255,255,255,.05);color:#C6C9D4}
+.pill.stack{background:rgba(217,70,239,.10);color:#F0ABFC}
+.title{display:block;font-size:16px;font-weight:600;line-height:1.35;letter-spacing:-.01em;color:#fff;text-decoration:none;
+  margin:1px 0 3px;transition:color .15s}
+.title:hover{color:var(--accent2)}
+.meta{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:12.5px;color:var(--mute)}
+.meta b{color:#CACDD8;font-weight:500}
+.meta .dim{color:#6E7385}
+.tech{display:flex;flex-wrap:wrap;gap:5px}
+.t{font-size:11.5px;line-height:18px;padding:0 7px;border-radius:6px;border:1px solid var(--line2);color:var(--sub)}
+.go{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:9px;color:#fff;font-weight:600;font-size:13px;
+  text-decoration:none;white-space:nowrap;background:linear-gradient(135deg,#D946EF,#A855F7);transition:filter .15s,box-shadow .15s}
+.go .i{color:#fff;font-size:16px;margin:0}
+.go:hover{filter:brightness(1.08);box-shadow:0 0 0 1px rgba(240,171,252,.6),0 0 22px rgba(217,70,239,.7)}
+.empty{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:rgba(96,165,250,.08);color:#BFDBFE}
+.more{margin:14px auto 0;display:block;border:0;background:none;color:var(--accent2);font:inherit;font-weight:500;cursor:pointer;padding:6px 10px;
+  border-radius:9px}
+.more:hover{background:rgba(255,255,255,.06)}
+.more[hidden]{display:none}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;max-width:900px}
+.ftoggle{display:none}
+@media (max-width:1100px){.card{grid-template-columns:minmax(0,1fr) auto}.card .tech{grid-column:1/-1;grid-row:2}}
+@media (max-width:860px){
+  .app{display:block}
+  aside{position:static;height:auto;border-right:0;border-bottom:1px solid #1F2433}
+  .ftoggle{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;height:38px;padding:0 12px;
+    border:1px solid #262C3D;border-radius:10px;background:transparent;color:var(--text);font:inherit;font-weight:500;cursor:pointer}
+  .ftoggle .i{margin:0;color:#B8BECC}
+  .filters{display:none}
+  .filters.open{display:block}
+  main{padding:20px 16px 40px}
+  .card{grid-template-columns:minmax(0,1fr);padding:14px 16px 14px 66px}
+  .card .tech{grid-column:auto;grid-row:auto}
+  .logo-co{left:14px;width:38px;height:38px}
+  .go{justify-self:start}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside>
+  <a class="logo" href="../" title="JobRadar proje tanıtımı"><img src="../jobradar-logo.svg" alt="JobRadar"></a>
+  <div class="live"><span class="dot"></span><span id="updated">Yükleniyor</span><b id="open-count"></b></div>
+  <div class="search"><span class="i">search</span><input type="search" id="q" placeholder="java, react, veri ambarı..." aria-label="Ara"></div>
+  <button class="ftoggle" id="ftoggle" aria-expanded="false">Filtreler<span class="i">tune</span></button>
+  <div class="filters" id="filters">
+   <div class="fhead"><span>Filtreler</span><button class="reset" id="reset"><span class="i">filter_alt_off</span>Filtreleri sıfırla</button></div>
+   <label class="check"><input type="checkbox" id="fullstack">Full stack'e uygun</label>
+   <label class="check"><input type="checkbox" id="ai">Yapay zeka</label>
+   <div class="days" id="days">
+    <button data-days="3">Son 3 gün</button><button data-days="7">Son 1 hafta</button><button data-days="10">Son 10 gün</button>
+    <button data-days="14">Son 2 hafta</button><button data-days="30">Son 1 ay</button>
+   </div>
+   <div class="field"><label for="city">Şehir</label><select id="city"></select></div>
+   <div class="field"><label for="sector">Sektör</label><select id="sector"></select></div>
+   <div class="field"><label for="category">Alan</label><select id="category"></select></div>
+   <div class="field"><label for="seniority">Kıdem</label><select id="seniority"></select></div>
+   <div class="field"><label for="tech">Teknoloji</label><select id="tech"></select></div>
+  </div>
+  <nav class="links">
+   <a href="../"><span class="i">info</span>Proje tanıtımı</a>
+   <a href="https://github.com/M-ALBAYATI/JobRadar"><span class="i">code</span>Kaynak kodu</a>
+  </nav>
+ </aside>
+ <main>
+  <div class="bar" id="kpis"><h1 class="h1">Canlı ilanlar</h1></div>
+  <p class="lead">Türkiye'deki banka, sigorta ve teknoloji şirketlerinin kendi kariyer sitelerinde ve başvuru platformlarında yayımladığı
+   güncel yazılım ilanları. JobRadar bunları tarayıp sınıflandırır; her ilan şirketin kendi sayfasına bağlanır.</p>
+  <div class="list" id="list"></div>
+  <button class="more" id="more" hidden></button>
+  <footer>Yalnız şirketlerin kendi kariyer sitelerinde ve başvuru platformlarında herkese açık yayımlanan ilanlar listelenir; ilan metni
+   gösterilmez, başvuru şirketin kendi sayfasından yapılır. Liste JobRadar'ın son taramasından üretilir.
+   · <a href="../">JobRadar</a> · Mübarek ALBAYATI</footer>
+ </main>
+</div>
+<script>
+const MONTHS = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+const PAGE_SIZE = 20;
+const $ = id => document.getElementById(id);
+let all = [];
+let days = null;
+let shown = PAGE_SIZE;
+
+function esc(text) {
+  return String(text).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+}
+
+function fold(text) {
+  return text.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i");
+}
+
+function toDate(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+
+function daysAgo(iso) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return Math.round((today - toDate(iso)) / 86400000);
+}
+
+function ago(iso) {
+  const n = daysAgo(iso);
+  if (n <= 0) return "bugün";
+  if (n === 1) return "dün";
+  if (n < 14) return n + " gün önce";
+  if (n < 60) return Math.floor(n / 7) + " hafta önce";
+  return Math.floor(n / 30) + " ay önce";
+}
+
+function fillSelect(id, values, all_label) {
+  const counts = {};
+  values.forEach(v => { if (v) counts[v] = (counts[v] || 0) + 1; });
+  const keys = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b, "tr"));
+  $(id).innerHTML = `<option value="">${all_label}</option>` + keys.map(k => `<option value="${esc(k)}">${esc(k)} (${counts[k]})</option>`).join("");
+}
+
+function card(job) {
+  const initials = (job.company.match(/[\p{L}\p{N}]+/gu) || []).slice(0, 2).map(w => w[0]).join("").toLocaleUpperCase("tr");
+  const logo = `<span class="logo-co">${esc(initials)}` +
+    (job.domain ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(job.domain)}&sz=64" alt="" loading="lazy">` : "") + "</span>";
+  let top = `<div class="top"><span class="co">${esc(job.company)}</span>`;
+  if (job.sector) top += `<span class="sec">${esc(job.sector)}</span>`;
+  if (job.new) top += `<span class="pill new">Yeni</span>`;
+  if (job.ai) top += `<span class="pill ai">Yapay zeka</span>`;
+  top += "</div>";
+  const place = [job.city === "Belirtilmemiş" ? "" : job.city, job.workplace].filter(Boolean).join(" · ") || "Yer belirtilmemiş";
+  const d = toDate(job.date);
+  const meta = `<div class="meta"><span><span class="i">location_on</span>${esc(place)}</span>` +
+    `<span><span class="i">event</span><b>${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}</b><span class="dim"> · ${ago(job.date)}</span></span></div>`;
+  const pills = [["cat", job.category], ["sen", job.seniority], ["stack", job.stack]].filter(p => p[1])
+    .map(p => `<span class="pill ${p[0]}">${esc(p[1])}</span>`).join("");
+  const chips = job.tech.slice(0, 8).map(t => `<span class="t">${esc(t)}</span>`).join("");
+  return `<article class="card">${logo}<div>${top}<a class="title" href="${esc(job.url)}" target="_blank" rel="noopener">${esc(job.title)}</a>${meta}</div>` +
+    `<div class="tech">${pills}${chips}</div>` +
+    `<a class="go" href="${esc(job.url)}" target="_blank" rel="noopener"><span class="i">open_in_new</span>İlana git</a></article>`;
+}
+
+function filtered() {
+  const q = fold($("q").value.trim());
+  return all.filter(job =>
+    (!q || job._text.includes(q)) &&
+    (!$("fullstack").checked || job.fullstack) &&
+    (!$("ai").checked || job.ai) &&
+    (!days || daysAgo(job.date) < days) &&
+    (!$("city").value || job.city === $("city").value) &&
+    (!$("sector").value || job.sector === $("sector").value) &&
+    (!$("category").value || job.category === $("category").value) &&
+    (!$("seniority").value || job.seniority === $("seniority").value) &&
+    (!$("tech").value || job.tech.includes($("tech").value)));
+}
+
+function render() {
+  const rows = filtered();
+  const kpis = [["ilan", rows.length, ""], ["yeni", rows.filter(j => j.new).length, "a"],
+    ["full stack'e uygun", rows.filter(j => j.fullstack).length, "b"], ["yapay zeka", rows.filter(j => j.ai).length, "ai"],
+    ["şirket", new Set(rows.map(j => j.company)).size, "g"]];
+  $("kpis").innerHTML = `<h1 class="h1">Canlı ilanlar</h1>` + kpis.map(k => `<span class="k ${k[2]}"><b>${k[1]}</b>${k[0]}</span>`).join("");
+  $("list").innerHTML = rows.length ? rows.slice(0, shown).map(card).join("") : `<div class="empty">Bu filtrelere uyan ilan yok.</div>`;
+  $("more").hidden = rows.length <= shown;
+  $("more").textContent = `Daha fazla göster (${rows.length - shown} ilan daha)`;
+  const active = ["q", "city", "sector", "category", "seniority", "tech"].filter(id => $(id).value).length +
+    ["fullstack", "ai"].filter(id => $(id).checked).length + (days ? 1 : 0);
+  $("reset").classList.toggle("on", active > 0);
+  $("reset").lastChild.textContent = active ? `Filtreleri sıfırla (${active})` : "Filtreleri sıfırla";
+  document.querySelectorAll(".logo-co img").forEach(img => { img.onerror = () => img.remove(); });
+}
+
+function update() {
+  shown = PAGE_SIZE;
+  render();
+}
+
+fetch("listings.json", {cache: "no-cache"}).then(r => r.json()).then(data => {
+  all = data.listings;
+  all.forEach(job => { job._text = fold(`${job.title} ${job.company} ${job.tech.join(" ")}`); });
+  const g = new Date(data.generated_at);
+  $("updated").textContent = `Son tarama ${g.getDate()} ${MONTHS[g.getMonth()]} ${String(g.getHours()).padStart(2, "0")}:${String(g.getMinutes()).padStart(2, "0")}`;
+  $("open-count").textContent = `${all.length} açık`;
+  fillSelect("city", all.map(j => j.city), "Tüm şehirler");
+  fillSelect("sector", all.map(j => j.sector), "Tüm sektörler");
+  fillSelect("category", all.map(j => j.category), "Tümü");
+  fillSelect("seniority", all.map(j => j.seniority), "Tümü");
+  fillSelect("tech", all.flatMap(j => j.tech), "Tümü");
+  render();
+}).catch(() => {
+  $("updated").textContent = "İlanlar yüklenemedi";
+});
+
+["q"].forEach(id => $(id).addEventListener("input", update));
+["fullstack", "ai", "city", "sector", "category", "seniority", "tech"].forEach(id => $(id).addEventListener("change", update));
+$("days").addEventListener("click", e => {
+  const button = e.target.closest("button");
+  if (!button) return;
+  days = days === Number(button.dataset.days) ? null : Number(button.dataset.days);
+  document.querySelectorAll("#days button").forEach(b => b.classList.toggle("on", Number(b.dataset.days) === days));
+  update();
+});
+$("reset").addEventListener("click", () => {
+  ["q", "city", "sector", "category", "seniority", "tech"].forEach(id => { $(id).value = ""; });
+  ["fullstack", "ai"].forEach(id => { $(id).checked = false; });
+  days = null;
+  document.querySelectorAll("#days button").forEach(b => b.classList.remove("on"));
+  update();
+});
+$("more").addEventListener("click", () => {
+  shown += PAGE_SIZE;
+  render();
+});
+$("ftoggle").addEventListener("click", () => {
+  const open = $("filters").classList.toggle("open");
+  $("ftoggle").setAttribute("aria-expanded", open);
+});
+</script>
+</body>
+</html>

@@ -40,6 +40,8 @@ class Settings(BaseSettings):
     dedup_window_days: int = 30
     health_max_age_hours: int = 26
     backup_keep: int = 14
+    # İlan sitelerinin kullanım koşulları nedeniyle herkese açık sitede varsayılan olarak yalnız şirket kaynakları var.
+    site_include_boards: bool = False
 
     @field_validator("db_path", "log_dir", "backup_dir", "kariyer_profile_dir", mode="after")
     @classmethod
