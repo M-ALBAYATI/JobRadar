@@ -1,0 +1,163 @@
+{
+  "guncelleme": "2026-11-28",
+  "not": "Sınavla kadroya / sözleşmeli kadroya alım yapan kurumların 2026 BT ilanları. Web taramasıyla (haber ve ilan siteleri, kurum duyuruları) elle derlendi; tarihleri resmi ilan metninden teyit edin.",
+  "ilanlar": [
+    {
+      "kurum": "TCMB (Merkez Bankası)",
+      "sektor": "Düzenleyici kurum",
+      "kadro": "Bilişim Uzman Yardımcısı",
+      "tur": "Kadrolu · yeni başlayan",
+      "kisi": 9,
+      "yer": "İstanbul",
+      "bt_ozel": true,
+      "basvuru": ["2026-10-15", "2026-11-16"],
+      "asamalar": [
+        ["Genel yetenek sınavı (test)", "2026-12-05", null],
+        ["Yazılı meslek sınavı (klasik)", "2026-12-06", null],
+        ["Çevrim içi kişilik envanteri", "2026-12-11", "2026-12-13"],
+        ["Komisyon mülakatı", "2026-12-15", "2026-12-25"]
+      ],
+      "sartlar": "1 Ocak 1991 ve sonrası doğum; bilgisayar, yazılım, elektrik-elektronik, endüstri, matematik, siber güvenlik ya da yapay zekâ mühendisliği mezunu; İngilizce belgesi (YDS ≥ 70 ya da TOEFL iBT ≥ 84, tek kaynak). Yazılı ortalaması 50 ve üzeri ilk 36 aday mülakata çağrılır.",
+      "dogrulama": "Haber ve ilan sitelerinde tutarlı; resmi ilan metni açılmadı",
+      "kaynaklar": [
+        ["TCMB İnsan Kaynakları", "https://insankaynaklari.tcmb.gov.tr/"],
+        ["Memurlar.Net", "https://ilan.memurlar.net/ilan/86490/merkez-bankasi-9-bilisim-uzman-yardimcisi-alacak.html"],
+        ["Banka Dünyası", "https://bankadunyasi.com/tcmb-bilisim-uzman-yardimcisi-alimi-2026/"]
+      ]
+    },
+    {
+      "kurum": "BDDK",
+      "sektor": "Düzenleyici kurum",
+      "kadro": "Bankacılık Uzman Yardımcısı (Bilişim-1/2/3/4)",
+      "tur": "Kadrolu · yeni başlayan · KPSS",
+      "kisi": 60,
+      "yer": "Ankara / İstanbul",
+      "bt_ozel": true,
+      "basvuru": ["2026-10-12", "2026-10-19"],
+      "asamalar": [
+        ["Yazılı sınav", "2026-11-07", null],
+        ["Sözlü sınav", null, null]
+      ],
+      "sartlar": "Toplam 135 kadronun 60'ı bilişim (20 / 20 / 8 / 12). Bilişim kadrolarında KPSS taban puanı 75. Sözlü aşamanın tarihi kaynaklarda yok.",
+      "dogrulama": "Haber sitelerinden; sözlü sınav tarihi bilinmiyor",
+      "kaynaklar": [
+        ["BDDK İnsan Kaynakları Duyuruları", "https://www.bddk.org.tr/Duyuru/Liste/41"],
+        ["Bilişim-3 alanı ilanı", "https://kamuilan.envai.tr/ilan/6aafdeabccf86afb25247699-5"],
+        ["Devlet Hane", "https://devlethane.com/personel-alimi/bddk-135-personel-alimi-yapacak-kpss-75-ve-80-puanla-uzman-yardimcisi-basvurulari-basliyor/11994"]
+      ]
+    },
+    {
+      "kurum": "BDDK",
+      "sektor": "Düzenleyici kurum",
+      "kadro": "Sözleşmeli Bilişim Personeli (Kıdemli Yazılım Geliştirme Uzmanı dahil)",
+      "tur": "Sözleşmeli · deneyimli",
+      "kisi": 15,
+      "yer": "Ankara / İstanbul",
+      "bt_ozel": true,
+      "basvuru": ["2026-10-19", "2026-11-02"],
+      "asamalar": [
+        ["Sözlü sınav", null, null]
+      ],
+      "sartlar": "6 pozisyonda 15 kişi; Kıdemli Yazılım Geliştirme Uzmanı 4 kişi, en az 5 yıl tecrübe. Başvuru e-Devlet / Kariyer Kapısı. Sözlü sınavda en az 70 puan.",
+      "dogrulama": "Banka Dünyası ve A Haber; sözlü sınav tarihi bilinmiyor",
+      "kaynaklar": [
+        ["Banka Dünyası", "https://bankadunyasi.com/bddk-sozlesmeli-bilisim-personeli-alimi-2026/"],
+        ["A Haber", "https://www.ahaber.com.tr/memurlar/2026/10/08/bddk-15-bilisim-personeli-alimi-basvuru-ve-sartlar"]
+      ]
+    },
+    {
+      "kurum": "VakıfBank",
+      "sektor": "Kamu bankası",
+      "kadro": "BT Müfettiş Yardımcısı · BT Kontrolör Yardımcısı",
+      "tur": "Kadrolu · yeni başlayan",
+      "kisi": null,
+      "yer": null,
+      "bt_ozel": true,
+      "basvuru": ["2026-10-16", "2026-11-03"],
+      "asamalar": [
+        ["Yazılı sınav", "2026-11-15", null],
+        ["Sonuç ve mülakat", null, null]
+      ],
+      "sartlar": "1 Ocak 1996 ve sonrası doğum (tek kaynak); sınav ücreti 1.000 TL. Sonuç ve mülakat tarihi kaynaklarda yok.",
+      "dogrulama": "Haber sitelerinden; kadro sayısı bulunamadı",
+      "kaynaklar": [
+        ["Milli Gazete", "https://www.milligazete.com.tr/vakifbank-kpss-sartsiz-personel-alimi-nasil-yapilir-kimler-basvurabilir-yas-siniri-kac-son-tarih-ne-zaman"]
+      ]
+    },
+    {
+      "kurum": "Ziraat Bankası",
+      "sektor": "Kamu bankası",
+      "kadro": "Uluslararası Bankacılık Okulu Uzman Yardımcısı",
+      "tur": "Kadrolu · yeni başlayan",
+      "kisi": null,
+      "yer": null,
+      "bt_ozel": false,
+      "basvuru": [null, null],
+      "asamalar": [
+        ["Yazılı sınav (İstanbul Üniversitesi)", "2026-10-24", null]
+      ],
+      "sartlar": "Sınav grupları arasında yazılım mühendisliği, bilgisayar ağları ve işletim sistemleri, bilgi güvenliği temelleri var. İlanın Ziraat Bankası'na mı Ziraat Katılım'a mı ait olduğu kesin değil.",
+      "dogrulama": "Ziraat Bankası sitesindeki 23.09.2026 tarihli PDF; açılmadı",
+      "kaynaklar": [
+        ["İlan PDF'i", "https://www.ziraatbank.com.tr/tr/Bankamiz-ZB/insan-kaynaklari/Documents/zb-uzman-yard%C4%B1mcisi-23092026.pdf"]
+      ]
+    },
+    {
+      "kurum": "Halkbank",
+      "sektor": "Kamu bankası",
+      "kadro": "Müfettiş / İç Kontrolör / Uzman Yardımcısı",
+      "tur": "Kadrolu · yeni başlayan",
+      "kisi": 320,
+      "yer": null,
+      "bt_ozel": false,
+      "basvuru": ["2026-03-24", "2026-04-12"],
+      "asamalar": [
+        ["Yazılı sınav", "2026-04-26", null]
+      ],
+      "sartlar": "Toplam 700 kişilik alımda 45 müfettiş, 25 iç kontrolör ve 250 uzman yardımcısı var (kalanı servis görevlisi). 2026'da BT'ye özel kadro olup olmadığı doğrulanmadı (2024'te BT müfettiş ve iç kontrolör yardımcısı vardı).",
+      "dogrulama": "Haber sitelerinden; Halkbank resmi PDF'i açılmadı",
+      "kaynaklar": [
+        ["Halkbank ilan PDF'i", "https://www.halkbank.com.tr/content/dam/corporate-website/tr/dokumanlar/bankamiz/duyurular/mufettis-yardimcisi-ic-kontrolor-yardimcisi-uzman-yardimcisi-2026.pdf"],
+        ["Memurlar.Net", "https://ilan.memurlar.net/ilan/84351/halk-bankasi-45-mufettis-yardimcisi-25-ic-kontrolor-yardimcisi-250-uzman-yardimcisi-ve-380-servis-gorevlisi-alacak.html"]
+      ]
+    },
+    {
+      "kurum": "SPK",
+      "sektor": "Düzenleyici kurum",
+      "kadro": "Sözleşmeli Bilişim Personeli (yazılım geliştirme uzmanları)",
+      "tur": "Sözleşmeli · deneyimli",
+      "kisi": 9,
+      "yer": "Ankara / İstanbul",
+      "bt_ozel": true,
+      "basvuru": [null, null],
+      "asamalar": [
+        ["Sonuç duyurusu", "2026-07-20", null]
+      ],
+      "sartlar": "Sözlü sınav sıralamasıyla alım; kişi sayısı kaynaklara göre 8 ya da 9. Başvuru tarihleri doğrulanmadı.",
+      "dogrulama": "SPK sitesindeki ilan ve 20.07.2026 sonuç duyurusu",
+      "kaynaklar": [
+        ["SPK ilanı", "https://spk.gov.tr/duyurular/basin-duyurulari/2026/sermaye-piyasasi-kurulu-sozlesmeli-bilisim-personeli-alim-ilani"],
+        ["Sonuç duyurusu", "https://spk.gov.tr/duyurular/basin-duyurulari/2026/sozlesmeli-bilisim-personeli-alimi-sinavi-sonuc-duyurusu_20072026"]
+      ]
+    },
+    {
+      "kurum": "Borsa İstanbul (Takasbank ve MKK dahil grup)",
+      "sektor": "Sermaye piyasası",
+      "kadro": "BT BİST Yetenek 2026 İşe Alım Sınavı (BT birimleri)",
+      "tur": "Öğrenci / yeni mezun programı",
+      "kisi": null,
+      "yer": "İstanbul",
+      "bt_ozel": true,
+      "basvuru": [null, "2026-06-07"],
+      "asamalar": [
+        ["Genel yetenek ve İngilizce sınavı, mülakat, 2 haftalık teknik kamp ve teknik sınav", null, null]
+      ],
+      "sartlar": "1 Ocak 2001 ve sonrası doğum; bilgisayar, yazılım, yapay zekâ, siber güvenlik mühendisliği öğrencisi; haftada en az 2 gün yarı zamanlı çalışma.",
+      "dogrulama": "Kariyer.net ilanı ve üniversite kariyer merkezleri",
+      "kaynaklar": [
+        ["Kariyer.net ilanı", "https://www.kariyer.net/is-ilani/borsa-istanbul-a-s-bt-bist-yetenek-2026-ise-alim-sinavi-bt-birimle-4441034"],
+        ["Boğaziçi Kariyer Merkezi", "https://kariyermerkezi.bogazici.edu.tr/tr/is-ve-staj-ilanlari/bt-bist-yetenek-2026-ise-alim-sinavi-ilani-bt-birimleri"]
+      ]
+    }
+  ]
+}
