@@ -54,11 +54,11 @@ def page_companies() -> None:
                    Classification.is_software)
             .join(Classification,
                   (Classification.job_posting_id == JobPosting.id) & Classification.is_current.is_(True), isouter=True)
-            .where(JobPosting.company_id.is_not(None))
+            .where(JobPosting.company_id.is_not(None), JobPosting.scope == "watch")
         ).all()
         unlisted = session.execute(
             select(JobPosting.company_name, func.count(), func.max(JobPosting.first_seen_at))
-            .where(JobPosting.company_id.is_(None), JobPosting.company_name.is_not(None))
+            .where(JobPosting.company_id.is_(None), JobPosting.company_name.is_not(None), JobPosting.scope == "watch")
             .group_by(JobPosting.company_name)
             .order_by(func.count().desc())
         ).all()

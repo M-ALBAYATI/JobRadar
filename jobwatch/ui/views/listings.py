@@ -103,6 +103,7 @@ def posting_rows(session: Session, where=None):
             (Classification.job_posting_id == JobPosting.id) & Classification.is_current.is_(True),
             isouter=True,
         )
+        .where(JobPosting.scope == "watch")
         .order_by(JobPosting.first_seen_at.desc())
     )
     if where is not None:
@@ -179,27 +180,27 @@ def md_escape(text: str) -> str:
 
 
 def list_options(session: Session) -> dict:
-    open_cities = session.scalars(select(JobPosting.city_norm).where(JobPosting.status != "closed"))
+    open_cities = session.scalars(select(JobPosting.city_norm).where(JobPosting.status != "closed", JobPosting.scope == "watch"))
     companies = {c.id: c for c in session.scalars(select(Company))}
     sectors = {}
     for company in companies.values():
         parent = companies.get(company.parent_company_id)
         category = parent.category if company.category == "teknoloji_istiraki" and parent else company.category
         sectors[company.id] = SECTOR_OF_CATEGORY.get(category, "diger")
-    open_companies = session.scalars(select(JobPosting.company_id).where(JobPosting.status != "closed"))
+    open_companies = session.scalars(select(JobPosting.company_id).where(JobPosting.status != "closed", JobPosting.scope == "watch"))
     domains = {c["canonical_name"]: c.get("domain") for c in
                json.loads((PROJECT_ROOT / "data" / "companies.json").read_text(encoding="utf-8"))}
     core_tags = [json.loads(t or "[]") for t in session.scalars(
         select(JobPosting.tech_tags_json)
         .join(Classification, (Classification.job_posting_id == JobPosting.id) & Classification.is_current.is_(True))
-        .where(JobPosting.status != "closed", Classification.ring == "core"))]
+        .where(JobPosting.status != "closed", Classification.ring == "core", JobPosting.scope == "watch"))]
     return {
         "core_tags": Counter(tag for tags in core_tags for tag in set(tags)),
         "core_total": len(core_tags),
         "sectors": sectors,
         "domains": {c.id: domains.get(c.canonical_name) for c in companies.values()},
         "sector_counts": Counter(sectors.get(c, "diger") for c in open_companies),
-        "companies": sorted({n for n in session.scalars(select(JobPosting.company_name).distinct()) if n}),
+        "companies": sorted({n for n in session.scalars(select(JobPosting.company_name).where(JobPosting.scope == "watch").distinct()) if n}),
         "sources": {s.id: s.key for s in session.scalars(select(Source))},
         "categories": sorted(set(session.scalars(select(Classification.category).distinct())),
                              key=lambda c: CATEGORY_LABEL.get(c, c)),
@@ -220,7 +221,7 @@ def live_status(session: Session) -> str:
     last = session.scalar(
         select(CrawlRun).where(CrawlRun.finished_at.is_not(None)).order_by(CrawlRun.finished_at.desc())
     )
-    open_count = session.scalar(select(func.count()).select_from(JobPosting).where(JobPosting.status != "closed"))
+    open_count = session.scalar(select(func.count()).select_from(JobPosting).where(JobPosting.status != "closed", JobPosting.scope == "watch"))
     if open_run(session) is not None:
         state, text = "run", "Tarama sürüyor"
     elif last is not None and now() - last.finished_at <= timedelta(hours=get_settings().health_max_age_hours):

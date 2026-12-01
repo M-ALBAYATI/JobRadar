@@ -88,6 +88,7 @@ def review_uncertain(session: Session, limit: int = MAX_CALLS_PER_TOUR) -> int:
             Classification.confidence >= tx.review,
             Classification.confidence < tx.accept,
             JobPosting.status != "closed",
+            JobPosting.scope == "watch",
         )
         .order_by(JobPosting.first_seen_at.desc())
         .limit(limit)

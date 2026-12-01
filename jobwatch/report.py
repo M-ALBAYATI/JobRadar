@@ -19,7 +19,7 @@ def load_software(session: Session) -> list[tuple]:
         .join(Company, JobPosting.company_id == Company.id, isouter=True)
         .join(Classification,
               (Classification.job_posting_id == JobPosting.id) & Classification.is_current.is_(True))
-        .where(Classification.is_software.is_(True))
+        .where(Classification.is_software.is_(True), JobPosting.scope == "watch")
     )
     return list(session.execute(stmt))
 

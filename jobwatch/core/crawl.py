@@ -345,7 +345,10 @@ def ingest_job(
     taxonomy: Taxonomy,
     counters: TourCounters,
     confidence_cap: float | None,
+    scope: str = "watch",
 ) -> None:
+    """scope="market": Piyasa analizi taraması. Takip edilen ilanın içeriğine dokunmaz; takip kaynağı
+    bir piyasa ilanını bulursa ilan takibe ("watch") geçer."""
     current = now()
     if company is None and raw.raw_json and raw.raw_json.get("company_canonical"):
         company = session.scalar(select(Company).where(Company.canonical_name == raw.raw_json["company_canonical"]))
@@ -367,6 +370,10 @@ def ingest_job(
 
     if link is not None:
         link.last_seen_at = current
+        if scope == "market" and posting.scope != "market":
+            return
+        if scope == "watch" and posting.scope == "market":
+            posting.scope = "watch"
         if posting.company_name is None:
             posting.company_name = company.name if company else raw.company_name
         link.url = raw.url
@@ -394,8 +401,11 @@ def ingest_job(
             job_posting_id=posting.id, source_id=source.id, external_id=raw.external_id,
             url=raw.url, first_seen_at=current, last_seen_at=current,
         ))
-        posting.last_seen_at = current
-        posting.miss_count = 0
+        if scope == "watch" and posting.scope == "market":
+            posting.scope = "watch"
+        if scope == "watch" or posting.scope == "market":
+            posting.last_seen_at = current
+            posting.miss_count = 0
         logger.debug("{}: {} mevcut ilana ikinci kaynak olarak bağlandı", source.key, raw.external_id)
         return
 
@@ -424,6 +434,7 @@ def ingest_job(
         description_norm=norm.description_norm,
         summary=norm.summary,
         tech_tags_json=json.dumps(norm.tech_tags, ensure_ascii=False),
+        scope=scope,
     )
     posting.simhash64 = simhash64(norm.description_norm)
     session.add(posting)
@@ -433,7 +444,8 @@ def ingest_job(
         job_posting_id=posting.id, source_id=source.id, external_id=raw.external_id,
         url=raw.url, first_seen_at=current, last_seen_at=current,
     ))
-    session.add(JobChange(job_posting_id=posting.id, crawl_run_id=run_id, change_type="created", occurred_at=current))
+    session.add(JobChange(job_posting_id=posting.id, crawl_run_id=run_id, change_type="created", occurred_at=current,
+                          notified_at=current if scope == "market" else None))
     classify_and_store(session, posting, raw, norm, taxonomy, confidence_cap, current)
     counters.new += 1
 

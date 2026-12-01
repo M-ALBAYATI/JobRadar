@@ -108,6 +108,8 @@ class JobPosting(Base):
     is_seen_by_user: Mapped[bool] = mapped_column(Boolean, default=False)
     user_mark: Mapped[str] = mapped_column(String(20), default="none")
     duplicate_candidate_of_id: Mapped[int | None] = mapped_column(ForeignKey("job_posting.id"))
+    # "watch": takip edilen kaynaklardan; "market": Piyasa analizi taramasından (Bugün/Tüm ilanlar/özetlere girmez).
+    scope: Mapped[str] = mapped_column(String(10), default="watch", server_default="watch")
 
     company: Mapped[Company | None] = relationship()
     sources: Mapped[list["JobPostingSource"]] = relationship(back_populates="job_posting")
@@ -161,6 +163,22 @@ class Classification(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime)
 
     job_posting: Mapped[JobPosting] = relationship(back_populates="classifications")
+
+
+class MarketQuery(Base):
+    """Piyasa analizi taraması: aynı sorgu + kaynak 6 saat içinde yeniden taranmaz."""
+    __tablename__ = "market_query"
+    __table_args__ = (UniqueConstraint("query_norm", "source_name", name="uq_market_query"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    query_norm: Mapped[str] = mapped_column(String(200))
+    source_name: Mapped[str] = mapped_column(String(30))
+    scanned_at: Mapped[datetime] = mapped_column(DateTime)
+    scanned_count: Mapped[int] = mapped_column(Integer, default=0)
+    result_count: Mapped[int] = mapped_column(Integer, default=0)
+    new_count: Mapped[int] = mapped_column(Integer, default=0)
+    status: Mapped[str] = mapped_column(String(20))
+    note: Mapped[str | None] = mapped_column(Text)
 
 
 class TitleLabelCache(Base):

@@ -22,6 +22,7 @@ def review_queue(session: Session, accept: float, review: float) -> list[int]:
             Classification.confidence >= review,
             Classification.confidence < accept,
             JobPosting.status != "closed",
+            JobPosting.scope == "watch",
         )
         .order_by(JobPosting.first_seen_at.desc())
     ))

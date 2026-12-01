@@ -29,6 +29,7 @@ def new_core_rows(session: Session, accept: float, hours: int = 24) -> list[tupl
               (Classification.job_posting_id == JobPosting.id) & Classification.is_current.is_(True))
         .where(
             JobPosting.id.in_(ids),
+            JobPosting.scope == "watch",
             Classification.is_software.is_(True),
             Classification.ring == "core",
             Classification.confidence >= accept,

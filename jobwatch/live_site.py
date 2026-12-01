@@ -133,7 +133,7 @@ def companies_data(session: Session) -> dict:
                Classification.is_software)
         .join(Classification,
               (Classification.job_posting_id == JobPosting.id) & Classification.is_current.is_(True), isouter=True)
-        .where(JobPosting.company_id.is_not(None))
+        .where(JobPosting.company_id.is_not(None), JobPosting.scope == "watch")
     ).all()
     own_source = set(session.scalars(select(Source.company_id).where(Source.is_active.is_(True))))
     per_company: dict[int, list] = {}
@@ -205,7 +205,7 @@ def sources_data(session: Session) -> dict:
     current = session.execute(
         select(Classification.method, Classification.is_software, Classification.confidence)
         .join(JobPosting, JobPosting.id == Classification.job_posting_id)
-        .where(Classification.is_current.is_(True), JobPosting.status != "closed")
+        .where(Classification.is_current.is_(True), JobPosting.status != "closed", JobPosting.scope == "watch")
     ).all()
     software = [c for c in current if c.is_software]
     unsure = [c for c in software if tx.review <= c.confidence < tx.accept]

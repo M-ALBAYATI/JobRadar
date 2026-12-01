@@ -151,7 +151,7 @@ def page_sources() -> None:
         current = session.execute(
             select(Classification.method, Classification.is_software, Classification.confidence)
             .join(JobPosting, JobPosting.id == Classification.job_posting_id)
-            .where(Classification.is_current.is_(True), JobPosting.status != "closed")
+            .where(Classification.is_current.is_(True), JobPosting.status != "closed", JobPosting.scope == "watch")
         ).all()
         manual_week = session.scalar(
             select(func.count()).select_from(Classification)

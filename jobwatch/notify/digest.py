@@ -32,7 +32,7 @@ def _rows(session: Session, change_types: list[str], since):
             (Classification.job_posting_id == JobPosting.id) & Classification.is_current.is_(True),
             isouter=True,
         )
-        .where(JobPosting.id.in_(ids))
+        .where(JobPosting.id.in_(ids), JobPosting.scope == "watch")
         .order_by(Company.name, JobPosting.title)
     )
     return list(session.execute(stmt))
