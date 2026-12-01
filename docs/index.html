@@ -127,14 +127,14 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;colo
    <li><b>Sınıflandırma:</b> ilan yazılımla ilgili mi, hangi alan ve kıdem, hangi teknolojiler; kural motoru, emin olunmayanda Claude ikinci görüşü.</li>
    <li><b>Panel:</b> Bugün ve Tüm ilanlar; full stack, bana uygun, yapay zekâ, şehir ve tarih filtreleri; bildiğim teknolojilere göre sıralama.</li>
    <li><b>Yapay zekâ ile başvuru:</b> ilan özeti, ön yazı ve form cevabı taslağı; portal formunu onayımla dolduran Claude becerisi.</li>
-   <li><b>Takip:</b> sınavlı kamu alımları, kaynak sağlığı, şirket ve teknoloji raporları.</li></ul></div>
+   <li><b>Takip:</b> sınavlı kamu alımları, piyasa analizi, kaynak sağlığı, şirket ve teknoloji raporları.</li></ul></div>
   <p class="note">Ekran görüntülerindeki ilanlar şirketlerin herkese açık ilanlarıdır. Profil, CV ve başvuru taslakları gösterilmez;
    bu dosyalar ve veritabanı repoya girmez. Araç tek bir Windows makinesinde, kişisel kullanım için çalışır.</p>
  </div>
 </header>
 
 <nav class="toc"><div class="wrap">
- <a href="#ne">Ne işe yarar</a><a href="#icerik">Neler içerir</a><a href="#nasil">Nasıl çalışır</a><a href="#kaynak">Kaynaklar</a><a href="#yetkinlik">Yetkinlikler</a>
+ <a href="#ne">Ne işe yarar</a><a href="#icerik">Neler içerir</a><a href="#piyasa">Piyasa analizi</a><a href="#nasil">Nasıl çalışır</a><a href="#kaynak">Kaynaklar</a><a href="#yetkinlik">Yetkinlikler</a>
  <a href="#yz">Başvuru asistanı</a><a href="#test">Testler</a><a href="#ekran">Ekranlar</a><a href="#araclar">Araçlar</a><a href="#teknik">Teknik</a><a class="go" href="ilanlar/">Canlı ilanlar →</a>
 </div></nav>
 
@@ -177,7 +177,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;colo
    <ul><li><b>Sınavlı alımlar:</b> TCMB, BDDK, SPK, kamu bankaları ve Borsa İstanbul'un BT kadroları; başvuru ve sınav takvimi, sıradaki aşama</li>
    <li><b>Şirketler:</b> aktif ilan, 90 günlük trend, medyan ilan ömrü, izleme listesi</li>
    <li><b>Gözden geçir:</b> emin olunmayan sınıflandırmalar klavye kısayollarıyla onaylanır</li>
-   <li><b>Kaydedilmiş aramalar:</b> eşleşen yeni ilanlar özetle bildirilir</li></ul></div>
+   <li><b>Kaydedilmiş aramalar:</b> eşleşen yeni ilanlar özetle bildirilir</li>
+   <li><b>Piyasa analizi:</b> bir teknoloji için ilan sayısı, birlikte istenen teknolojiler, başlık, kıdem, şehir ve çalışma şekli</li></ul></div>
   <div class="card"><span class="k" style="background:var(--sy)">Sistem</span><h3>Raporlar ve kaynak sağlığı</h3>
    <ul><li><b>Raporlar:</b> şirket bazında yeni / kapanan ilan, ilan ömrü, kategori ve kıdem dağılımı, teknoloji trendi; HTML olarak kaydedilir</li>
    <li><b>Kaynak sağlığı:</b> her kaynağın devre durumu, ardışık hata, son başarı, 7 günlük başarı oranı ve ilan trendi; Şimdi tara ve Probe</li>
@@ -185,6 +186,14 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;colo
  </div>
 
  <div class="grid g2" style="margin-top:16px"><figure class="shot"><a href="ekran/ilanlar-kart.jpg" target="_blank"><img src="ekran/ilanlar-kart.jpg" alt="Tüm ilanlar · Kart görünümü" loading="lazy"></a><figcaption>Tüm ilanlar · Kart: şirket logosu, sektör, kaynak, etiketler</figcaption></figure><figure class="shot"><a href="ekran/filtreler.jpg" target="_blank"><img src="ekran/filtreler.jpg" alt="Yapay zekâ filtresi açık Tablo görünümü ve yan çubuktaki filtre grupları" loading="lazy"></a><figcaption>Filtreler: "Yapay zeka" seçili, Tablo görünümü; açılır filtre grupları</figcaption></figure><figure class="shot"><a href="ekran/sinavli-alimlar.jpg" target="_blank"><img src="ekran/sinavli-alimlar.jpg" alt="Sınavlı alımlar: kurumların BT kadroları ve sınav takvimi" loading="lazy"></a><figcaption>Sınavlı alımlar: kurum, kadro, başvuru tarihi ve sıradaki sınav</figcaption></figure><figure class="shot"><a href="ekran/sirketler.jpg" target="_blank"><img src="ekran/sirketler.jpg" alt="Şirketler: aktif ilan, trend ve izleme listesi" loading="lazy"></a><figcaption>Şirketler: aktif ilan, 90 gün trend ve elle izlenen şirketler</figcaption></figure></div>
+</section>
+
+<section id="piyasa">
+ <h2>Piyasa analizi</h2>
+ <p class="sub">Bir teknoloji ya da başlık yazılıp süre seçilir; panel o dönemdeki ilan sayısını önceki dönemle karşılaştırır, birlikte istenen teknolojileri, en sık başlıkları, kıdem, şehir ve çalışma şekli dağılımını gösterir.
+  İstenirse arama Kariyer.net ve LinkedIn'de o an taranır; aynı arama 6 saat içinde yeniden istek atmaz.
+  Bu taramadan gelen ilanlar Bugün sayfasına, bildirimlere ve raporlara karışmaz.</p>
+ <div style="margin-top:16px"><figure class="shot wide"><a href="ekran/piyasa-analizi.jpg" target="_blank"><img src="ekran/piyasa-analizi.jpg" alt="Piyasa analizi: .NET için son 1 ayın ilanları, birlikte istenen teknolojiler ve en sık başlıklar" loading="lazy"></a><figcaption>Piyasa analizi: ".NET", son 1 ay; ilan sayısı, çalışma şekli, birlikte istenen teknolojiler ve en sık başlıklar</figcaption></figure></div>
 </section>
 
 <section id="nasil">
@@ -326,6 +335,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;colo
   <figure class="shot"><a href="ekran/ilan-detay.jpg" target="_blank"><img src="ekran/ilan-detay.jpg" alt="İlan detayı" loading="lazy"></a><figcaption>İlan detayı ve yapay zekâ özeti</figcaption></figure>
   <figure class="shot"><a href="ekran/sinavli-alimlar.jpg" target="_blank"><img src="ekran/sinavli-alimlar.jpg" alt="Sınavlı alımlar" loading="lazy"></a><figcaption>Sınavlı alımlar</figcaption></figure>
   <figure class="shot"><a href="ekran/sirketler.jpg" target="_blank"><img src="ekran/sirketler.jpg" alt="Şirketler" loading="lazy"></a><figcaption>Şirketler ve izleme listesi</figcaption></figure>
+  <figure class="shot"><a href="ekran/piyasa-analizi.jpg" target="_blank"><img src="ekran/piyasa-analizi.jpg" alt="Piyasa analizi" loading="lazy"></a><figcaption>Piyasa analizi</figcaption></figure>
   <figure class="shot"><a href="ekran/raporlar.jpg" target="_blank"><img src="ekran/raporlar.jpg" alt="Raporlar" loading="lazy"></a><figcaption>Raporlar</figcaption></figure>
   <figure class="shot"><a href="ekran/kaynak-sagligi.jpg" target="_blank"><img src="ekran/kaynak-sagligi.jpg" alt="Kaynak sağlığı" loading="lazy"></a><figcaption>Kaynak sağlığı</figcaption></figure>
  </div>

@@ -297,7 +297,7 @@ const PAGE_SIZE = 20;
 const NAV = [
   ["İlanlar", [["bugun", "today", "Bugün"], ["ilanlar", "work", "Tüm ilanlar"], ["ilan", "description", "İlan detayı"], ["basvuru", "send", "Başvuru"]]],
   ["Takip", [["sinavli-alimlar", "assignment", "Sınavlı alımlar"], ["gozden-gecir", "rule", "Gözden geçir"], ["sirketler", "apartment", "Şirketler"],
-    ["aramalar", "bookmark", "Kaydedilmiş aramalar"]]],
+    ["aramalar", "bookmark", "Kaydedilmiş aramalar"], ["piyasa", "query_stats", "Piyasa analizi"]]],
   ["Sistem", [["raporlar", "insights", "Raporlar"], ["kaynak-sagligi", "monitor_heart", "Kaynak sağlığı"], ["profil", "person", "Profil"]]],
 ];
 // Uydurma örnek kişi: gerçek bir kişiye ait değildir.
@@ -428,7 +428,7 @@ function route() {
   nav(key);
   setFilters(key === "bugun" || key === "ilanlar");
   const pages = {bugun: () => listPage("today"), ilanlar: () => listPage("all"), ilan: () => detailPage(arg), basvuru: () => applyPage(arg),
-    "sinavli-alimlar": examsPage, "gozden-gecir": reviewPage, sirketler: companiesPage, aramalar: savedPage, raporlar: reportsPage,
+    "sinavli-alimlar": examsPage, "gozden-gecir": reviewPage, sirketler: companiesPage, aramalar: savedPage, piyasa: marketPage, raporlar: reportsPage,
     "kaynak-sagligi": sourcesPage, profil: profilePage};
   pages[key]();
   document.querySelectorAll(".logo-co img").forEach(img => { img.onerror = () => img.remove(); });
@@ -757,6 +757,42 @@ function reportsPage() {
       render: k === "Kategori" ? x => esc(cat(x[k])) : x => num(x[k])})), r.lifetime) + `</div>` +
     `<div><h2>Kategori ve kıdem</h2>` + table([{label: "Kategori", render: x => esc(cat(x.Kategori))}, {label: "Kıdem", render: x => esc(sen(x["Kıdem"]))},
       {label: "İlan", key: "İlan", n: true}], r.distribution) + `</div></div>`;
+}
+
+function tally(values) {
+  const m = {};
+  values.forEach(v => { m[v] = (m[v] || 0) + 1; });
+  return Object.entries(m).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "tr"));
+}
+function marketPage() {
+  const q = marketPage.q ?? "Python", days = marketPage.days || 30, f = fold(q.trim());
+  const end = toDate(GENERATED).getTime(), span = days * 864e5;
+  const hits = LISTINGS.filter(j => !f || j._text.includes(f));
+  const rows = hits.filter(j => toDate(j.first_seen).getTime() > end - span);
+  const prev = hits.filter(j => { const t = toDate(j.first_seen).getTime(); return t <= end - span && t > end - 2 * span; }).length;
+  const n = rows.length, pct = c => n ? `%${(100 * c / n).toFixed(1)}` : "-";
+  const titles = {};
+  rows.forEach(j => { const k = fold(j.title); titles[k] = titles[k] || j.title; });
+  const work = tally(rows.map(j => j.workplace || "Belirtilmemiş"));
+  const wp = k => (work.find(w => w[0] === k) || [k, 0])[1];
+  const periods = [[1, "Son 24 saat"], [7, "Son 1 hafta"], [30, "Son 1 ay"], [180, "Son 6 ay"]];
+  $("page").innerHTML = head("Piyasa analizi", "Bir teknoloji ya da başlık için ilan sayısı, birlikte istenen teknolojiler, başlıklar, kıdem, şehir ve çalışma şekli.") +
+    `<div class="form2"><div><label>Arama</label><input type="text" id="mq" value="${esc(q)}" placeholder="ör. .NET, Python, Kubernetes"></div>` +
+    `<div><label>Süre</label><div class="seg">${periods.map(([d, l]) => `<button data-period="${d}" class="btn ${d === days ? "on" : ""}">${l}</button>`).join("")}</div></div></div>` +
+    `<div class="btnrow"><button class="btn" data-demo="Demo: Kariyer.net ve LinkedIn taranmaz">${icon("travel_explore")}Şimdi tara</button></div>` +
+    `<div class="note">Panelde arama, Kariyer.net ve LinkedIn'de istek üzerine taranır; aynı arama 6 saat içinde yeniden istek atmaz. Bu ilanlar Bugün sayfasına ve bildirimlere karışmaz. Demo yalnız örnek ${LISTINGS.length} ilanı sayar.</div>` +
+    `<div class="metrics"><div>İlan<b>${n}</b></div><div>Önceki dönem<b>${prev}</b></div><div>Uzaktan<b>${wp("Uzaktan")}</b></div><div>Hibrit / ofis<b>${wp("Hibrit")} / ${wp("Ofis")}</b></div></div>` +
+    `<div class="half"><div><h2>Birlikte istenen teknolojiler</h2>` +
+    table([{label: "Teknoloji", key: 0}, {label: "İlan", key: 1, n: true}, {label: "Oran", n: true, render: r => pct(r[1])}],
+      tally(rows.flatMap(j => j.tech).filter(t => fold(t) !== f)).slice(0, 12)) + `</div>` +
+    `<div><h2>En sık başlıklar</h2>` + table([{label: "Başlık", render: r => esc(titles[r[0]])}, {label: "İlan", key: 1, n: true}],
+      tally(rows.map(j => fold(j.title))).slice(0, 12)) + `</div></div>` +
+    `<div class="half"><div><h2>Kıdem</h2>` + table([{label: "Kıdem", key: 0}, {label: "İlan", key: 1, n: true}, {label: "Oran", n: true, render: r => pct(r[1])}],
+      tally(rows.map(j => j.seniority || "Belirtilmemiş"))) + `</div>` +
+    `<div><h2>Şehir</h2>` + table([{label: "Şehir", key: 0}, {label: "İlan", key: 1, n: true}, {label: "Oran", n: true, render: r => pct(r[1])}],
+      tally(rows.map(j => j.city || "Belirtilmemiş"))) + `</div></div>`;
+  $("mq").onchange = e => { marketPage.q = e.target.value; route(); };
+  document.querySelectorAll("#page [data-period]").forEach(b => { b.onclick = () => { marketPage.days = Number(b.dataset.period); route(); }; });
 }
 
 function spark(values) {
