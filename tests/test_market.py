@@ -60,7 +60,7 @@ def test_empty_query_means_all(session):
     s = market_summary(session, "", timedelta(days=7), at=AT)
     assert s.count == 3
     assert dict(s.cities) == {"istanbul": 1, "ankara": 1}
-    assert dict(s.titles)[fold(".NET Developer")] == 2
+    assert dict(s.titles)[".NET Developer"] == 2
 
 
 def test_seniority_uses_current_classification(session):
@@ -81,3 +81,15 @@ def test_no_match(session):
     _seed(session)
     s = market_summary(session, "cobol", timedelta(days=7), at=AT)
     assert s.count == 0 and s.prev_count == 0 and s.tags == []
+
+
+def test_titles_grouped_by_norm_show_most_common_original(session):
+    session.add(Source(key="hrpeak:test", kind="ServerHtml", connector_type="hrpeak", miss_threshold_n=2))
+    session.flush()
+    _add(session, 1, "Kıdemli Yazılım Geliştirici", 1)
+    _add(session, 2, "Kıdemli Yazılım Geliştirici", 2)
+    _add(session, 3, "KIDEMLI YAZILIM GELISTIRICI", 3)
+    _add(session, 4, "Test Uzmanı", 3)
+    session.commit()
+    s = market_summary(session, "", timedelta(days=7), at=AT)
+    assert s.titles == [("Kıdemli Yazılım Geliştirici", 3), ("Test Uzmanı", 1)]

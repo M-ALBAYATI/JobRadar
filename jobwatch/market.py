@@ -73,7 +73,7 @@ def market_summary(session: Session, query: str, window: timedelta, at: datetime
     prev_cond = and_(*base, date_expr > prev_start, date_expr <= start)
 
     rows = session.execute(
-        select(JobPosting.tech_tags_json, JobPosting.title_norm, JobPosting.city_norm,
+        select(JobPosting.tech_tags_json, JobPosting.title, JobPosting.title_norm, JobPosting.city_norm,
                JobPosting.workplace_type, JobPosting.salary_min, JobPosting.salary_max).where(cur_cond)
     ).all()
     prev_rows = session.execute(select(JobPosting.tech_tags_json).where(prev_cond)).all()
@@ -93,7 +93,13 @@ def market_summary(session: Session, query: str, window: timedelta, at: datetime
     tags = [TagStat(t, n, pct(n, count), prev_tags[t], pct(prev_tags[t], prev_count))
             for t, n in cur_tags.most_common(top)]
 
-    titles = Counter(r.title_norm for r in rows if r.title_norm).most_common(top)
+    # Gruplama title_norm ile; gösterimde grubun en sık orijinal başlığı kullanılır.
+    title_groups: dict[str, Counter] = {}
+    for r in rows:
+        if r.title_norm:
+            title_groups.setdefault(r.title_norm, Counter())[(r.title or r.title_norm).strip()] += 1
+    ranked = sorted(title_groups.values(), key=lambda c: -c.total())[:top]
+    titles = [(c.most_common(1)[0][0], c.total()) for c in ranked]
     cities = Counter(r.city_norm for r in rows if r.city_norm).most_common(top)
     wp = Counter((r.workplace_type or "unknown") for r in rows)
     workplace = {k: wp.get(k, 0) for k in WORKPLACE_TYPES}
