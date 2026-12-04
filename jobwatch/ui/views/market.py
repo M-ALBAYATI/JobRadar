@@ -4,8 +4,8 @@ from datetime import timedelta
 import streamlit as st
 from sqlalchemy.orm import Session
 
-from jobwatch.db.engine import get_engine
 from jobwatch.core.clock import now
+from jobwatch.db.engine import get_engine
 from jobwatch.market import market_summary
 from jobwatch.market_crawl import (
     FRESH_FOR,
