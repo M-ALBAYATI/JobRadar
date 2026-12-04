@@ -20,6 +20,7 @@ from jobwatch.db.models import (
     Source,
 )
 from jobwatch.pipeline.classify import get_taxonomy
+from jobwatch.pipeline.dedup import repost_info
 from jobwatch.ui.common import (
     MARK_LABEL,
     PAGES,
@@ -27,7 +28,6 @@ from jobwatch.ui.common import (
     STATUS_LABEL,
     ago,
     long_date,
-    repost_info,
     save_manual_label,
     set_mark,
 )

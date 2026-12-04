@@ -39,7 +39,7 @@ from jobwatch.db.models import (
     TitleLabelCache,
 )
 from jobwatch.pipeline.classify import ClassResult, Taxonomy, classify, get_taxonomy
-from jobwatch.pipeline.dedup import is_probable_duplicate, simhash64
+from jobwatch.pipeline.dedup import is_probable_duplicate, repost_info, simhash64
 from jobwatch.pipeline.normalize import NormalizedJob, normalize
 
 STALE_RUN_AFTER = timedelta(hours=3)
@@ -170,6 +170,8 @@ async def run_tour(source_key: str | None = None, kind: str | None = None, trigg
                 except Exception:
                     session.rollback()
                     logger.exception("Kapanış doğrulaması yapılamadı")
+            store_repost_counts(session)
+            session.commit()
             try:
                 from jobwatch.pipeline.llm import review_uncertain
 
@@ -659,6 +661,16 @@ def record_health(session: Session, source: Source, ok: bool, items: int, starte
         )
     ).all()
     source.baseline_item_count_median_7d = statistics.median(values) if values else None
+
+
+
+def store_repost_counts(session: Session) -> int:
+    counts = repost_info(session)
+    for posting in session.scalars(select(JobPosting)):
+        count = counts.get(posting.id, (0, []))[0]
+        if posting.repost_count != count:
+            posting.repost_count = count
+    return sum(1 for count, _ in counts.values() if count)
 
 
 def find_duplicate_candidate(session: Session, posting: JobPosting, window_start) -> int | None:

@@ -2,14 +2,12 @@ import json
 from datetime import datetime, timedelta
 
 import streamlit as st
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from jobwatch.core.clock import now
-from jobwatch.core.text import fold
 from jobwatch.db.engine import get_engine
-from jobwatch.db.models import Classification, CrawlRun, JobChange, JobPosting, TitleLabelCache
-from jobwatch.pipeline.dedup import repost_counts
+from jobwatch.db.models import Classification, CrawlRun, JobPosting, TitleLabelCache
 
 PAGES = {}
 STALE_RUN_AFTER = timedelta(hours=3)
@@ -63,20 +61,6 @@ def ago(moment: datetime) -> str:
 
 def icon(name: str) -> str:
     return f"<span class='jw-i'>{name}</span>"
-
-
-def repost_info(session: Session) -> dict[int, tuple[int, list[datetime]]]:
-    rows = session.execute(select(
-        JobPosting.id, JobPosting.company_id, JobPosting.company_name, JobPosting.title_norm, JobPosting.city_norm,
-        JobPosting.posted_at, JobPosting.first_seen_at, JobPosting.duplicate_candidate_of_id,
-    )).all()
-    keys = {r.id: f"{r.company_id or fold(r.company_name or '')}|{r.title_norm}|{r.city_norm or ''}" for r in rows}
-    items = [(r.id, keys.get(r.duplicate_candidate_of_id, keys[r.id]), r.posted_at or r.first_seen_at) for r in rows]
-    reopened = dict(session.execute(
-        select(JobChange.job_posting_id, func.count())
-        .where(JobChange.change_type == "reopened").group_by(JobChange.job_posting_id)
-    ).all())
-    return repost_counts(items, reopened)
 
 
 def set_mark(posting_ids: list[int], mark: str) -> None:

@@ -229,8 +229,8 @@ def saved_searches(
 
 @app.command("dedup-scan")
 def dedup_scan() -> None:
-    """Eksik SimHash'leri doldurur ve kapanmamış ilanlarda 'muhtemel kopya' adaylarını yeniden arar."""
-    from jobwatch.core.crawl import find_duplicate_candidate
+    """Eksik SimHash'leri doldurur, 'muhtemel kopya' adaylarını yeniden arar ve tekrar yayın sayılarını hesaplar."""
+    from jobwatch.core.crawl import find_duplicate_candidate, store_repost_counts
     from jobwatch.db.engine import get_engine
     from jobwatch.db.models import JobChange, JobPosting
     from jobwatch.pipeline.dedup import simhash64
@@ -251,8 +251,11 @@ def dedup_scan() -> None:
             if older is not None and older < posting.id:
                 posting.duplicate_candidate_of_id = older
                 found += 1
+        session.flush()
+        reposts = store_repost_counts(session)
         session.commit()
     typer.echo(f"Muhtemel kopya: {found} yeni aday")
+    typer.echo(f"Tekrar yayın: {reposts} ilan")
 
 
 @app.command("llm-review")

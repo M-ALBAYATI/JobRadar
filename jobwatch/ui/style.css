@@ -179,13 +179,13 @@ div[class*="st-key-card-"] .jw-sec,div[class*="st-key-fit-"] .jw-sec{font-size:1
 .jw-meta .dim,.jw-meta .dim .jw-i{color:#6E7385}
 .jw-exp{color:#E9D5FF;font-weight:500}
 .jw-exp .jw-i{color:#C084FC}
-.jw-rep,.jw-rep .jw-i{color:var(--jw-amber)}
 .jw-dead,.jw-dead .jw-i{color:var(--jw-red)}
 .jw-pills,.jw-tech{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
 .jw-pill{font-size:11.5px;line-height:18px;padding:1px 8px;border-radius:6px;font-weight:500;white-space:nowrap}
 .jw-pill.new{background:rgba(245,158,11,.12);color:#FBBF24}
 .jw-pill.fit{background:rgba(217,70,239,.16);color:#F0ABFC;cursor:help;box-shadow:0 0 10px rgba(217,70,239,.25)}
 .jw-pill.ai{background:rgba(34,211,238,.14);color:#67E8F9;box-shadow:0 0 10px rgba(34,211,238,.22)}
+.jw-pill.rep{background:rgba(251,146,60,.12);color:#FDBA74;cursor:help}
 .jw-pill.cat{background:rgba(96,165,250,.10);color:#93C5FD}
 .jw-pill.sen{background:rgba(255,255,255,.05);color:#C6C9D4}
 .jw-pill.stack{background:rgba(217,70,239,.10);color:#F0ABFC}

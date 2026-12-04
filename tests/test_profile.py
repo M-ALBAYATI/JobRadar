@@ -60,11 +60,12 @@ def test_repost_counts():
     nov = lambda day, hour=0: datetime(2026, 11, day, hour)
     items = [(1, "ing|backend engineer|istanbul", nov(17)), (2, "ing|backend engineer|istanbul", nov(23)),
              (3, "ing|backend engineer|istanbul", nov(23, 15)), (4, "akbank|qa|istanbul", nov(20))]
-    result = repost_counts(items, reopened={4: 1})
+    result = repost_counts(items, 90, reopened={4: 1})
     assert result[1] == (0, [])
     assert result[2] == (1, [nov(17)])
     assert result[3] == (1, [nov(17)])
     assert result[4] == (1, [])
+    assert repost_counts(items, 3)[2] == (0, [])
 
 
 def test_word_boundary_tech_tags_match():

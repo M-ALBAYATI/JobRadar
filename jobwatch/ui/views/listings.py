@@ -24,6 +24,7 @@ from jobwatch.db.models import (
     Source,
 )
 from jobwatch.pipeline.classify import get_taxonomy
+from jobwatch.pipeline.dedup import repost_info
 from jobwatch.pipeline.profile import (
     PART_LABEL,
     fit_score,
@@ -46,7 +47,6 @@ from jobwatch.ui.common import (
     icon,
     long_date,
     open_run,
-    repost_info,
     set_mark,
 )
 
@@ -75,7 +75,7 @@ FILTER_DEFAULTS = {
     "f_query": "", "f_cities": [], "f_sectors": [], "f_rings": ["core"], "f_fullstack": False, "f_companies": [],
     "f_categories": [], "f_seniority": [], "f_parts": [], "f_status": ["new", "active", "suspected"],
     "f_sources": [], "f_since": None, "f_remote": False, "f_salary": False, "f_young": False, "f_hidden": False,
-    "f_fit": False, "f_ai": False, "f_days": None, "f_view": "Liste",
+    "f_fit": False, "f_ai": False, "f_norepost": False, "f_days": None, "f_view": "Liste",
 }
 SITE_LABEL = {"linkedin_guest": "LinkedIn", "kariyernet_search": "Kariyer.net", "secretcv": "SecretCV",
               "jooble": "Jooble", "youthall": "Youthall", "techcareer": "Techcareer"}
@@ -258,6 +258,9 @@ def sidebar(opts: dict, live: str) -> None:
         st.checkbox("Yapay zeka", key="f_ai",
                     help="Başlığında AI, LLM, ML, GenAI, agentic, yapay zeka, veri bilimi gibi bir ifade geçen ya da "
                          "Veri bilimi / AI alanında olup LLM / ML isteyen ilanlar")
+        st.checkbox("Tekrar yayınlananları gizle", key="f_norepost",
+                    help="Aynı şirketin aynı başlık ve şehirle son 90 günde daha önce yayınladığı ya da kaldırıp yeniden "
+                         "açtığı ilanlar (↻ rozetli olanlar)")
         st.pills("Yayın tarihi", list(DAYS_LABEL), key="f_days", format_func=lambda d: DAYS_LABEL[d],
                  label_visibility="collapsed")
         with st.container(key="jw-filters", gap=None):
@@ -337,6 +340,7 @@ def apply_filters(rows, sources: dict[int, str], sectors: dict[int, str]) -> lis
             not f.f_fullstack or fits_fullstack(cls, posting.tech_tags_json),
             not f.f_fit or knows_main(posting.tech_tags_json, f.f_known),
             not f.f_ai or is_ai(cls, posting.title_norm, posting.tech_tags_json),
+            not f.f_norepost or not posting.repost_count,
             not f.f_parts or set(f.f_parts) <= stack_parts(cls, posting.tech_tags_json),
             f.f_hidden or posting.user_mark != "not_interested",
         ]
@@ -387,8 +391,8 @@ def mark_buttons(table: list[dict], selection_key: str) -> None:
 
 
 def card_top(posting: JobPosting, company_name: str | None, sector: str, domain: str | None, places: list[str],
-             fit: bool, ai: bool) -> str:
-    new = posting.first_seen_at >= now() - timedelta(hours=24)
+             fit: bool, ai: bool, earlier: list[datetime]) -> str:
+    new = posting.first_seen_at >= now() - timedelta(hours=24) and not posting.repost_count
     name = company_name or posting.company_name or ""
     initials = "".join(w[0] for w in re.findall(r"\w+", name)[:2]).upper()
     logo = f"<span class='jw-logo'>{html.escape(initials)}"
@@ -411,6 +415,10 @@ def card_top(posting: JobPosting, company_name: str | None, sector: str, domain:
     top += "</span><span class='jw-badges'>"
     if new:
         top += "<span class='jw-pill new'>Yeni</span>"
+    if posting.repost_count:
+        tip = ("Önceki yayın: " + ", ".join(long_date(m, False) for m in earlier)) if earlier else "Kaldırılıp yeniden açıldı"
+        top += (f"<span class='jw-pill rep' title='{html.escape(tip)}'>↻ {posting.repost_count + 1}. kez yayında"
+                "</span>")
     if fit:
         top += "<span class='jw-pill fit' title='Bildiğin ana teknolojilere uyuyor'>✓ Sana uygun</span>"
     if ai:
@@ -431,8 +439,7 @@ def experience_need(text: str | None) -> str:
     return ""
 
 
-def card_body(posting: JobPosting, cls: Classification | None, accept: float, hits: list[str],
-              repost: tuple[int, list[datetime]]) -> tuple[str, str]:
+def card_body(posting: JobPosting, cls: Classification | None, accept: float, hits: list[str]) -> tuple[str, str]:
     e = html.escape
     posted = posting.posted_at or posting.first_seen_at
     seen = f"İlk görüldü {long_date(posting.first_seen_at)} · son görüldü {long_date(posting.last_seen_at)}"
@@ -440,11 +447,6 @@ def card_body(posting: JobPosting, cls: Classification | None, accept: float, hi
     date = (f"<span title='{e(when + ' ' + long_date(posted) + ' · ' + seen)}'>{icon('event')}"
             f"<b>{posted.day} {MONTHS[posted.month - 1][:3]} {posted.year}</b>"
             f"<span class='dim'> · {ago(posted)}</span></span>")
-    count, earlier = repost
-    rep = ""
-    if count:
-        tip = ("Önceki yayın: " + ", ".join(long_date(m, False) for m in earlier)) if earlier else "Kaldırılıp yeniden açıldı"
-        rep = f"<span class='jw-rep' title='{e(tip)}'>{icon('repeat')}Daha önce {count} kez</span>"
     deadline = ""
     if posting.valid_through:
         days_left = (posting.valid_through.date() - now().date()).days
@@ -471,7 +473,7 @@ def card_body(posting: JobPosting, cls: Classification | None, accept: float, hi
     need = experience_need(posting.description_norm)
     exp = f"<span class='jw-exp'>{icon('work_history')}{need}</span>" if need else ""
     meta = (f"<div class='jw-meta'><span>{icon('location_on')}{e(place(posting) or 'Yer belirtilmemiş')}</span>"
-            f"{exp}{date}{rep}{deadline}</div>")
+            f"{exp}{date}{deadline}</div>")
     return meta, f"<div class='jw-tech'>{pill_html}{''.join(chips)}</div>" if pills or chips else ""
 
 
@@ -487,8 +489,9 @@ def job_cards(rows, accept: float, key: str, known: list[str], reposts: dict, se
         hits = tech_hits(posting.tech_tags_json, known)
         fit = knows_main(posting.tech_tags_json, known)
         top = card_top(posting, company_name, sectors.get(posting.company_id, "diger"), domains.get(posting.company_id),
-                       places.get(posting.id, []), fit, is_ai(cls, posting.title_norm, posting.tech_tags_json))
-        meta, chips = card_body(posting, cls, accept, hits, reposts.get(posting.id, (0, [])))
+                       places.get(posting.id, []), fit, is_ai(cls, posting.title_norm, posting.tech_tags_json),
+                       reposts.get(posting.id, (0, []))[1])
+        meta, chips = card_body(posting, cls, accept, hits)
         with cols[i % len(cols)].container(border=True, key=f"{'fit' if fit else 'card'}-{key}-{posting.id}"):
             if grid:
                 st.html(top)
@@ -572,7 +575,7 @@ def list_page(scope: str) -> None:
     fit = sum(1 for r in rows if knows_main(r[0].tech_tags_json, known))
     ai = sum(1 for r in rows if is_ai(r[2], r[0].title_norm, r[0].tech_tags_json))
     if scope == "today":
-        ids = {r[0].id for r in rows}
+        ids = {r[0].id for r in rows if not r[0].repost_count}
         title, tip = "Bugün", "Son 24 saatte yeni, güncellenen ya da yeniden açılan ilanlar"
         kpis = [
             ("yeni", len({pid for pid, t in changes if t in ("created", "reopened")} & ids), "a"),

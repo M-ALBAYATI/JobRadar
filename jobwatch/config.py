@@ -38,6 +38,7 @@ class Settings(BaseSettings):
     teams_webhook_url: str = ""
 
     dedup_window_days: int = 30
+    repost_window_days: int = 90
     health_max_age_hours: int = 26
     backup_keep: int = 14
     # İlan sitelerinin kullanım koşulları nedeniyle herkese açık sitede varsayılan olarak yalnız şirket kaynakları var.

@@ -1,10 +1,14 @@
 import hashlib
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from rapidfuzz.distance import JaroWinkler
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
 
+from jobwatch.config import get_settings
 from jobwatch.core.text import fold
+from jobwatch.db.models import JobChange, JobPosting
 
 # Katlanmış şirket adından yasal ekler ayıklanır ("a.ş." -> "a s", "anonim şirketi").
 _LEGAL_SUFFIX_RE = re.compile(r"(?<!\w)(t\s+)?a\s*s(?!\w)|(?<!\w)anonim sirketi(?!\w)|(?<!\w)(ltd|sti|limited)(?!\w)")
@@ -49,10 +53,10 @@ def hamming(hex_a: str, hex_b: str) -> int:
     return (int(hex_a, 16) ^ int(hex_b, 16)).bit_count()
 
 
-# Aynı gruptaki (şirket + başlık + şehir) önceki günlerde yayınlanmış kayıtlar ve ilanın kaldırılıp yeniden
-# açılması tekrar sayılır; aynı gün açılan aynı başlıklı ilanlar ayrı pozisyondur.
+# Aynı gruptaki (şirket + başlık + şehir) son window_days gün içinde, önceki günlerde yayınlanmış kayıtlar (kapanmış ya
+# da hâlâ açık) ve ilanın kaldırılıp yeniden açılması tekrar sayılır; aynı gün açılan aynı başlıklı ilanlar ayrı pozisyondur.
 def repost_counts(
-    items: list[tuple[int, str, datetime]], reopened: dict[int, int] | None = None,
+    items: list[tuple[int, str, datetime]], window_days: int, reopened: dict[int, int] | None = None,
 ) -> dict[int, tuple[int, list[datetime]]]:
     groups: dict[str, list[tuple[int, datetime]]] = {}
     for posting_id, key, moment in items:
@@ -60,9 +64,25 @@ def repost_counts(
     result = {}
     for members in groups.values():
         for posting_id, moment in members:
-            earlier = sorted(m for other, m in members if other != posting_id and m.date() < moment.date())
+            earlier = sorted(m for other, m in members if other != posting_id and m.date() < moment.date()
+                             and moment - m <= timedelta(days=window_days))
             result[posting_id] = (len(earlier) + (reopened or {}).get(posting_id, 0), earlier)
     return result
+
+
+
+def repost_info(session: Session) -> dict[int, tuple[int, list[datetime]]]:
+    rows = session.execute(select(
+        JobPosting.id, JobPosting.company_id, JobPosting.company_name, JobPosting.title_norm, JobPosting.city_norm,
+        JobPosting.posted_at, JobPosting.first_seen_at, JobPosting.duplicate_candidate_of_id,
+    )).all()
+    keys = {r.id: f"{r.company_id or fold(r.company_name or '')}|{r.title_norm}|{r.city_norm or ''}" for r in rows}
+    items = [(r.id, keys.get(r.duplicate_candidate_of_id, keys[r.id]), r.posted_at or r.first_seen_at) for r in rows]
+    reopened = dict(session.execute(
+        select(JobChange.job_posting_id, func.count())
+        .where(JobChange.change_type == "reopened").group_by(JobChange.job_posting_id)
+    ).all())
+    return repost_counts(items, get_settings().repost_window_days, reopened)
 
 
 def is_probable_duplicate(

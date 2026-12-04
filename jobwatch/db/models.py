@@ -108,6 +108,8 @@ class JobPosting(Base):
     is_seen_by_user: Mapped[bool] = mapped_column(Boolean, default=False)
     user_mark: Mapped[str] = mapped_column(String(20), default="none")
     duplicate_candidate_of_id: Mapped[int | None] = mapped_column(ForeignKey("job_posting.id"))
+    # Kaçıncı tekrar yayın olduğu (0: ilk yayın); her tur sonunda pipeline.dedup.repost_info ile yeniden hesaplanır.
+    repost_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     # "watch": takip edilen kaynaklardan; "market": Piyasa analizi taramasından (Bugün/Tüm ilanlar/özetlere girmez).
     scope: Mapped[str] = mapped_column(String(10), default="watch", server_default="watch")
 
