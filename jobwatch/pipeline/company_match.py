@@ -35,6 +35,10 @@ ALIASES = {
     "epam": "epam-turkiye",
     "d market elektronik": "hepsiburada",
     "delivery hero": "yemeksepeti",
+    "picus": "picus-security",
+    "invicti": "invicti-security",
+    "invent ai": "invent-analytics",
+    "migros ticaret": "migros-one",
 }
 
 

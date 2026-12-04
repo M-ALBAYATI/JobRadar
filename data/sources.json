@@ -1563,5 +1563,168 @@
     "is_active": true,
     "phase": 4,
     "notes": "Teknoloji sektörleri (28.11.2026): Lever herkese açık postings API'si (mode=json), açıklama yanıtın içinde; yalnız TR ilanları."
+  },
+  {
+    "key": "lever:picus-security",
+    "company_canonical_name": "picus-security",
+    "kind": "JsonApi",
+    "connector_type": "lever",
+    "base_url": "https://api.lever.co",
+    "config": {
+      "site": "picus",
+      "countries": [
+        "TR"
+      ]
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.5,
+    "priority": 1,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 4,
+    "notes": "Yüksek maaş araştırması (04.12.2026): Lever postings API 200; o gün TR'de 1 ilan (yazılım değil)."
+  },
+  {
+    "key": "lever:commencis",
+    "company_canonical_name": "commencis",
+    "kind": "JsonApi",
+    "connector_type": "lever",
+    "base_url": "https://api.lever.co",
+    "config": {
+      "site": "commencis",
+      "countries": [
+        "TR"
+      ]
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.5,
+    "priority": 1,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 4,
+    "notes": "Yüksek maaş araştırması (04.12.2026): Lever API 5 ilan, hepsi İstanbul, 2 yazılım (remote)."
+  },
+  {
+    "key": "lever:insider-one",
+    "company_canonical_name": "insider-one",
+    "kind": "JsonApi",
+    "connector_type": "lever",
+    "base_url": "https://api.lever.co",
+    "config": {
+      "site": "insiderone",
+      "countries": [
+        "TR"
+      ]
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.5,
+    "priority": 1,
+    "confidence": "yüksek",
+    "is_active": true,
+    "phase": 4,
+    "notes": "Yüksek maaş araştırması (04.12.2026): Lever API 200, yanıt ~2,4 MB (tüm dünya); 'useinsider' slug'ı 404."
+  },
+  {
+    "key": "workday:redhat:jobs",
+    "company_canonical_name": "red-hat",
+    "kind": "JsonApi",
+    "connector_type": "workday",
+    "base_url": "https://redhat.wd5.myworkdayjobs.com",
+    "config": {
+      "tenant": "redhat",
+      "site": "jobs",
+      "search_text": "Istanbul",
+      "limit": 20,
+      "facets": null,
+      "list_path": "/wday/cxs/redhat/jobs/jobs",
+      "detail_path_template": "/wday/cxs/redhat/jobs{externalPath}",
+      "detail_fields": [
+        "jobDescription",
+        "jobReqId",
+        "remoteType"
+      ],
+      "category_hint_from_facet": false
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 1.0,
+    "priority": 1,
+    "confidence": "orta",
+    "is_active": true,
+    "phase": 4,
+    "notes": "Yüksek maaş araştırması (04.12.2026): kiracı redhat.wd5 / site jobs kariyer sayfasından; Türkiye ülke facet'i probe ile bulunursa facets'e yazılır, o zamana kadar searchText=Istanbul."
+  },
+  {
+    "key": "linkedin_guest:yuksek-maas",
+    "company_canonical_name": null,
+    "kind": "Aggregator",
+    "connector_type": "linkedin_guest",
+    "base_url": "https://www.linkedin.com",
+    "config": {
+      "search_path": "/jobs-guest/jobs/api/seeMoreJobPostings/search",
+      "company_queries": [
+        "Picus Security",
+        "Red Hat",
+        "Atlassian",
+        "Paribu",
+        "Zeplin",
+        "Analog Devices",
+        "Invent Analytics",
+        "Invicti",
+        "OBSS",
+        "i2i Systems",
+        "Migros One",
+        "Luxoft",
+        "VNGRS",
+        "DefineX",
+        "LC Waikiki"
+      ],
+      "location": "Türkiye",
+      "start_param": "start",
+      "runs_per_day": 1,
+      "morning_run_only": true,
+      "min_seconds_between_requests": 3,
+      "fetch_detail": true,
+      "on_429": "o gün durur, sıklık iki günde bire düşer; ikinci 429 → kaynak pasif, şirketler manuel izlemeye düşer",
+      "detail_limit": 20,
+      "detail_delay_seconds": 10,
+      "detail_retry_after_429_seconds": 60
+    },
+    "schema_expectation": {
+      "required_fields": [
+        "title",
+        "url"
+      ],
+      "min_items": 0
+    },
+    "rate_limit_per_sec": 0.33,
+    "priority": 4,
+    "confidence": "düşük",
+    "is_active": true,
+    "phase": 4,
+    "notes": "Yüksek maaş araştırması (04.12.2026): kendi panosu bağlanamayan firmalar için LinkedIn guest şirket sorguları; linkedin_guest:teknoloji'den sonra koşar (priority 4), 429 önce mevcut kaynakları kesmesin diye ayrı kaynak."
   }
 ]
