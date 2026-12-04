@@ -79,6 +79,7 @@ async def notify_new_core(session: Session, accept: float) -> int:
             Classification.ring == "core",
             Classification.confidence >= accept,
             JobPosting.duplicate_candidate_of_id.is_(None),
+            JobPosting.repost_count == 0,
             JobPosting.user_mark != "not_interested",
         )
         .order_by(JobChange.occurred_at)

@@ -34,6 +34,7 @@ def new_core_rows(session: Session, accept: float, hours: int = 24) -> list[tupl
             Classification.ring == "core",
             Classification.confidence >= accept,
             JobPosting.duplicate_candidate_of_id.is_(None),
+            JobPosting.repost_count == 0,
         )
         .order_by(Company.name, JobPosting.title)
         .limit(MAX_ITEMS)

@@ -58,7 +58,7 @@ def _section(title: str, items: list[str], empty: str = "Yok.") -> str:
 
 def build_digest(session: Session, hours: int = 24, accept: float = 0.75, review: float = 0.5) -> tuple[str, str, int]:
     since = now() - timedelta(hours=hours)
-    new_rows = _rows(session, ["created", "reopened"], since)
+    new_rows = [r for r in _rows(session, ["created", "reopened"], since) if not r[0].repost_count]
     software = [r for r in new_rows if r[2] is not None and r[2].is_software]
     new_core = [r for r in software if r[2].ring == "core" and r[2].confidence >= accept]
     new_adjacent = [r for r in software if r[2].ring == "it_adjacent" and r[2].confidence >= accept]

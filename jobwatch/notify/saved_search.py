@@ -69,7 +69,8 @@ def find_matches(session: Session, search: SavedSearch, since) -> list[tuple[Job
         .join(Company, JobPosting.company_id == Company.id, isouter=True)
         .join(Classification, (Classification.job_posting_id == JobPosting.id) & Classification.is_current.is_(True),
               isouter=True)
-        .where(JobPosting.id.in_(changed), JobPosting.scope == "watch", JobPosting.status != "closed", JobPosting.user_mark != "not_interested")
+        .where(JobPosting.id.in_(changed), JobPosting.scope == "watch", JobPosting.status != "closed", JobPosting.user_mark != "not_interested",
+               JobPosting.repost_count == 0)
         .order_by(JobPosting.first_seen_at.desc())
     ).all()
     allowed = None
